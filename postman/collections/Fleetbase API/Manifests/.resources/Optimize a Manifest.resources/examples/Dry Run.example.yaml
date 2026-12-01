@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/manifests/{{manifest_id}}/optimize?dry_run=1"
+  method: POST
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "manifest": "manifest_7KpQ2Rx9Vz",
+        "revision": 4,
+        "proposal_token": "IyYroea7dtHxODJGQZvKmecXlkV8ZIV9VlwoGNk9",
+        "engine": "builtin",
+        "matrix": "valhalla",
+        "fallback_reason": null,
+        "objective": "time",
+        "unchanged": false,
+        "moved": 2,
+        "before": { "distance_m": 57559, "duration_s": 4246, "finish_at": "2026-08-23T09:46:09.000000Z", "windows_missed": 1, "measured": "road", "provider": "valhalla" },
+        "after": { "distance_m": 39871, "duration_s": 3378, "finish_at": "2026-08-23T09:31:41.000000Z", "windows_missed": 0, "measured": "road", "provider": "valhalla" },
+        "stops": [
+          { "id": "mstop_3hQ9kLm2Xa", "from_sequence": 1, "to_sequence": 1, "eta": null, "window_start": null, "window_end": null, "window_ok": null, "locked": false, "status": "completed" },
+          { "id": "mstop_8Pw2Rt5NcY", "from_sequence": 3, "to_sequence": 2, "eta": "2026-08-23T08:43:53.000000Z", "window_start": null, "window_end": "2026-08-23T09:00:00.000000Z", "window_ok": true, "locked": false, "status": "pending" },
+          { "id": "mstop_Qe4Vb7Kd1M", "from_sequence": 2, "to_sequence": 3, "eta": "2026-08-23T08:55:44.000000Z", "window_start": null, "window_end": null, "window_ok": null, "locked": false, "status": "pending" }
+        ],
+        "violations": [],
+        "unassignable": [],
+        "shift_end": "2026-08-23T17:00:00.000000Z",
+        "return_to_start": false,
+        "warnings": [],
+        "solved_in_ms": 412
+      }

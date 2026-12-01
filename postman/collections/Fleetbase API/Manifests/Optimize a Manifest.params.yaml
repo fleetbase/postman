@@ -3,8 +3,12 @@ fields:
   - name: latitude
     type: number
     required: false
-    description: The driver's current latitude. The walk starts here when both coordinates are given.
+    description: The driver's current latitude. The route is worked out from here when both coordinates are given (from the stop the driver has arrived at when there is one; else from the driver's last known position).
   - name: longitude
     type: number
     required: false
     description: The driver's current longitude.
+  - name: objective
+    type: string
+    required: false
+    description: "`time` (default) to finish soonest, or `distance` to drive the least."

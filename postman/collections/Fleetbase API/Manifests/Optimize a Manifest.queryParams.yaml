@@ -1,0 +1,6 @@
+$kind: queryParams
+fields:
+  - name: dry_run
+    type: integer
+    required: false
+    description: "`1` works out the proposal and returns it without writing anything. Leave out to apply it at once."

@@ -1,0 +1,26 @@
+$kind: params
+fields:
+  - name: stop_ids
+    type: array
+    required: true
+    description: Every stop still to do, once, in the new order (public ids). Completed and skipped stops may be left out.
+  - name: revision
+    type: integer
+    required: true
+    description: The manifest's `revision` the order was made against. A different current revision is answered with `409` (`code: revision_changed`).
+  - name: source
+    type: string
+    required: false
+    description: "`optimise` for a proposal from Optimize a Manifest, `manual` (default) for an order the driver chose."
+  - name: proposal_token
+    type: string
+    required: false
+    description: The `proposal_token` of the dry run being applied, so the history records its engine and the distance and time it saved.
+  - name: latitude
+    type: number
+    required: false
+    description: The driver's current latitude, for the first leg.
+  - name: longitude
+    type: number
+    required: false
+    description: The driver's current longitude.

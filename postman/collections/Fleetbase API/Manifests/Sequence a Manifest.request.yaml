@@ -1,0 +1,35 @@
+$kind: http-request
+name: "Sequence a Manifest"
+description: |-
+  Stores a new order for the stops a driver has still to do: a proposal from Optimize a Manifest (`source: optimise`), or an order the driver chose (`source: manual`).
+
+  Send every stop still to do once, in the new order (completed and skipped stops may be left out; they stay first), with the manifest `revision` the order was made against. The stop the driver has arrived at must come first, a `locked` stop must keep its place among the rest, and an order's points must keep their own order.
+
+  On success the stops are renumbered, each stop's distance and duration from the previous one and its estimated arrival are worked out again on the roads, the manifest's totals are updated, `revision` goes up, a `sequenced` entry is written to the manifest's history (with the distance and time it saved or cost), and the manifest is returned as Retrieve a Manifest returns it.
+
+  - `409` with `code: revision_changed` — the route changed since (dispatch reordered it, an order was assigned or taken away). The answer carries the current `revision`; read the manifest again.
+  - `422` with a `code` — `stop_ids_required`, `revision_required`, `invalid_source`, `unknown_stop`, `duplicate_stop`, `stops_mismatch` (not every stop still to do, once), `arrived_moved`, `locked_moved`, `precedence`.
+  - `202` with `pending: true` — the organisation holds drivers' route changes for dispatch to approve. The order is stored as a proposal on the manifest and the route is unchanged.
+
+  A driver's own token may sequence only their own route for today (`403` with `code: manifest_not_today` for a later day). A `source: optimise` sequence also needs the organisation to let drivers optimise (`403` with `code: optimise_not_allowed`).
+url: "{{base_url}}/{{namespace}}/manifests/:id/sequence"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{manifest_id}}"
+    description: (Required) The manifest to re-sequence.
+
+body:
+  type: json
+  content: |-
+    {
+      "stop_ids": {{manifest_stop_ids}},
+      "revision": {{manifest_revision}},
+      "source": "optimise",
+      "proposal_token": "{{manifest_proposal_token}}",
+      "latitude": 1.3521,
+      "longitude": 103.8198
+    }
+
+
+order: 2500
