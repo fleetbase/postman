@@ -2,8 +2,7 @@ $kind: params
 fields:
   - name: report
     type: string
-    required: true
-    description: Issue report text submitted by the caller.
+    description: Issue report text submitted by the caller. Only required when sent; closing or reopening an issue sends `status` alone.
   - name: category
     type: string
     description: Category used to classify the issue.
@@ -13,3 +12,10 @@ fields:
   - name: priority
     type: string
     description: Priority level for the issue.
+  - name: status
+    type: string
+    description: |-
+      The issue's status. With an API key any status is accepted. With a driver's own token (the Navigator app) a driver may only change the status of an issue they reported, and only to `closed` (once it is `resolved`, `completed` or `monitoring`, and when the organization lets drivers close issues: Fleet-Ops → Settings → Navigator App, off by default) or to `re_opened` (once it is resolved or closed, when the organization lets drivers reopen issues, on by default). Anything else answers `403` with the reason in `error`, for example `Dispatch closes resolved issues.` Sending the status the issue already has is not a change. Fleet-Ops v0.7.4 and later.
+  - name: order
+    type: string
+    description: Public ID of the order the issue is about; sent empty, it unlinks the order.

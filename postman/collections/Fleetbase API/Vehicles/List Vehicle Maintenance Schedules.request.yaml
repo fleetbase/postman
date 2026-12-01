@@ -1,0 +1,32 @@
+$kind: http-request
+name: "List Vehicle Maintenance Schedules"
+description: |-
+  When a vehicle is next due for service: its active maintenance schedules, soonest due first, with `next` the first of them (null when there is none).
+
+  A schedule counts by date, by odometer, by engine hours, or by whichever comes first. Each row has the thresholds the organization set (`next_due_date`, `next_due_odometer`, `next_due_engine_hours`), the vehicle's current `odometer` and `odometer_unit`, and how far off each threshold is: `due_in_days` and `due_in_distance` (negative once passed). `is_due` is true when any threshold has been reached.
+
+  Schedules are kept in the console. A driver signed in with their own token reads only the vehicle they are assigned to; any other vehicle answers 404.
+url: "{{base_url}}/{{namespace}}/vehicles/:id/maintenance-schedules"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{vehicle_id}}"
+    description: (Required) The public id of the `Vehicle`.
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      const body = pm.response.json();
+      pm.test("Vehicle maintenance schedules are listed", () => {
+          pm.response.to.have.status(200);
+          pm.expect(body.schedules).to.be.an("array");
+          pm.expect(body).to.have.property("next");
+          body.schedules.forEach((schedule) => {
+              pm.expect(schedule.status).to.eql("active");
+              pm.expect(schedule).to.have.property("is_due");
+          });
+      });
+examples: ./.resources/List Vehicle Maintenance Schedules.resources/examples
+order: 7100

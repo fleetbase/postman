@@ -13,9 +13,11 @@ body:
       "odometer": 12050,
       "volume": 43.1,
       "metric_unit": "liter",
-      "amount": 122.75,
+      "amount": 12275,
       "currency": "USD",
-      "status": "approved"
+      "station": "Shell Wareham",
+      "fuel_type": "diesel",
+      "flags": ["odometer_behind"]
     }
 
 order: 4000

@@ -17,7 +17,13 @@ fields:
     description: Filter by work order category.
   - name: status
     type: string
-    description: Filter by work order status.
+    description: Filter by work order status; one value or a comma separated list, such as `open,scheduled`.
+  - name: vehicle
+    type: string
+    description: Only the work orders on this vehicle (its public id). A vehicle that is not the organization's matches nothing.
+  - name: issue
+    type: string
+    description: Only the work orders raised for this issue (its public id).
   - name: priority
     type: string
     description: Filter by priority.

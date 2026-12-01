@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/vehicles/:id/maintenance-schedules"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    id: "vehicle_7Hx3Pq9Rt2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "schedules": [
+          {
+            "id": "schedule_2v3qd2lppt",
+            "name": "Service A",
+            "type": "preventive",
+            "status": "active",
+            "interval_method": "either",
+            "interval_value": 12,
+            "interval_unit": "months",
+            "interval_distance": 15000,
+            "interval_engine_hours": null,
+            "last_service_date": "2025-12-12",
+            "last_service_odometer": 69600,
+            "next_due_date": "2026-12-12",
+            "next_due_odometer": 84600,
+            "next_due_engine_hours": null,
+            "odometer": 84212,
+            "odometer_unit": "km",
+            "due_in_days": 11,
+            "due_in_distance": 388,
+            "is_due": false
+          }
+        ],
+        "next": {
+          "id": "schedule_2v3qd2lppt",
+          "name": "Service A",
+          "type": "preventive",
+          "status": "active",
+          "interval_method": "either",
+          "interval_value": 12,
+          "interval_unit": "months",
+          "interval_distance": 15000,
+          "interval_engine_hours": null,
+          "last_service_date": "2025-12-12",
+          "last_service_odometer": 69600,
+          "next_due_date": "2026-12-12",
+          "next_due_odometer": 84600,
+          "next_due_engine_hours": null,
+          "odometer": 84212,
+          "odometer_unit": "km",
+          "due_in_days": 11,
+          "due_in_distance": 388,
+          "is_due": false
+        }
+      }

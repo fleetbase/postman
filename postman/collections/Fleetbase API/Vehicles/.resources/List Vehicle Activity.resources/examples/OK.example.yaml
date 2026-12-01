@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/vehicles/:id/activity"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    id: "vehicle_7Hx3Pq9Rt2"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "events": [
+          {
+            "id": "fuel:fuel_report_5Tn2Qw8Kd3",
+            "kind": "fuel",
+            "action": "filled",
+            "at": "2026-12-01T07:02:00.000000Z",
+            "by": { "name": "Dana Driver", "you": true },
+            "record": { "id": "fuel_report_5Tn2Qw8Kd3", "volume": "52.30", "metric_unit": "L", "amount": "7840", "currency": "GBP", "odometer": 84212 }
+          },
+          {
+            "id": "trailer:connection_7Rk2Lp9Xs4:attached",
+            "kind": "trailer",
+            "action": "attached",
+            "at": "2026-11-23T07:30:00.000000Z",
+            "by": { "name": "Dana Driver", "you": true },
+            "record": { "id": "connection_7Rk2Lp9Xs4", "relationship_type": "towing", "position": 1, "vehicle_id": "vehicle_7Hx3Pq9Rt2", "trailer_id": "trailer_3Mx8Vb2Qa1", "trailer": { "id": "trailer_3Mx8Vb2Qa1", "name": "Ifor Williams BV105", "plate_number": "C421 PKL" }, "connected_at": "2026-11-23T07:30:00.000000Z", "disconnected_at": null, "active": true }
+          }
+        ],
+        "next": null
+      }

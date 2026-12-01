@@ -14,9 +14,14 @@ body:
         "latitude": 1.3521,
         "longitude": 103.8198
       },
-      "amount": 120.5,
-      "currency": "USD",
-      "status": "submitted"
+      "amount": 7840,
+      "currency": "GBP",
+      "status": "recorded",
+      "station": "Shell Wareham",
+      "fuel_type": "diesel",
+      "note": "Pump 4",
+      "filled_at": "2026-12-01T07:02:00Z",
+      "flags": []
     }
 
 scripts:

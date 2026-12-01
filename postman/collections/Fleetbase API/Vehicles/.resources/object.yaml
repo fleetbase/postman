@@ -25,6 +25,7 @@ example: |
     "payload_capacity": 500,
     "fuel_card_number": "FC-1001",
     "driver_id": null,
+    "driver_name": null,
     "vendor_id": "vendor_5Nq8Tz1Wm4",
     "category_id": null,
     "warranty_id": null,
@@ -215,6 +216,9 @@ fields:
   - name: driver_id
     type: string
     description: Public ID of the assigned driver, or `null`. Always present.
+  - name: driver_name
+    type: string
+    description: The name of the driver who holds the vehicle now, or `null`.
   - name: vendor_id
     type: string
     description: Public ID of the assigned vendor, or `null`. Always present.

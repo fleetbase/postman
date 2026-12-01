@@ -1,0 +1,10 @@
+$kind: http-request
+name: "Get Navigator Settings"
+description: |-
+  The signed-in organization's choices for its drivers' Navigator app, as set in Fleet-Ops → Settings → Navigator App: `show_service_rate` (drivers see what an order is charged at), `allow_driver_dispatch` (a driver may dispatch an order assigned to them), `allow_driver_close_issues` (a driver may close an issue they reported once it is resolved; off by default, when dispatch closes resolved issues), `allow_driver_reopen_issues` (a driver may reopen an issue they reported that was resolved or closed; on by default) and `distance_unit` (`km` or `mi`, from the organization's routing settings).
+
+  Meant for the driver's own token; an API key reads its organization's settings. `allow_driver_close_issues` and `allow_driver_reopen_issues` are Fleet-Ops v0.7.4 and later, and `Issues/Update an Issue` enforces them for a driver's token.
+url: "{{base_url}}/{{namespace}}/navigator/settings"
+method: GET
+
+order: 13000

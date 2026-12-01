@@ -3,7 +3,8 @@ fields:
   - name: driver
     type: string
     required: true
-    description: Driver ID reporting the fuel purchase.
+    description: |-
+      Driver ID reporting the fuel purchase. With a driver's own token (the Navigator app), only the driver signed in.
   - name: odometer
     type: number
     required: true
@@ -21,3 +22,34 @@ fields:
   - name: amount
     type: currency
     description: Monetary amount for the fuel purchase.
+  - name: currency
+    type: currency
+    description: Three-letter currency code of the amount.
+  - name: status
+    type: string
+    description: Fuel report status (recorded, pending, verified, disputed, rejected, matched, unmatched, flagged, reimbursed).
+  - name: vehicle
+    type: string
+    description: |-
+      Vehicle ID the fuel went into. Defaults to the driver's assigned vehicle on create, so a driver with no vehicle assigned (or filling up a different one) names it here. Must belong to the organization. Fleet-Ops v0.7.4 and later.
+  - name: station
+    type: string
+    description: Where the driver filled up, as they wrote it (or as the app read it off the receipt). Sent empty to clear it. Fleet-Ops v0.7.4 and later.
+  - name: fuel_type
+    type: string
+    description: What went in the tank (the Navigator app sends diesel, adblue, petrol or other). Sent empty to clear it. Fleet-Ops v0.7.4 and later.
+  - name: note
+    type: string
+    description: A note for dispatch, up to 2000 characters. Sent empty to clear it. Fleet-Ops v0.7.4 and later.
+  - name: filled_at
+    type: timestamp
+    description: |-
+      When the fill-up happened (the receipt's time). The report itself may be sent later than that, when an app kept it with no signal; `created_at` stays when it reached the server. Fleet-Ops v0.7.4 and later.
+  - name: flags
+    type: array of strings
+    description: |-
+      What the driver's app noticed and the driver saved anyway, for dispatch to see: `odometer_behind` (below the vehicle's last reading), `over_tank` (more than the tank holds), `price_off` (far from the last few prices). Replaced as a whole; an empty list clears them. The server does not check these itself. Fleet-Ops v0.7.4 and later.
+  - name: photos
+    type: array of strings
+    description: |-
+      Up to 2 receipt photos, each as base64 (bare or as a `data:image/...;base64,` URI). They are filed on the report and returned in `files`. Sending them in the report's own body lets an app that kept the fill-up offline send it later with its receipt. On update, photos sent replace the receipts the report had (an empty list removes them); leave the field out to keep them. Anything that is not an image is skipped. Fleet-Ops v0.7.4 and later.

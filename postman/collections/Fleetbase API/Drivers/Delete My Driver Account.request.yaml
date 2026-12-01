@@ -1,0 +1,54 @@
+$kind: http-request
+name: "Delete My Driver Account"
+description: |-
+  Deletes the signed-in driver's own account, as the Navigator app's **Settings › Delete account** does (App Store guideline 5.1.1(v)).
+
+  Only the driver's own token is accepted, the one returned by **Verify Driver Login Code** or **Login Driver**. An organization API key is refused with `403`; to remove a driver as the organization, use **Delete a Driver**.
+
+  The request must carry `confirm: "DELETE"`; without it the account is left alone and the answer is `422`.
+
+  What it does:
+
+  - soft-deletes the driver profile in the organization the token is signed in to (its orders are unassigned and any open duty period is closed),
+  - removes the person's membership of that organization,
+  - soft-deletes the person's user account and push devices when they belong to no other organization (`user_deleted: true`); otherwise their next sign-in lands in one of the others,
+  - revokes every token the person holds, so each signed-in device is signed out,
+  - notifies the organization's owner and administrators by email and in the console.
+
+  The organization's owner (`409`) and system administrators (`403`) are refused.
+url: "{{base_url}}/{{namespace}}/drivers/me"
+method: DELETE
+headers:
+  Accept: application/json
+# The driver's own token, not the collection's organization key. Request-level auth
+# as a mapping (see Organizations › List Organizations for why it is not a header).
+auth:
+  type: bearer
+  credentials:
+    token: "{{driver_token}}"
+body:
+  type: json
+  content: |-
+    {
+      "confirm": "DELETE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // A contract run has no driver token (nothing in the run signs a driver in and
+      // keeps the token), and deleting the driver the later requests use would break
+      // them anyway, so the run sees the credential refused. With a driver_token set
+      // in the environment the account really is deleted.
+      if (pm.environment.get("driver_token")) {
+          pm.test("Delete My Driver Account succeeds", function () {
+              pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+              pm.expect(pm.response.json().deleted).to.equal(true);
+          });
+      } else {
+          pm.test("Delete My Driver Account needs the driver's own token", function () {
+              pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(401);
+          });
+      }
+    language: text/javascript
+examples: ./.resources/Delete My Driver Account.resources/examples
+order: 13100

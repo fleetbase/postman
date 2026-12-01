@@ -1,0 +1,6 @@
+$kind: params
+fields:
+  - name: confirm
+    type: string
+    required: true
+    description: Must be exactly `DELETE`. Anything else is refused with `422` and nothing is deleted.
