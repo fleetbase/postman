@@ -1,0 +1,19 @@
+$kind: http-request
+name: "Remove a Manifest Stop"
+description: |-
+  Takes a stop of no order (fuel, break, depot, custom) off its manifest. An order's stops come off the route with the order, never here.
+
+  The stops are renumbered, legs, arrival estimates and totals worked out again, `revision` goes up, a `stop_removed` entry is written to the manifest's history, and the manifest is returned as Retrieve a Manifest returns it.
+
+  - With a driver's own token: only a stop the driver added (`added_by: driver`), still to do, on their route for today. `403` `not_your_stop` for an order's stop or one dispatch added; `422` `stop_not_pending` once it is done or the driver is at it; `403` `manifest_not_today` on a later day's route.
+  - With an API key: any stop of no order still to do. `422` `order_stop` for an order's stop.
+url: "{{base_url}}/{{namespace}}/manifest-stops/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{manifest_added_stop_id}}"
+    description: (Required) The stop to take off.
+
+order: 3600

@@ -1,0 +1,14 @@
+$kind: queryParams
+fields:
+  - name: query
+    type: string
+    required: false
+    description: Text to look for in a place's name and address. Geocoding needs 3 characters or more.
+  - name: near
+    type: string
+    required: false
+    description: "`latitude,longitude` to rank by distance and bias the geocoder (or send `latitude` and `longitude`)."
+  - name: limit
+    type: integer
+    required: false
+    description: Up to 20 saved places (default 10), and as many geocoded.

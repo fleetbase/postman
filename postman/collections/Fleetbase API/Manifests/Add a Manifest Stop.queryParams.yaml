@@ -1,0 +1,6 @@
+$kind: queryParams
+fields:
+  - name: dry_run
+    type: integer
+    required: false
+    description: "`1` answers where the stop would go without adding it."

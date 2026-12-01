@@ -1,0 +1,30 @@
+$kind: params
+fields:
+  - name: place
+    type: string
+    required: false
+    description: The public id of one of the organization's places. Required unless `latitude` and `longitude` are sent.
+  - name: latitude
+    type: number
+    required: false
+    description: Where the waypoint would be, when no `place` is sent.
+  - name: longitude
+    type: number
+    required: false
+    description: Where the waypoint would be, when no `place` is sent.
+  - name: name
+    type: string
+    required: false
+    description: The new place's name.
+  - name: address
+    type: string
+    required: false
+    description: The new place's address.
+  - name: after_waypoint
+    type: string
+    required: false
+    description: The public id of the order's place or waypoint the new one should come after.
+  - name: note
+    type: string
+    required: false
+    description: Why the waypoint is asked for, up to 1000 characters.

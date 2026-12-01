@@ -1,0 +1,30 @@
+$kind: http-request
+name: "Request an Order Waypoint"
+description: |-
+  A driver asks dispatch to add a waypoint to an order. It never changes the order: the request is stored for dispatch to approve or turn down, and dispatch is told (the **Driver Waypoint Requested** notification, sent to whoever the organization's notification settings name).
+
+  Off unless the organization turns on "Let drivers ask to add a waypoint to an order" (Navigator App settings; `allow_driver_add_order_waypoints` in **Drivers/Get Navigator Settings**): `403` `waypoint_requests_off`.
+
+  Where: `place` (the public id of one of the organization's places) or `latitude` and `longitude` with an optional `name` and `address`. `after_waypoint`: the public id of the order's place or waypoint it should come after. `note`: why, up to 1000 characters.
+
+  The request is a `proposed` entry in the history of the driver's manifest that holds the order, with `meta.change: order_waypoint` and `meta.status: pending`. Answered with `202` and `{ pending: true, status: "pending", request_id, order, place: { id, name, address } }`.
+
+  `422` with a `code` — `order_finished`, `unknown_waypoint`, `invalid_note`, `place_required`, `unknown_place`, `place_has_no_location`. `409` `no_route` when the order is on no driver's route. A driver's own token asks only about their own orders (`403`).
+url: "{{base_url}}/{{namespace}}/orders/:id/waypoint-requests"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+
+body:
+  type: json
+  content: |-
+    {
+      "latitude": 1.3404,
+      "longitude": 103.8125,
+      "name": "Back entrance",
+      "note": "The customer asked for a second drop at the back entrance."
+    }
+
+order: 14890
