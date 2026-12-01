@@ -15,6 +15,22 @@ description: |-
   - `order_canceled` — the order was canceled; the stop can only be skipped.
 
   A stop of no order (fuel, break, depot, custom) is simply marked. Any other status is refused (`422`) and changes nothing.
+
+  **Pinning a stop (`locked`).** Sending `locked` locks or unlocks the stop, and the answer is the whole manifest (as Retrieve a Manifest returns it) with the new order, arrival estimates and `revision`. Each stop says who locked it in `locked_by` (`driver` or `dispatch`).
+
+  - With an API key (dispatch), any stop is locked or unlocked where it stands. A driver cannot move it or unlock it.
+  - With a driver's own token, it is "do this one next": only a stop still to do on the driver's route for today. Pinning moves it to right after the stop the driver is at (after any stop dispatch locked in that place) and locks it there; a driver has one pin at a time, so a new pin unlocks the old one, which stays where it is. Unpinning leaves the stop where it is. The route's legs, arrival estimates and totals are worked out again, `revision` goes up, and a `stop_pinned` or `stop_unpinned` entry is written to the manifest's history.
+
+  A driver's pin is refused with a `code`:
+
+  - `403` `reorder_not_allowed` — the organisation does not let drivers reorder their route (Navigator App settings);
+  - `403` `locked_by_dispatch` — dispatch locked this stop;
+  - `403` `manifest_not_today` — the stop is on a later day's route;
+  - `409` `revision_changed` — `revision` was sent and the route changed since; the answer carries the current `revision`;
+  - `422` `stop_not_pending` — the stop is done, or the driver is at it;
+  - `422` `precedence` — the stop would come before an earlier point of its order (a drop-off before its pickup). `must_come_first` names that stop: `{id, role, name}`.
+
+  When the organisation holds drivers' route changes for dispatch to approve, a pin is answered `202` with `pending: true` and the route is unchanged.
 url: "{{base_url}}/{{namespace}}/manifest-stops/:id"
 method: PATCH
 pathVariables:

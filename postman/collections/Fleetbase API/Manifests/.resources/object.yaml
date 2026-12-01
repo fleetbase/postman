@@ -7,7 +7,7 @@ description: |-
 
   `revision` goes up whenever stops are added, removed or re-sequenced. `status` moves from `draft` to `active` when the driver goes online or opens it, to `in_progress` on the first arrival, and to `completed` when every stop is done or skipped.
 
-  Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked`, `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`.
+  Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked` with `locked_by` (`driver` for a driver's "do this one next" pin, `dispatch` otherwise, `null` when not locked), `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`.
 example: |
   {
     "id": "manifest_7KpQ2Rx9Vz",
@@ -37,6 +37,7 @@ example: |
         "kind": "order_point",
         "role": "pickup",
         "locked": false,
+        "locked_by": null,
         "added_by": "system",
         "label": null,
         "planned_duration_s": null,
@@ -67,6 +68,7 @@ example: |
         "kind": "order_point",
         "role": "waypoint",
         "locked": false,
+        "locked_by": null,
         "added_by": "system",
         "label": null,
         "planned_duration_s": 300,

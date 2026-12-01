@@ -11,7 +11,7 @@ description: |-
   - `422` with a `code` — `stop_ids_required`, `revision_required`, `invalid_source`, `unknown_stop`, `duplicate_stop`, `stops_mismatch` (not every stop still to do, once), `arrived_moved`, `locked_moved`, `precedence`.
   - `202` with `pending: true` — the organisation holds drivers' route changes for dispatch to approve. The order is stored as a proposal on the manifest and the route is unchanged.
 
-  A driver's own token may sequence only their own route for today (`403` with `code: manifest_not_today` for a later day). A `source: optimise` sequence also needs the organisation to let drivers optimise (`403` with `code: optimise_not_allowed`).
+  A driver's own token may sequence only their own route for today (`403` with `code: manifest_not_today` for a later day). A `source: optimise` sequence also needs the organisation to let drivers optimise (`403` with `code: optimise_not_allowed`). A `source: manual` sequence from a driver needs the organisation to let drivers reorder their route (`403` with `code: reorder_not_allowed`).
 url: "{{base_url}}/{{namespace}}/manifests/:id/sequence"
 method: POST
 pathVariables:
