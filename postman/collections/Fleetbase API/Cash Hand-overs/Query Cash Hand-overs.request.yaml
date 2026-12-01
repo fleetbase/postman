@@ -1,0 +1,17 @@
+$kind: http-request
+name: "Query Cash Hand-overs"
+description: |-
+  A driver's cash hand-overs, newest first (`cash_handovers`). A driver's own token lists only their own.
+url: "{{base_url}}/{{namespace}}/cash-handovers"
+method: GET
+queryParams:
+  driver: "{{driver_id}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Query Cash Hand-overs lists hand-overs", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          pm.expect(pm.response.json().cash_handovers).to.be.an("array");
+      });
+    language: text/javascript
+order: 2000

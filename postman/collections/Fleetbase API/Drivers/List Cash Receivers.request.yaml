@@ -1,0 +1,19 @@
+$kind: http-request
+name: "List Cash Receivers"
+description: |-
+  Who at the organization a driver may hand cash to: its console users, those at the cash desk today (with a live hand-over code) first. Names and pictures only: `{ id, name, avatar_url, at_desk }`.
+url: "{{base_url}}/{{namespace}}/drivers/:id/cash-receivers"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("List Cash Receivers lists people", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          pm.expect(pm.response.json().receivers).to.be.an("array");
+      });
+    language: text/javascript
+order: 13500

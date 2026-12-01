@@ -1,0 +1,39 @@
+$kind: http-request
+name: "Get Driver Hours"
+description: |-
+  The driver's hours against their organization's drivers' hours rules, as the Navigator app shows them on Home and under **My hours today**. `{ "rules": null }` when the organization holds its drivers to none (Navigator settings `hours_rules`).
+
+  Counted on the server from what the app reports: time on duty from the driver's online periods (a day of duty starts after a rest long enough to be a daily rest), driving from the positions sent while online (by speed), breaks from **Start Driver Break** and time off duty. It is a guide for the driver, not a tachograph record.
+
+  - `rules`: the rule set, in seconds: `key` (`eu` for GB/EU, `us_fmcsa`), `break_after_s`, `break_length_s`, `break_split_s` (`[900, 1800]` under GB/EU), `daily_driving_s`, `daily_driving_extended_s`, `extended_days_per_week`, `duty_window_s`, `daily_rest_s`, `weekly_s`, `weekly_kind` (`driving_week` or `duty_8_days`), `fortnight_s`.
+  - `on_duty`, `duty_started_at`, and `on_break` (`{ started_at, planned_minutes }` or `null`).
+  - `break`: driving since the last break that counts (`driven_s`, `left_s` of `limit_s`), when it is due (`due_at`), how long a break is needed (`needed_s`; 30 min once a split break's first 15 are taken), and the last break (`last`, with `counts`: `full`, `first_part`, `second_part` or `none`).
+  - `day`: driving today (`driven_s`, `left_s` of `limit_s`, and `extended`: the longer day allowed some days a week and how many this week used it).
+  - `duty`: time on duty today (`elapsed_s`, `left_s` of `limit_s`), when the window ends (`ends_at`) and the earliest the next day can start (`rest_until`).
+  - `week`: driving this week (or, under US rules, on duty in the last 8 days), with `fortnight` under GB/EU.
+  - `last_rest`: the rest before today (`seconds`, `required_s`, `enough`).
+  - `timeline`: the day so far as `segments` of `driving`, `work` and `break`.
+  - `shift`: today's shift, when there is one.
+
+  A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/hours"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Driver Hours returns the rules (or none)", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body).to.have.property("rules");
+          if (body.rules) {
+              pm.expect(body.break.left_s).to.be.a("number");
+              pm.expect(body.day.left_s).to.be.a("number");
+              pm.expect(body.timeline.segments).to.be.an("array");
+          }
+      });
+    language: text/javascript
+order: 14270

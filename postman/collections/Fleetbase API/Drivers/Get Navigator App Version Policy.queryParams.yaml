@@ -1,0 +1,10 @@
+$kind: params
+fields:
+  - name: platform
+    type: string
+    required: true
+    description: "`ios` or `android`."
+  - name: organization
+    type: string
+    required: false
+    description: The organization's uuid or public id. Its overrides apply, and its name and phone are returned.

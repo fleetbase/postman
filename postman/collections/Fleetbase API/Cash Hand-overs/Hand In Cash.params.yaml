@@ -1,0 +1,35 @@
+$kind: params
+fields:
+  - name: driver
+    type: string
+    description: The driver handing cash in. Defaults to the driver signed in.
+  - name: orders
+    type: array
+    description: Public ids of the orders the cash is from. Everything the driver holds when left out.
+  - name: method
+    type: string
+    description: "`code`, `signature` or `console`."
+  - name: received_by
+    type: string
+    description: Public id of the person at the depot taking the cash.
+  - name: code
+    type: string
+    description: That person's four-digit code, for `method` `code`.
+  - name: signature
+    type: string
+    description: Their signature as a PNG data URL, for `method` `signature`.
+  - name: currency
+    type: string
+    description: The currency to hand in, when the driver holds more than one.
+  - name: accept_difference
+    type: boolean
+    description: Record the hand-over although the depot counted a different amount.
+  - name: amount_counted
+    type: integer
+    description: What was counted, in minor units, when the depot has not entered it in the console.
+  - name: note
+    type: string
+    description: The driver's note, such as why the count differs.
+  - name: handed_at
+    type: string
+    description: When it was handed over, for a hand-over sent later from a phone with no signal.

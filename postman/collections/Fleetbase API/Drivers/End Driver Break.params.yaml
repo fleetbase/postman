@@ -1,0 +1,5 @@
+$kind: params
+fields:
+  - name: ended_at
+    type: string
+    description: When the break ended, ISO 8601. Defaults to now.

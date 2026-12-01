@@ -1,0 +1,14 @@
+$kind: http-request
+name: "Clear a Driver Notification"
+description: |-
+  Removes one notification from a driver's list, as swiping it away in the Navigator app does. Clearing one that is already gone answers `200` with `cleared: 0`, so a clear sent again after a lost connection is harmless.
+url: "{{base_url}}/{{namespace}}/drivers/:id/notifications/:notification"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose notification to clear.
+  - key: notification
+    value: "{{notification_id}}"
+    description: (Required) The notification's id.
+order: 13600

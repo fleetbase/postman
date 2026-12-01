@@ -1,0 +1,36 @@
+$kind: http-request
+name: "Get Order Tracking Link"
+description: |-
+  The live tracking link for the order's customer, as Navigator's **Share live tracking** sheet shows it, and what became of it:
+
+  - `url`: the order's tracking page with a `share` token for the order's customer, so it opens their live view without a code (see **Tracking Page/Redeem a Shared Tracking Link**). The plain page link, with no token, when the order has no customer. The same link is handed out on every call; the token lasts at least 12 hours from any call (a fresh one 36 hours), so a link sent when the order starts still opens at its last waypoint.
+  - `expires_at`: when the token stops opening the page (ISO 8601), or `null` without a token.
+  - `message`: the text sent to the customer, e.g. `Jamie from Purbeck Couriers is on the way. Follow your delivery live: {url}`, with the driver's first name and the organization's tracking page name (else its company name).
+  - `customer`: `first_name`, `can_sms` (the instance can send texts and the customer has a phone number) and `can_email`. The phone number and email address are never returned.
+  - `auto_send`: whether the organization sends the link on its own when the order starts (Navigator settings `auto_send_tracking_link`).
+  - `opened_at` / `last_viewed_at`: when the customer first and last looked at the page with the link or a verified code; `watching` is `true` while the last look was within 60 seconds (the page checks in every 20 seconds while it is open).
+  - `history`: newest first, `{ type: opened|sent, at, channel: sms|email|text|whatsapp|share|null, by: auto|driver|null }`. Kept for 7 days.
+
+  When the customer first opens the link, the assigned driver's channel `driver.{public_id}` receives `order.tracking_opened` with `data: { id: order public id, opened_at }`.
+
+  A driver's own token reads only an order assigned to them (`403`). Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/{{namespace}}/orders/:id/tracking-link"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Order Tracking Link answers", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body).to.include.keys("url", "expires_at", "message", "customer", "auto_send", "opened_at", "last_viewed_at", "watching", "history");
+          pm.expect(body.customer).to.not.have.property("phone");
+          pm.expect(body.customer).to.not.have.property("email");
+      });
+    language: text/javascript
+order: 14850

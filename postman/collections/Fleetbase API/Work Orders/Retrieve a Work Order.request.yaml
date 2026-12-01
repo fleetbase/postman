@@ -1,5 +1,5 @@
 $kind: http-request
-description: "Retrieve a work order."
+description: "Retrieve a work order. A driver's own token reads the work orders on their vehicle, and those raised at a step of one of their orders (see **Answer an Order Step Work Order**); any other is `403`."
 url: "{{base_url}}/{{namespace}}/work-orders/{{work_order_id}}"
 method: GET
 order: 3000

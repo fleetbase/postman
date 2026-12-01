@@ -1,0 +1,35 @@
+$kind: http-request
+name: "Get Navigator App Version Policy"
+description: |-
+  Which Navigator app versions are still accepted on this platform, read by the app before and after sign-in to decide whether to ask the driver to update:
+
+  `{ platform, minimum_version, latest_version, required_from, store_url, install_url, release_notes, dispatch_phone, organization_name }`
+
+  - `minimum_version`: versions below it must update from `required_from` (a `YYYY-MM-DD` date; `null` means at once). `latest_version`: versions below it are offered the update.
+  - `store_url` (`https://`, `itms-apps://` or `market://`) and `install_url` (`https://`, for builds not installed from a store).
+  - `release_notes`: up to three short lines of what's new.
+  - `dispatch_phone` and `organization_name`: only when `organization` names an organization that exists.
+
+  Set by the instance's administrator (Admin → Fleet-Ops → Navigator App Updates); an organization can override any field for its drivers (Fleet-Ops → Settings → Navigator App). Any field may be `null` when nothing is set. An unknown `organization` answers the instance's values. `422` for a `platform` other than `ios` or `android`.
+
+  No API key; rate limited per address. Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/public/navigator/app-version"
+method: GET
+headers:
+  Accept: application/json
+# Public route outside /v1: no API key. Request-level auth as a mapping (see
+# Organizations/List Organizations for why it is a mapping, not a list).
+auth:
+  type: noauth
+queryParams:
+  platform: ios
+  organization: "{{organization_id}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Navigator App Version Policy answers", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          pm.expect(pm.response.json()).to.include.keys("platform", "minimum_version", "latest_version", "required_from", "store_url", "install_url", "release_notes", "dispatch_phone", "organization_name");
+      });
+    language: text/javascript
+order: 14050

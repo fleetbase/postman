@@ -1,0 +1,16 @@
+$kind: http-request
+name: "Mark Driver Shift Seen"
+description: |-
+  Says the driver has seen what dispatch changed about one of their shifts ("Got it" in the Navigator app): the shift's `changed` mark comes off. It does not need dispatch to agree to anything. Answers with the shift as **List Driver Shifts** gives it. Marking a shift with no change, or one already seen, is harmless.
+
+  A shift is the driver's own only; another's is `404`. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/shifts/:shift/seen"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+  - key: shift
+    value: "{{shift_id}}"
+    description: (Required) The shift (a schedule item's public id).
+order: 14210

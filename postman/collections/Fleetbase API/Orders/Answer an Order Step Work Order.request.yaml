@@ -1,0 +1,59 @@
+$kind: http-request
+name: "Answer an Order Step Work Order"
+description: |-
+  A step of an order can raise a work order: the order config's activity carries `raise_work_order: true` (see **Retrieve an Order Config**). This answers it for the order, and is what the step is then checked against when the order is moved on with **Update Order Activity**.
+
+  Two kinds of step:
+
+  - **A step of its own** (the activity needs no inspection). The driver raises the work order (`outcome: raised`), or says why none is needed (`outcome: skipped` with a `reason`).
+  - **On a failed check** (the activity also has `require_inspection`). Only when the inspection sent with the step found problems: `outcome: raised` (a work order, and carry on), `stopped` (a work order, and the waypoint stops here; report it with **Report a Failed Delivery**, reason `unsafe`) or `fixed_on_site` (with a `note` saying what was done). The config's `work_order_answers` says which of `carry_on`, `stop` and `fixed_on_site` are offered.
+
+  Fields:
+
+  - `activity` (required): the step's activity code.
+  - `outcome`: `raised` (default), `stopped`, `skipped` or `fixed_on_site`.
+  - `reason` for `skipped`: `already_reported`, `fixed_on_site`, `nothing_wrong` or `other`. `note`: free text (required for `fixed_on_site`).
+  - For a work order: `subject` (defaults to the failed items' names), `instructions`, `priority` (`low`, `medium`, `high`, `critical`; defaults to the step's `work_order_priority`), `due_at`, `target` and `target_type` (`vehicle`, `trailer` or `equipment`; by default the step's `work_order_target`: the inspected vehicle or the driver's, or the trailer hitched to it). The step's default assignee (`work_order_assignee`, a vendor) is set on it.
+  - `inspection`: the public id of the inspection the work order is raised from. Its failed items become the work order's checklist, and its photos show with the work order's. When the inspection's form already raised a work order by itself, that one is used rather than a second.
+  - `photos`: up to five base64 images, filed on the work order (or, for `fixed_on_site` and `skipped`, on the order).
+
+  The work order records the order, the step and the inspection in its `meta` (`source: order_step`, `order_id`, `activity`, `inspection_submission_id`), and the answer is kept on the order (`meta.work_order_steps`). Answering a step again with `raised` updates the same work order. Answered with `201` and `{ step }`, as **List Order Step Work Orders** shows it.
+
+  The step's `work_order_rule` decides whether **Update Order Activity** lets it complete: `raised` once the work order exists, `fixed` only once it is closed. A skip with a reason, or a fix on site, satisfies either; a `stopped` step does not complete. When the work order's status or assignee changes, the order's driver is told with a `work_order_updated` push and a `work_order.updated` event on their `driver.{id}` channel (`{ work_order, code, status, from, order, activity }`).
+
+  `422` for a step that does not raise a work order, an answer the step does not offer, a skip without a reason, a fix without a note, a work order without a subject, an inspection not filed for this order, or an asset that is not the organization's. A driver's own token answers only steps of their own order (`403`).
+url: "{{base_url}}/{{namespace}}/orders/:id/work-orders"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+body:
+  type: json
+  content: |-
+    {
+      "activity": "raise_work_order",
+      "outcome": "raised",
+      "subject": "Chiller door seal torn",
+      "instructions": "Bottom of the door seal is torn, about 20 cm. Cold air escaping.",
+      "priority": "medium",
+      "due_at": "2026-12-04",
+      "target_type": "vehicle",
+      "inspection": "{{inspection_submission_id}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Answer an Order Step Work Order answers", function () {
+          pm.expect([201, 422], `got HTTP ${pm.response.code}`).to.include(pm.response.code);
+          if (pm.response.code === 201) {
+              const step = pm.response.json().step;
+              pm.expect(step).to.have.property("outcome");
+              pm.expect(step).to.have.property("satisfied");
+              if (step.work_order) {
+                  pm.environment.set("work_order_id", step.work_order.id);
+              }
+          }
+      });
+    language: text/javascript
+order: 14870

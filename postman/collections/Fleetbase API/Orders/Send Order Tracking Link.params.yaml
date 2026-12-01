@@ -1,0 +1,6 @@
+$kind: params
+fields:
+  - name: channel
+    type: string
+    required: true
+    description: "`sms` or `email` (the server sends the link), or `text`, `whatsapp` or `share` (the driver shared it from their own phone; recorded only)."

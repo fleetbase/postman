@@ -1,0 +1,8 @@
+$kind: params
+fields:
+  - name: ids
+    type: array
+    description: Notification ids to clear.
+  - name: all
+    type: boolean
+    description: Clear every notification of the driver.

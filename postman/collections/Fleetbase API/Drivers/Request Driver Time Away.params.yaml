@@ -1,0 +1,14 @@
+$kind: params
+fields:
+  - name: from
+    type: string
+    description: (Required) First day away, as YYYY-MM-DD.
+  - name: to
+    type: string
+    description: Last day away, as YYYY-MM-DD. Defaults to `from`.
+  - name: reason
+    type: string
+    description: Why, for dispatch. At most 250 characters.
+  - name: timezone
+    type: string
+    description: The timezone the days are in. Defaults to the driver's.

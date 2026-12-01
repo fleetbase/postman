@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/orders/:id/fail"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    id: "order_7YqM3KpL2n"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "not_home",
+        "outcome": "try_later",
+        "note": "Rang twice",
+        "calls": [{ "at": "2026-12-01T14:33:00Z", "duration_s": 32 }],
+        "latitude": 1.3101,
+        "longitude": 103.8101
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "attempt": {
+          "id": "attempt_pbnmrkaftc",
+          "number": 1,
+          "waypoint": "place_dgiinsif2f",
+          "waypoint_name": "Harbour View Pharmacy",
+          "reason": "not_home",
+          "reason_label": "Customer not there",
+          "note": "Rang twice",
+          "calls": [{ "at": "2026-12-01T14:33:00.000000Z", "duration_s": 32 }],
+          "photos": [],
+          "location": { "latitude": 1.3101, "longitude": 103.8101 },
+          "distance_m": 12,
+          "occurred_at": "2026-12-01T14:36:02.000000Z",
+          "recorded_at": "2026-12-01T14:36:02.000000Z",
+          "driver": "driver_6y3vno4akf",
+          "driver_name": "Ade Okafor",
+          "outcome": "try_later",
+          "status": "applied",
+          "decided_by": "driver",
+          "decide_by": null,
+          "instruction": null,
+          "overridden": null,
+          "neighbour": null,
+          "safe_place": null,
+          "proof": null,
+          "applied_at": "2026-12-01T14:36:05.000000Z",
+          "moved": { "waypoint": false, "manifest_stops": 1 }
+        },
+        "order": {
+          "id": "order_7YqM3KpL2n",
+          "status": "started",
+          "meta": { "delivery_attempts": ["…the attempts, oldest first…"] }
+        }
+      }

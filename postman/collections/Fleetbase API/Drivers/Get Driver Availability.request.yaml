@@ -1,0 +1,27 @@
+$kind: http-request
+name: "Get Driver Availability"
+description: |-
+  When the driver can work, as they told dispatch from the Navigator app (**Me › My shifts**):
+
+  - `weekly`: the hours dispatch approved for each weekday, Monday first: `{ day, available, from, to }` (`day` 1 is Monday; `available` is `null` for a day with nothing on record).
+  - `request`: hours the driver asked for that dispatch has not approved: `status` `pending` (waiting) or `rejected` (declined, with `reviewed_by` and `decline_reason`), `sent_at`, and `days` in the same shape. `null` when there is none.
+  - `time_away`: days away the driver asked for, from 60 days back: `{ id, from, to, status, reason, sent_at, reviewed_at, reviewed_by, decline_reason }`, `status` one of `pending`, `approved` or `rejected`.
+
+  Dispatch approves or declines both in the console (the driver's Schedule). A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/availability"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Driver Availability returns the week and time away", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.weekly).to.be.an("array").with.lengthOf(7);
+          pm.expect(body.time_away).to.be.an("array");
+      });
+    language: text/javascript
+order: 14220

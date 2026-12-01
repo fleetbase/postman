@@ -1,0 +1,14 @@
+$kind: params
+fields:
+  - name: ids
+    type: array
+    description: Notification ids to mark read.
+  - name: subject
+    type: string
+    description: Mark everything about this order, issue or other subject read.
+  - name: kind
+    type: string
+    description: Mark everything of this kind read.
+  - name: all
+    type: boolean
+    description: Mark every unread notification read.

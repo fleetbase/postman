@@ -1,0 +1,34 @@
+$kind: http-request
+name: "List Driver Shifts"
+description: |-
+  A driver's shifts for a range of days, as dispatch planned them in Fleet-Ops' scheduler: what the Navigator app shows on Home (today's shift) and under **Me › My shifts** (the week).
+
+  Days are cut in `timezone` when given (the phone's), else the driver's, their organization's, or the server's. Without `from` and `to`, this week, Monday to Sunday. At most two months at a time. Cancelled shifts are left out.
+
+  Each shift in `shifts` (and `today`, the shift running now or the first of today's that has not ended, and `next`, the next to start):
+
+  - `id`, `start_at`, `end_at`, `date` (the day it starts, in the timezone), `status` (the scheduler's), and `state`: `upcoming`, `on_shift`, `done` or `cancelled`.
+  - `depot` (`{ name }`) and `vehicle` (`{ id, name, plate }`) when known; `break`, the planned break (`{ start_at, end_at, minutes }`).
+  - `started_at` and `worked_s`: when the driver came on duty that day and their time on duty, for a shift that has begun.
+  - `work`: today's orders and their waypoints (`{ orders, waypoints }`).
+  - `changed`: what dispatch changed (`{ at, by, from_start_at, from_end_at, from_status }`) until the driver has seen it (**Mark Driver Shift Seen**); `null` otherwise.
+
+  `week` sums the range: `shifts`, `planned_s` (less planned breaks) and `worked_s`. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/shifts"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose shifts to list.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("List Driver Shifts returns the shifts and the week", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.shifts).to.be.an("array");
+          pm.expect(body.week).to.be.an("object");
+          pm.expect(body.timezone).to.be.a("string");
+      });
+    language: text/javascript
+order: 14200

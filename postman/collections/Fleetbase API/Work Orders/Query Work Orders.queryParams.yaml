@@ -24,6 +24,9 @@ fields:
   - name: issue
     type: string
     description: Only the work orders raised for this issue (its public id).
+  - name: order
+    type: string
+    description: Only the work orders raised at the steps of this order (its public id). A driver's own token may name only their own orders; without `order` it lists the work orders on their vehicle.
   - name: priority
     type: string
     description: Filter by priority.

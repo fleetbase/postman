@@ -1,0 +1,18 @@
+$kind: queryParams
+fields:
+  - name: kind
+    type: string
+    required: false
+    description: Only notifications of this kind, one of `order`, `issue`, `document`, `shift`, `message`, `money`, `vehicle` or `other`.
+  - name: unread
+    type: boolean
+    required: false
+    description: When `1`, only unread notifications.
+  - name: page
+    type: integer
+    required: false
+    description: Page to return, from 1. `meta.has_more` says whether there is another.
+  - name: limit
+    type: integer
+    required: false
+    description: Notifications per page. Defaults to 50; at most 100.

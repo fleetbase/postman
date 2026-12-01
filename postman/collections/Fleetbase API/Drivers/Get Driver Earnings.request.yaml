@@ -1,0 +1,37 @@
+$kind: http-request
+name: "Get Driver Earnings"
+description: |-
+  A driver's pay per job for a period, as **Me › Earnings** shows it. Only when the organization shows drivers their pay (FleetOps → Settings → Navigator App → Driver pay); otherwise the answer is `{ "visible": false, "cash_held": [...] }` and the app shows no pay at all.
+
+  Each finished job pays the organization's rule (a rate per completed job, more per extra waypoint, an amount for a job that could not be delivered) unless dispatch set its pay on the order (`meta.driver_pay`), plus any tip. A job whose pay is held while a complaint is looked at has `status: on_hold` and `hold_reason`, and is left out of the totals.
+
+  - `total`, `pay`, `tips`, `jobs_count`, `on_hold`: the period's figures in minor units.
+  - `seconds_online`: time on duty in the period, or `null`.
+  - `cash_held`: cash on delivery the driver holds (the company's money, not pay).
+  - `bars`: one per day of the period.
+  - `days`: per day, the jobs, newest first: `{ id, tracking_number, place, finished_at, status, hold_reason, currency, pay, parts, tip, payment, cash_amount, offer }`.
+  - `payout`: the payout this period's pay goes out in, `{ date, from, to, jobs, amount, currency, status }`, with `status` `upcoming`, `paid`, `failed` or `null` when not known.
+  - `payout_failed`: the latest payout, when it failed (from the Ledger extension), with `failure_reason`. Bank details are never asked for or shown.
+url: "{{base_url}}/{{namespace}}/drivers/:id/earnings"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+queryParams:
+  period: week
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Driver Earnings answers, with pay only when the organization shows it", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.visible).to.be.a("boolean");
+          pm.expect(body.cash_held).to.be.an("array");
+          if (body.visible) {
+              pm.expect(body.days).to.be.an("array");
+              pm.expect(body.payout).to.be.an("object");
+          }
+      });
+    language: text/javascript
+order: 13600

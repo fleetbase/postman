@@ -1,0 +1,14 @@
+$kind: queryParams
+fields:
+  - name: from
+    type: string
+    required: false
+    description: First day, as YYYY-MM-DD. Defaults to this week's Monday.
+  - name: to
+    type: string
+    required: false
+    description: Last day, as YYYY-MM-DD. Defaults to six days after `from`.
+  - name: timezone
+    type: string
+    required: false
+    description: Where the days are cut, such as Europe/London. Defaults to the driver's timezone.

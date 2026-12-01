@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/orders/:id/returned"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    id: "order_7YqM3KpL2n"
+  body:
+    type: json
+    content: |-
+      {}
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "attempt": {
+          "id": "attempt_q2w8e7r6t5",
+          "number": 1,
+          "reason": "unsafe",
+          "reason_label": "Unsafe",
+          "outcome": "depot",
+          "depot": { "id": "place_o7qiinbnhd", "name": "Poole depot" },
+          "status": "returned",
+          "returned_at": "2026-12-01T16:02:11.000000Z"
+        },
+        "order": {
+          "id": "order_7YqM3KpL2n",
+          "status": "failed"
+        }
+      }

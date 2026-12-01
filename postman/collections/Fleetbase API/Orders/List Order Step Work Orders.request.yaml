@@ -1,0 +1,27 @@
+$kind: http-request
+name: "List Order Step Work Orders"
+description: |-
+  The steps of the order that were answered with **Answer an Order Step Work Order**, oldest first, as `{ steps: [...] }`. Each step:
+
+  - `activity`, `activity_status`: the step.
+  - `outcome` (`raised`, `stopped`, `skipped`, `fixed_on_site`), `reason`, `note`.
+  - `rule`: the step's `work_order_rule` (`raised` or `fixed`), and `satisfied`: whether the answer lets the step complete under it now.
+  - `inspection`: the inspection it was raised from.
+  - `work_order`: `id`, `code`, `subject`, `instructions`, `status`, `priority`, `due_at`, `opened_at`, `closed_at`, `is_fixed`, `target` (`id`, `type`, `name`, `plate_number`), `assignee_name`, `photos` (`[{ id, url, from }]`, the work order's then the inspection's) and `track`: Raised, Assigned, In progress and Fixed (`[{ key, done, at, ... }]`; the times come from the work order's activity log where it records them, `fixed` also carries `due_at` and `canceled`).
+
+  A driver's own token reads only their own orders (`403`).
+url: "{{base_url}}/{{namespace}}/orders/:id/work-orders"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("List Order Step Work Orders answers", function () {
+          pm.expect(pm.response.code).to.equal(200);
+          pm.expect(pm.response.json()).to.have.property("steps");
+      });
+    language: text/javascript
+order: 14880

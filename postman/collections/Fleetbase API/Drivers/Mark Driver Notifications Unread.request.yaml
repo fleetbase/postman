@@ -1,0 +1,17 @@
+$kind: http-request
+name: "Mark Driver Notifications Unread"
+description: |-
+  Marks notifications unread again; the Navigator app's **Undo** after **Mark all read**. Answers with the new unread counts in `meta`.
+url: "{{base_url}}/{{namespace}}/drivers/:id/notifications/unread"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose notifications to mark unread.
+body:
+  type: json
+  content: |-
+    {
+      "ids": ["{{notification_id}}"]
+    }
+order: 13400
