@@ -7,7 +7,9 @@ description: |-
 
   `revision` goes up whenever stops are added, removed or re-sequenced. `status` moves from `draft` to `active` when the driver goes online or opens it, to `in_progress` on the first arrival, and to `completed` when every stop is done or skipped.
 
-  Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked` with `locked_by` (`driver` for a driver's "do this one next" pin, `dispatch` otherwise, `null` when not locked), `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`.
+  Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked` with `locked_by` (`driver` for a driver's "do this one next" pin, `dispatch` otherwise, `null` when not locked), `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`. An order's waypoint carries `customer` (`name`, `phone`) when dispatch named someone to ask for on the waypoint itself, else `null`.
+
+  `pending_proposals` (on Retrieve a Manifest only) lists the changes the driver made that wait for dispatch to approve, when the organisation holds drivers' route changes for approval: each with its `id`, `change` (`sequence`, `pin`, `stop_added`, `order_waypoint`), a `summary` to show, `created_at`, and by change `stop_ids` and `moved` (the proposed order), `pinned` (the waypoint to do next), `stop` (`kind`, `label`, `name`) or `order` (`id`, `tracking_number`, `place`). It is empty when nothing is waiting. Dispatch approves or declines them in the console; the driver hears the answer as a push and a `driver.route_proposal` event, and every change to the route as `manifest.changed` on the driver's channel.
 example: |
   {
     "id": "manifest_7KpQ2Rx9Vz",
@@ -53,6 +55,7 @@ example: |
         "notes": null,
         "pod_required": null,
         "pod_method": null,
+        "customer": null,
         "meta": null,
         "place": { "id": "place_Fq2Lm9Pz1c", "name": "Depot", "address": "1 Depot Road" },
         "order": { "id": "order_9TzQ1xWm3a", "tracking_number": "TRK2608230001", "status": "enroute", "internal_id": null, "type": "transport" }
@@ -84,9 +87,19 @@ example: |
         "notes": null,
         "pod_required": false,
         "pod_method": null,
+        "customer": { "name": "Martin Hale", "phone": "+441929480233" },
         "meta": null,
         "place": { "id": "place_Kp4Wn7Qs2d", "name": "Harbour Front", "address": "12 Harbour Front Ave" },
         "order": { "id": "order_9TzQ1xWm3a", "tracking_number": "TRK2608230001", "status": "enroute", "internal_id": null, "type": "transport" }
+      }
+    ],
+    "pending_proposals": [
+      {
+        "id": "8b7a8699-c172-4144-ae99-cd776201bc6d",
+        "change": "stop_added",
+        "summary": "Ron asked to add Shell Orchard · waiting for approval",
+        "created_at": "2026-08-23T08:55:12.000000Z",
+        "stop": { "kind": "fuel", "name": "Shell Orchard" }
       }
     ],
     "updated_at": "2026-08-23T09:02:00.000000Z",
