@@ -1,0 +1,38 @@
+$kind: queryParams
+fields:
+  - name: order
+    type: string
+    required: false
+    description: Only this order's attempts (its public id).
+  - name: driver
+    type: string
+    required: false
+    description: Only this driver's attempts (their public id). A driver's own token is always narrowed to themselves.
+  - name: reason
+    type: string
+    required: false
+    description: Only these reasons, comma separated, such as `not_home,no_access`.
+  - name: outcome
+    type: string
+    required: false
+    description: Only these outcomes, comma separated, such as `depot,reschedule`.
+  - name: status
+    type: string
+    required: false
+    description: Only these statuses, comma separated, such as `awaiting_dispatch`.
+  - name: from
+    type: string
+    required: false
+    description: Attempts on or after this day (YYYY-MM-DD).
+  - name: to
+    type: string
+    required: false
+    description: Attempts on or before this day (YYYY-MM-DD).
+  - name: limit
+    type: integer
+    required: false
+    description: How many per page. Defaults to 25; at most 100.
+  - name: page
+    type: integer
+    required: false
+    description: The page.

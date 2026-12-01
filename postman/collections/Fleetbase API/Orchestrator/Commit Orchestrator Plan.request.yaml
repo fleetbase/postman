@@ -3,6 +3,8 @@ description: |-
   Commits a proposed orchestrator plan by creating manifests and applying vehicle and driver assignments to orders. Assignment records must use public resource IDs.
 
   This endpoint is engine-agnostic: commit the `assignments` returned by route-aware VROOM, VROOM capacity-only, native capacity-only, or multi-phase orchestration runs. Do not submit internal UUIDs or database IDs.
+
+  Each order becomes one stop per point: its pickup, each of its waypoints and its drop-off. The drop-off takes the order's `sequence`, its waypoints come just before it, and its pickup just before the delivery numbered `pickup_sequence` (as route-aware VROOM interleaves pickups), else just before its own drop-off. A driver who already has an open manifest for the day gets the plan on that one: what is done or under way stays at the front, the committed orders follow in the planned order, and the driver's other stops after them.
 url: "{{base_url}}/{{namespace}}/orchestrator/commit"
 method: POST
 headers:
@@ -19,6 +21,8 @@ body:
           "vehicle_id": "{{vehicle_id}}",
           "driver_id": "{{driver_id}}",
           "sequence": 1,
+          "pickup_sequence": 1,
+          "pickup_arrival": 1778917800,
           "arrival": 1778918400,
           "duration": 900,
           "distance": 4200

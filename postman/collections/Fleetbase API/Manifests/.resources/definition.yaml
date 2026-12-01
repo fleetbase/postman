@@ -1,6 +1,8 @@
 $kind: collection
 description: |-
-  Manifests are produced by dispatch: `POST /orchestrator/commit` creates them from a plan. This folder is ordered after Orchestrator so it has one to address.
+  Every driver-day has a manifest. It is built automatically when an order is assigned or dispatched to a driver (and on `GET drivers/{id}/manifests?ensure=today`), and `POST /orchestrator/commit` builds them in bulk from a plan. This folder is ordered after Orchestrator so it has one to address.
+
+  An order puts one stop on the route for its pickup, one for each of its waypoints and one for its drop-off. Completing a waypoint in the order flow completes its stop, and completing a stop runs the order flow at that point where it can (see Update a Manifest Stop).
 
   A manifest is a driver's route: an order-agnostic sequence of stops which may span several orders, or none the driver has seen as an order.
 

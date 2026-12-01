@@ -29,6 +29,7 @@ response:
       {
         "attempt": {
           "id": "attempt_pbnmrkaftc",
+          "order": "order_7YqM3KpL2n",
           "number": 1,
           "waypoint": "place_dgiinsif2f",
           "waypoint_name": "Harbour View Pharmacy",
@@ -36,6 +37,7 @@ response:
           "reason_label": "Customer not there",
           "note": "Rang twice",
           "calls": [{ "at": "2026-12-01T14:33:00.000000Z", "duration_s": 32 }],
+          "work_order": null,
           "photos": [],
           "location": { "latitude": 1.3101, "longitude": 103.8101 },
           "distance_m": 12,
@@ -43,7 +45,9 @@ response:
           "recorded_at": "2026-12-01T14:36:02.000000Z",
           "driver": "driver_6y3vno4akf",
           "driver_name": "Ade Okafor",
+          "vehicle": null,
           "outcome": "try_later",
+          "outcome_label": "Try again later today",
           "status": "applied",
           "decided_by": "driver",
           "decide_by": null,
@@ -51,13 +55,20 @@ response:
           "overridden": null,
           "neighbour": null,
           "safe_place": null,
+          "depot": null,
+          "reschedule_date": null,
+          "reschedule_asked": false,
+          "moved": { "waypoint": false, "manifest_stops": 1 },
           "proof": null,
+          "proof_url": null,
           "applied_at": "2026-12-01T14:36:05.000000Z",
-          "moved": { "waypoint": false, "manifest_stops": 1 }
+          "returned_at": null,
+          "updated_at": "2026-12-01T14:36:05.000000Z",
+          "created_at": "2026-12-01T14:36:02.000000Z"
         },
         "order": {
           "id": "order_7YqM3KpL2n",
           "status": "started",
-          "meta": { "delivery_attempts": ["…the attempts, oldest first…"] }
+          "delivery_attempts": ["…the order's attempts, oldest first…"]
         }
       }

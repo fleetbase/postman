@@ -43,6 +43,7 @@ example: |
     "distance": 0,
     "time": 0,
     "meta": {},
+    "delivery_attempts": [],
     "dispatched_at": null,
     "started_at": null,
     "scheduled_at": null,
@@ -94,7 +95,7 @@ fields:
     description: Order type resolved from the order configuration.
   - name: status
     type: string
-    description: Current order lifecycle status.
+    description: "Current order lifecycle status: one of the order config's activity codes, or a failed delivery's `attempt_failed`, `returning` or `returned`, which every order flow has (see `Report a Failed Delivery`)."
   - name: pod_method
     type: string
     description: Proof-of-delivery method required for the order.
@@ -137,6 +138,9 @@ fields:
   - name: meta
     type: object
     description: Additional order metadata.
+  - name: delivery_attempts
+    type: array
+    description: "Failed delivery attempts on the order, oldest first: Delivery Attempt objects (see `Delivery Attempts`). Empty when every delivery went through."
   - name: dispatched_at
     type: timestamp
     description: Timestamp when the order was dispatched.

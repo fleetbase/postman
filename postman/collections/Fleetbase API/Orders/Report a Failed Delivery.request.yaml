@@ -1,17 +1,17 @@
 $kind: http-request
 name: "Report a Failed Delivery"
 description: |-
-  The driver could not deliver: why, what they did to show they tried, and what happens to the parcel. The attempt is kept on the order as `meta.delivery_attempts` (oldest first) and answered with `{ attempt, order }`.
+  The driver could not deliver: why, what they did to show they tried, and what happens to the parcel. Each attempt is a Delivery Attempt (see `Delivery Attempts`); the order lists its own as `delivery_attempts` (oldest first). Answers `{ attempt, order }`: the Delivery Attempt and the order as it now is.
 
-  **A new attempt** needs `reason`: `not_home`, `refused`, `damaged`, `wrong_address`, `no_access`, `unsafe` or `other`. The evidence is optional: `note`, `calls` (`[{ at, duration_s? }]`, calls placed from the app), `photos` (base64, or files as `photos[]`; each becomes a proof on the order, remarked `Attempt N · Photo`), `latitude`/`longitude` (where the driver was; the attempt keeps `distance_m` from the stop) and `occurred_at`. On an order with several stops, `waypoint` is the place id of the stop that failed; without it the order's current stop is used.
+  **A new attempt** needs `reason`: `not_home`, `refused`, `damaged`, `wrong_address`, `no_access`, `unsafe` or `other`. The evidence is optional: `note`, `calls` (`[{ at, duration_s? }]`, calls placed from the app), `photos` (base64, or files as `photos[]`; each becomes a proof of the attempt, remarked `Attempt N · Photo`, and is listed in the order's proofs too), `latitude`/`longitude` (where the driver was; the attempt keeps `distance_m` from the stop), `occurred_at` and `work_order` (the id of a work order raised on the order's step that the attempt follows from). On an order with several stops, `waypoint` is the place id of the stop that failed; without it the order's current stop is used.
 
   Then one of:
 
   - `outcome`, which the server applies:
-    - `try_later`: the stop goes to the end of the driver's route (after the order's other waypoints, and last on the driver's manifest) and the order heads for its next stop.
+    - `try_later`: the stop goes to the end of the driver's route (after the order's other waypoints, and last on the driver's manifest), the order heads for its next stop, and it goes back to the step it was at before the attempt.
     - `neighbour`: needs `neighbour_name` and `neighbour_house`, and takes a `signature` (base64 PNG). The stop (or the order) is completed with the signature as its proof.
     - `safe_place`: needs a photo, `safe_place_photos` (or the attempt's `photos`), with `safe_place` saying where. Completed with the photo as its proof.
-    - `depot`: the order's return place (else its pickup) becomes its return and its destination. The parcel is handed in with **Hand In a Failed Delivery at the Depot**.
+    - `depot`: the order's return place (else its pickup) becomes its return and its destination, and the order is `returning`. The parcel is handed in with **Hand In a Failed Delivery at the Depot**.
     - `reschedule`: asks dispatch for another day; the attempt waits (`status: awaiting_dispatch`, `reschedule_asked: true`) until dispatch gives the day.
   - `ask_dispatch: true` (or no `outcome`), when the organization has dispatch decide failed deliveries (`failed_delivery.dispatch_decides` in **Get Navigator Settings**). The attempt waits for dispatch (`status: awaiting_dispatch`, with `decide_by`), the stop goes to the end of the route meanwhile, and the attempt is posted to the order's chat with dispatch. If dispatch does not answer by `decide_by`, it falls back to `try_later`. Dispatch's answer reaches the driver as an `order_changed` push and socket event with `changes: ["delivery_attempt"]`.
 
@@ -19,7 +19,7 @@ description: |-
 
   What the driver may choose depends on the reason and the order: `refused` and `damaged` parcels and cash on delivery are never left with a neighbour or in a safe place, `unsafe` allows only `try_later` and `depot`, and the organization can turn neighbours and safe places off. The organization can also ask for a call first (`failed_delivery.call_first`): then an attempt without `calls` is refused, unless the reason is `unsafe`.
 
-  Every attempt adds a tracking status to the order ("Attempt 1 failed", code `ATTEMPT_FAILED`, or the order config's own `attempt_failed` / `delivery_failed` activity when it has one) and fires the organization's **Order Failed** notification and the `order.failed` webhook.
+  Every attempt moves the order to `attempt_failed` (a tracking status "Attempt 1 failed", code `ATTEMPT_FAILED`; the order config's own `attempt_failed` or `delivery_failed` activity, with its events, when it has one), then on as its outcome says (see **Failed deliveries** under Orders). It raises the `order.delivery_attempt_failed` webhook and the organization's **Order Failed** notification; going back to the depot raises `order.returning`, and handing the parcel in `order.returned`.
 
   `422` for a missing or unknown reason or outcome, an outcome not allowed here, a neighbour without a name and house, a safe place without a photo, a call that was required, or an order that has finished. A driver's own token reports only on their own order (`403`).
 url: "{{base_url}}/{{namespace}}/orders/:id/fail"
@@ -54,6 +54,7 @@ scripts:
               pm.expect(body).to.have.property("attempt");
               pm.expect(body).to.have.property("order");
               pm.expect(body.attempt).to.have.property("status");
+              pm.expect(body.order).to.have.property("delivery_attempts");
           }
       });
     language: text/javascript

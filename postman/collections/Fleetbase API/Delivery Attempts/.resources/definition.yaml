@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  Failed delivery attempts: why a driver could not deliver, what they did to show they tried (calls, photos, a note, where they were), and what happened to the parcel. Drivers report them with `Report a Failed Delivery` (under Orders); each order lists its own as `delivery_attempts`. These endpoints list them across orders, for reporting.
+
+  `status` is `awaiting_dispatch` (dispatch has to answer, or the driver asked for another day and dispatch has to give the date), `applied` (the outcome took effect) or `returned` (the parcel is back at the depot). `outcome` is `try_later`, `neighbour`, `safe_place`, `depot` or `reschedule`, and null while dispatch decides. `decided_by` is `driver`, `dispatch` or `fallback` (nobody answered in time). Requires Fleet-Ops v0.7.4.
+order: 8060

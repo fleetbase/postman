@@ -6,6 +6,8 @@ description: |-
   A manifest is a driver's route: an order-agnostic sequence of stops which may span several orders, or none the driver has seen as an order.
 
   Defaults to a recent window rather than the driver's whole history. Use `status` and `on` to narrow it further.
+
+  With `ensure=today`, today's manifest (in the driver's timezone) is built from the orders the driver holds when it has not been yet, and brought in step with them: stops are added for orders new to the driver, taken off for orders taken away or canceled, and completed for points the order flow has finished. A driver with no work today gets no manifest. A driver's own token may list only their own manifests.
 url: "{{base_url}}/{{namespace}}/drivers/:id/manifests"
 method: GET
 pathVariables:

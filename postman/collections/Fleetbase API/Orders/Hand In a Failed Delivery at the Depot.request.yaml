@@ -1,7 +1,7 @@
 $kind: http-request
 name: "Hand In a Failed Delivery at the Depot"
 description: |-
-  The parcel of a failed delivery whose outcome was `depot` (see **Report a Failed Delivery**) is back at the depot. The order ends: it takes the order config's `returned` (or `failed`) activity when it has one, else status `failed` with a "Returned to depot" tracking status. The attempt's `status` becomes `returned`, and the driver's current job is cleared. Answers `{ attempt, order }`.
+  The parcel of a failed delivery whose outcome was `depot` (see **Report a Failed Delivery**) is back at the depot. The order ends `returned` (the order config's own `returned` activity when it has one, else a "Returned to depot" tracking status, code `RETURNED`) and raises the `order.returned` webhook. The attempt's `status` becomes `returned`, with `returned_at`, and the driver's current job is cleared. `Update Order Activity` with the `returned` activity, which `Get Order Next Activity` offers while the order is `returning`, does the same. Answers `{ attempt, order }`: the Delivery Attempt and the order.
 
   `latitude`/`longitude` (optional) record where it was handed in.
 

@@ -2,13 +2,21 @@ $kind: object
 name: Manifest
 description: |-
   A route assigned to a driver for a day, made of ordered stops.
+
+  Every driver-day has one: it is built automatically from the orders the driver holds (one stop for each order's pickup, each of its waypoints and its drop-off), kept in step as orders are assigned, dispatched, taken away or canceled, and built in bulk by the orchestrator.
+
+  `revision` goes up whenever stops are added, removed or re-sequenced. `status` moves from `draft` to `active` when the driver goes online or opens it, to `in_progress` on the first arrival, and to `completed` when every stop is done or skipped.
+
+  Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked`, `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`.
 example: |
   {
     "id": "manifest_7KpQ2Rx9Vz",
     "status": "in_progress",
+    "revision": 4,
     "scheduled_date": "2026-08-23",
     "started_at": "2026-08-23T07:12:04.000000Z",
     "completed_at": null,
+    "optimized_at": "2026-08-23T06:41:00.000000Z",
     "total_distance_m": 41200,
     "total_duration_s": 5400,
     "stop_count": 8,
@@ -17,6 +25,68 @@ example: |
     "driver_name": "Ron",
     "vehicle_name": "EAS-01",
     "notes": null,
+    "stops": [
+      {
+        "id": "mstop_3hQ9kLm2Xa",
+        "status": "completed",
+        "sequence": 1,
+        "estimated_arrival": "2026-08-23T07:30:00.000000Z",
+        "actual_arrival": "2026-08-23T07:28:12.000000Z",
+        "distance_from_prev_m": 0,
+        "duration_from_prev_s": 0,
+        "kind": "order_point",
+        "role": "pickup",
+        "locked": false,
+        "added_by": "system",
+        "label": null,
+        "planned_duration_s": null,
+        "type": "pickup",
+        "position": 1,
+        "position_total": 3,
+        "waypoint_id": null,
+        "waypoint_index": null,
+        "waypoint_total": 1,
+        "time_window_start": null,
+        "time_window_end": null,
+        "service_time": null,
+        "notes": null,
+        "pod_required": null,
+        "pod_method": null,
+        "meta": null,
+        "place": { "id": "place_Fq2Lm9Pz1c", "name": "Depot", "address": "1 Depot Road" },
+        "order": { "id": "order_9TzQ1xWm3a", "tracking_number": "TRK2608230001", "status": "enroute", "internal_id": null, "type": "transport" }
+      },
+      {
+        "id": "mstop_8Pw2Rt5NcY",
+        "status": "pending",
+        "sequence": 2,
+        "estimated_arrival": "2026-08-23T08:05:00.000000Z",
+        "actual_arrival": null,
+        "distance_from_prev_m": 6200,
+        "duration_from_prev_s": 840,
+        "kind": "order_point",
+        "role": "waypoint",
+        "locked": false,
+        "added_by": "system",
+        "label": null,
+        "planned_duration_s": 300,
+        "type": "waypoint",
+        "position": 2,
+        "position_total": 3,
+        "waypoint_id": "waypoint_Lx8Qa2Rm4T",
+        "waypoint_index": 1,
+        "waypoint_total": 1,
+        "time_window_start": null,
+        "time_window_end": "2026-08-23T09:00:00.000000Z",
+        "service_time": 300,
+        "notes": null,
+        "pod_required": false,
+        "pod_method": null,
+        "meta": null,
+        "place": { "id": "place_Kp4Wn7Qs2d", "name": "Harbour Front", "address": "12 Harbour Front Ave" },
+        "order": { "id": "order_9TzQ1xWm3a", "tracking_number": "TRK2608230001", "status": "enroute", "internal_id": null, "type": "transport" }
+      }
+    ],
     "updated_at": "2026-08-23T09:02:00.000000Z",
     "created_at": "2026-08-23T06:40:00.000000Z"
   }

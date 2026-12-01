@@ -19,6 +19,12 @@ fields:
       - name: sequence
         type: integer
         description: Stop sequence for the order within the vehicle route.
+      - name: pickup_sequence
+        type: integer
+        description: Optional. The order's pickup comes just before the delivery with this sequence (an earlier one when the solver interleaved pickups). Without it the pickup comes just before the order's own drop-off.
+      - name: pickup_arrival
+        type: integer
+        description: Optional. Estimated arrival at the pickup as a Unix timestamp.
       - name: arrival
         type: integer
         description: Estimated arrival time as a Unix timestamp.

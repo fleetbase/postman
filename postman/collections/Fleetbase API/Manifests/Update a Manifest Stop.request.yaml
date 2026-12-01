@@ -3,9 +3,18 @@ name: "Update a Manifest Stop"
 description: |-
   Marks a stop on a manifest as arrived, completed or skipped.
 
-  Status changes run through the manifest's own transitions rather than writing a column, so arrival and completion timestamps are recorded and a manifest completes itself when its last stop does.
+  Status changes run through the manifest's own transitions rather than writing a column, so arrival and completion timestamps are recorded, the first arrival starts the manifest (`in_progress`), and a manifest completes itself when its last stop does.
 
-  Any other status is refused and changes nothing.
+  A stop and the order point it stands for follow one rule both ways. Arriving and skipping change only the stop. Completing a stop whose point the order flow has already finished just marks it. Otherwise the order's next step at that point is run when it is the completing step and needs nothing captured (it is the same as completing the point from the order). When the order needs more, nothing changes and the answer is `409` with a `code`:
+
+  - `order_not_started` — the order has not been started;
+  - `pickup_first` — the order's pickup is not done yet;
+  - `order_flow_required` — the order has a step to do first (`next_activity` names it);
+  - `proof_required` — the order needs proof of delivery here; complete it from the order;
+  - `order_flow_refused` — the order's config refused the step (the reason is in `error`);
+  - `order_canceled` — the order was canceled; the stop can only be skipped.
+
+  A stop of no order (fuel, break, depot, custom) is simply marked. Any other status is refused (`422`) and changes nothing.
 url: "{{base_url}}/{{namespace}}/manifest-stops/:id"
 method: PATCH
 pathVariables:
