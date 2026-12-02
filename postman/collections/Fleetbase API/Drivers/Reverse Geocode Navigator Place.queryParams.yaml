@@ -1,0 +1,14 @@
+$kind: queryParams
+fields:
+  - name: latitude
+    type: number
+    required: true
+    description: The point's latitude (or send `near` as `latitude,longitude`).
+  - name: longitude
+    type: number
+    required: true
+    description: The point's longitude.
+  - name: limit
+    type: integer
+    required: false
+    description: Up to 10 addresses (default 6).
