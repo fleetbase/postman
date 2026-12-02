@@ -1,11 +1,17 @@
 $kind: http-request
 name: "List Vehicle Documents"
 description: |-
-  Lists a vehicle's papers — insurance certificate, registration, roadworthiness certificate, operator licence, permits — soonest to end first, papers with no end date last.
+  Lists the papers a vehicle carries — insurance certificate, registration, roadworthiness certificate, operator licence, permits — soonest to end first, papers with no end date last, and names the papers it needs that are not on file.
 
-  The organization keeps the papers in the console (the vehicle's Papers tab); this endpoint only reads them. Each paper has a `type` (`insurance`, `registration`, `roadworthiness`, `operator_licence`, `permit`, `tax` or `other`), the `title`, `number`, `issuer` and `holder` written on it, `expires_at` (a date, or null when it does not end), and the `file` itself.
+  The organization keeps the papers in the console (the vehicle's Papers tab) and decides the kinds of paper its vehicles need (Settings › Vehicle papers): each kind has a name, what its number is called, whether it ends and how many days before the end it is flagged, which vehicles need it, and whether the driver carries it. This endpoint only reads them.
 
-  `status` is `valid`, `expiring` (it ends within 30 days), `expired` or `no_expiry`, and `days_left` counts the days to `expires_at` (negative once it has passed). `summary` counts the expired and expiring papers and names the one that ends next.
+  Each paper has `kind_id` and `kind_name` (the kind it is, named as the organization names it; use `kind_name` when speaking of the paper), `number_label` (what its number is called, e.g. "Policy number"; null when the kind has no number), `warn_days`, the `title`, `number`, `issuer` and `holder` written on it, `expires_at` (a date, or null when it does not end), `replaces` (the id of the paper it renewed, or null), and the `file` itself. `type` (`insurance`, `registration`, `roadworthiness`, `operator_licence`, `permit`, `tax` or `other`) is kept for older clients.
+
+  `status` is `valid`, `expiring` (it ends within the kind's `warn_days`, 30 for a paper with no kind), `expired` or `no_expiry`, and `days_left` counts the days to `expires_at` (negative once it has passed).
+
+  `missing` lists the kinds the vehicle needs, and the driver carries, that have no paper on file: `{ kind_id, name }`. `summary` counts the expired, expiring and missing papers and names the one that ends next.
+
+  Only what the driver carries is listed: papers of an office-only kind, papers that have been renewed, and renewals that have not started yet are left out.
 
   A driver signed in with their own token reads only the papers of the vehicle they are assigned to; any other vehicle answers 404. An organization's API key reads any of its vehicles'.
 url: "{{base_url}}/{{namespace}}/vehicles/:id/documents"
@@ -30,6 +36,18 @@ scripts:
               pm.expect(document.id).to.match(/^file_/);
               pm.expect(["valid", "expiring", "expired", "no_expiry"]).to.include(document.status);
               pm.expect(document).to.not.have.property("uuid");
+              pm.expect(document).to.have.property("kind_id");
+              pm.expect(document).to.have.property("kind_name");
+              pm.expect(document).to.have.property("number_label");
+              pm.expect(document.warn_days).to.be.a("number");
+          });
+      });
+      pm.test("Papers the vehicle needs and lacks are named", () => {
+          pm.expect(body.missing).to.be.an("array");
+          pm.expect(body.summary.missing).to.be.a("number");
+          body.missing.forEach((kind) => {
+              pm.expect(kind.kind_id).to.be.a("string");
+              pm.expect(kind.name).to.be.a("string");
           });
       });
 examples: ./.resources/List Vehicle Documents.resources/examples
