@@ -3,7 +3,15 @@ fields:
   - name: kind
     type: string
     required: true
-    description: "`fuel`, `break`, `depot` or `custom`."
+    description: "`fuel`, `break`, `depot` or `custom`. Not needed with `order`."
+  - name: order
+    type: string
+    required: false
+    description: "Dry run only: price the gaps for a waypoint on this order (one of the driver's) instead of a stop of no order."
+  - name: role
+    type: string
+    required: false
+    description: "With `order`: `pickup` or `dropoff` (the default)."
   - name: place
     type: string
     required: false

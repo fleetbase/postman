@@ -20,19 +20,31 @@ response:
         "matrix": "valhalla",
         "fallback_reason": null,
         "objective": "time",
+        "scope": { "type": "all", "from_stop": null, "count": null, "keep_next": true },
+        "end_at": null,
         "unchanged": false,
         "moved": 2,
         "before": { "distance_m": 57559, "duration_s": 4246, "finish_at": "2026-08-23T09:46:09.000000Z", "windows_missed": 1, "measured": "road", "provider": "valhalla" },
         "after": { "distance_m": 39871, "duration_s": 3378, "finish_at": "2026-08-23T09:31:41.000000Z", "windows_missed": 0, "measured": "road", "provider": "valhalla" },
         "stops": [
-          { "id": "mstop_3hQ9kLm2Xa", "from_sequence": 1, "to_sequence": 1, "eta": null, "window_start": null, "window_end": null, "window_ok": null, "locked": false, "status": "completed" },
-          { "id": "mstop_8Pw2Rt5NcY", "from_sequence": 3, "to_sequence": 2, "eta": "2026-08-23T08:43:53.000000Z", "window_start": null, "window_end": "2026-08-23T09:00:00.000000Z", "window_ok": true, "locked": false, "status": "pending" },
-          { "id": "mstop_Qe4Vb7Kd1M", "from_sequence": 2, "to_sequence": 3, "eta": "2026-08-23T08:55:44.000000Z", "window_start": null, "window_end": null, "window_ok": null, "locked": false, "status": "pending" }
+          { "id": "mstop_3hQ9kLm2Xa", "from_sequence": 1, "to_sequence": 1, "eta": null, "window_start": null, "window_end": null, "window_ok": null, "locked": false, "held_by": null, "service_s": 0, "status": "completed" },
+          { "id": "mstop_8Pw2Rt5NcY", "from_sequence": 3, "to_sequence": 2, "eta": "2026-08-23T08:43:53.000000Z", "window_start": null, "window_end": "2026-08-23T09:00:00.000000Z", "window_ok": true, "locked": false, "held_by": "scope", "service_s": 120, "status": "pending" },
+          { "id": "mstop_Qe4Vb7Kd1M", "from_sequence": 2, "to_sequence": 3, "eta": "2026-08-23T08:55:44.000000Z", "window_start": null, "window_end": null, "window_ok": null, "locked": false, "held_by": null, "service_s": 0, "status": "pending" }
         ],
         "violations": [],
         "unassignable": [],
         "shift_end": "2026-08-23T17:00:00.000000Z",
         "return_to_start": false,
         "warnings": [],
-        "solved_in_ms": 412
+        "phases": [
+          { "key": "matrix", "ms": 238, "places": 3, "pairs": 6, "engine": "valhalla" },
+          { "key": "solve", "ms": 41, "engine": "builtin" },
+          { "key": "measure", "ms": 120, "measured": "road" }
+        ],
+        "solved_in_ms": 412,
+        "after_route": { "polyline": "o~vlGqx{yR", "distance_m": 39871, "duration_s": 3378, "provider": "valhalla", "leg_geometry": "provider", "legs": [] },
+        "matrix_ids": ["start", "mstop_8Pw2Rt5NcY", "mstop_Qe4Vb7Kd1M"],
+        "durations": [[0, 1040, 1310], [1050, 0, 690], [1300, 700, 0]],
+        "distances": [[0, 11200, 14650], [11300, 0, 7400], [14600, 7450, 0]],
+        "start_at": "2026-08-23T08:26:33.000000Z"
       }

@@ -1,15 +1,19 @@
 $kind: http-request
 name: "Request an Order Waypoint"
 description: |-
-  A driver asks dispatch to add a waypoint to an order. It never changes the order: the request is stored for dispatch to approve or turn down, and dispatch is told (the **Driver Waypoint Requested** notification, sent to whoever the organization's notification settings name).
+  A driver adds a waypoint to one of their orders — a pickup or a drop-off, with the order's items left or collected there, new items, a customer and a note — either at once or by asking dispatch.
 
-  Off unless the organization turns on "Let drivers ask to add a waypoint to an order" (Navigator App settings; `allow_driver_add_order_waypoints` in **Drivers/Get Navigator Settings**): `403` `waypoint_requests_off`.
+  Off unless the organization turns on "Drivers can add waypoints to an existing order" (Navigator App settings; `allow_driver_add_order_waypoints` in **Drivers/Get Navigator Settings**): `403` `waypoint_requests_off`.
 
-  Where: `place` (the public id of one of the organization's places) or `latitude` and `longitude` with an optional `name` and `address`. `after_waypoint`: the public id of the order's place or waypoint it should come after. `note`: why, up to 1000 characters.
+  Where: `place` (the public id of one of the organization's places) or `latitude` and `longitude` with an optional `name` and `address`. `role`: `pickup` or `dropoff` (the default). `items`: public ids of the order's items left there (a drop-off: they are bound for this place) or collected there. `new_items`: up to 20 items photographed or scanned there, `[{ name?, code?, photo? }]` (`photo` is an uploaded file's id, **Files/Upload a Base64 File**). `customer`: the order's customer, or the customer of one of its waypoints, to be this waypoint's customer. `note`: up to 1000 characters.
 
-  The request is a `proposed` entry in the history of the driver's manifest that holds the order, with `meta.change: order_waypoint` and `meta.status: pending`. Answered with `202` and `{ pending: true, status: "pending", request_id, order, place: { id, name, address } }`.
+  Where on the route: `after_stop_id` (the route stop it goes right after; priced with **Manifests/Add a Manifest Stop** `dry_run=1` and `order`), else where it adds least time. It never goes before the order's pickup still to do, nor after its drop-off: `422` `precedence` with `reason` (`pickup_first` or `order_ends_there`) and `stop_id`. `after_waypoint` (asking only): the public id of the order's place or waypoint it should come after.
 
-  `422` with a `code` — `order_finished`, `unknown_waypoint`, `invalid_note`, `place_required`, `unknown_place`, `place_has_no_location`. `409` `no_route` when the order is on no driver's route. A driver's own token asks only about their own orders (`403`).
+  **Added at once** when the organization lets it (`driver_order_waypoints_need_approval` off), the place is inside one of the organization's service areas (when it drew any) and dispatch has not locked the order's waypoints: `201` with the manifest under `data` (as **Manifests/Retrieve a Manifest**) and `added: { stop_id, waypoint_id, sequence, after_stop_id, added_duration_s, added_distance_m, finish_at, was_finish_at }`; the stop is the driver's (`added_by: driver`, `meta.driver_added`), dispatch is told (**Driver Waypoint Requested**, "added"), and **Manifests/Remove a Manifest Stop** takes it off the order again until the driver arrives.
+
+  **Otherwise asked**: `202` with `{ pending: true, status: "pending", request_id, manifest_id, order, why?, service_area?, after_stop_id?, added_duration_s?, added_distance_m?, place }` (`why`: `outside_service_area` or `order_locked`). It is a `proposed` entry in the manifest's history (`meta.change: order_waypoint`); dispatch approves it (applied as it would have been at once) or declines it with a reason, and the driver is told. The driver takes it back with **Manifests/Withdraw a Route Change** (`request_id`).
+
+  `422` with a `code` — `order_finished`, `invalid_role`, `unknown_item`, `unknown_customer`, `unknown_stop`, `locked_ahead`, `precedence`, `unknown_waypoint`, `invalid_note`, `place_required`, `unknown_place`, `place_has_no_location`. `409` `no_route` when the order is on no driver's route. A driver's own token adds only to their own orders (`403`).
 url: "{{base_url}}/{{namespace}}/orders/:id/waypoint-requests"
 method: POST
 pathVariables:
@@ -24,6 +28,9 @@ body:
       "latitude": 1.3404,
       "longitude": 103.8125,
       "name": "Back entrance",
+      "role": "dropoff",
+      "items": ["{{entity_id}}"],
+      "after_stop_id": "{{manifest_stop_id}}",
       "note": "The customer asked for a second drop at the back entrance."
     }
 

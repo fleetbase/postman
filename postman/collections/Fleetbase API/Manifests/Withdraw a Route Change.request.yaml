@@ -1,7 +1,7 @@
 $kind: http-request
 name: "Withdraw a Route Change"
 description: |-
-  Takes back a change the driver made to their route that is still waiting for dispatch to approve: a "do this one next" pin or a new order of waypoints, when the organisation holds drivers' route changes for approval. The waiting changes are listed by id in `pending_proposals` on Retrieve a Manifest.
+  Takes back a change the driver made to their route that is still waiting for dispatch to approve: a "do this one next" pin or a new order of waypoints, when the organisation holds drivers' route changes for approval, or a waypoint the driver asked to add to one of their orders (**Orders/Request an Order Waypoint**, `202`: its `request_id` is the proposal and `manifest_id` the manifest). The waiting changes are listed by id in `pending_proposals` on Retrieve a Manifest.
 
   Nothing about the route changes. The change is marked `withdrawn`, leaves dispatch's approval queue, and the manifest is returned as Retrieve a Manifest returns it.
 

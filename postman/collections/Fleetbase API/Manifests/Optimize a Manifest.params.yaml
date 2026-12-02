@@ -11,4 +11,28 @@ fields:
   - name: objective
     type: string
     required: false
-    description: "`time` (default) to finish soonest, or `distance` to drive the least."
+    description: "`time` (default) to finish soonest, `distance` to drive the least, or `windows` to meet every time window even if the day is longer."
+  - name: scope
+    type: string
+    required: false
+    description: "What to optimise: `all` (default) every stop still to do; `from` the stop named in `from_stop_id` and the ones after it (the ones before keep their order); `next` only the next `count` stops (the rest keep their order). `422` with `code: invalid_scope` when the scope is incomplete or names a stop that is not still to do."
+  - name: from_stop_id
+    type: string
+    required: false
+    description: With `scope` `from`, the first stop that may move.
+  - name: count
+    type: integer
+    required: false
+    description: With `scope` `next`, how many of the next stops to optimise (the one being headed to counts).
+  - name: keep_next
+    type: boolean
+    required: false
+    description: "`true` keeps the stop the driver is heading to first. Default `false`."
+  - name: end_at_depot
+    type: boolean
+    required: false
+    description: "`true` ends the day at the depot for this run: a `depot` stop on the route is kept last, and without one the day ends back where it started. `false` does not count a return. Left out, the vehicle's return-to-depot setting decides (`returns_to_depot` on the manifest)."
+  - name: progress_key
+    type: string
+    required: false
+    description: 8 to 64 letters, digits, `-` or `_`, made up by the client. Each step is written as the run reaches it, for Read Optimize Progress to read while the client waits for this answer.

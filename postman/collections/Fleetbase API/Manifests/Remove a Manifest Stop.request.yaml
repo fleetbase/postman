@@ -1,12 +1,13 @@
 $kind: http-request
 name: "Remove a Manifest Stop"
 description: |-
-  Takes a stop of no order (fuel, break, depot, custom) off its manifest. An order's stops come off the route with the order, never here.
+  Takes a stop of no order (fuel, break, depot, custom) off its manifest, or a waypoint the driver added to one of their orders. Other order stops come off the route with the order, never here.
 
   The stops are renumbered, legs, arrival estimates and totals worked out again, `revision` goes up, a `stop_removed` entry is written to the manifest's history, and the manifest is returned as Retrieve a Manifest returns it.
 
   - With a driver's own token: only a stop the driver added (`added_by: driver`), still to do, on their route for today. `403` `not_your_stop` for an order's stop or one dispatch added; `422` `stop_not_pending` once it is done or the driver is at it; `403` `manifest_not_today` on a later day's route.
   - With an API key: any stop of no order still to do. `422` `order_stop` for an order's stop.
+  - A waypoint a driver added to their order at once (**Orders/Request an Order Waypoint**, `201`; `added_by: driver`) is the driver's to take off until they arrive at it: it comes off the order as well, the items it was given go back where they were bound, and the new items made with it are deleted.
 url: "{{base_url}}/{{namespace}}/manifest-stops/:id"
 method: DELETE
 headers:

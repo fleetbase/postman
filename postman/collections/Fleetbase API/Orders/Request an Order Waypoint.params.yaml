@@ -20,6 +20,26 @@ fields:
     type: string
     required: false
     description: The new place's address.
+  - name: role
+    type: string
+    required: false
+    description: "`pickup` or `dropoff` (the default)."
+  - name: items
+    type: array
+    required: false
+    description: Public ids of the order's items left (drop-off) or collected (pickup) there.
+  - name: new_items
+    type: array
+    required: false
+    description: "Up to 20 new items photographed or scanned there: `[{ name?, code?, photo? }]`, `photo` an uploaded file's id."
+  - name: customer
+    type: string
+    required: false
+    description: The order's customer, or one of its waypoints' customers, to be this waypoint's customer.
+  - name: after_stop_id
+    type: string
+    required: false
+    description: The route stop the waypoint goes right after. Left out, it goes where it adds least time.
   - name: after_waypoint
     type: string
     required: false
@@ -27,4 +47,4 @@ fields:
   - name: note
     type: string
     required: false
-    description: Why the waypoint is asked for, up to 1000 characters.
+    description: A note for the waypoint, up to 1000 characters.

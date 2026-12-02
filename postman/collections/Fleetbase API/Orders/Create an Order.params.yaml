@@ -123,3 +123,20 @@ fields:
     type: integer
     default: 50
     description: Orchestrator priority for assignment. Fleetbase defaults invalid or omitted values to `50`.
+  - name: cod_amount
+    type: integer
+    description: Driver's own token only (Fleet-Ops v0.7.4+). Cash to collect on delivery, in minor units; held to the organization's limit.
+  - name: cod_currency
+    type: string
+    description: Driver's own token only. Currency of `cod_amount`; the organization's currency when omitted.
+  - name: join
+    type: string
+    default: best
+    description: "Driver's own token only. Where the new order's waypoints go on today's route: `best` (where its first waypoint adds least), `next` (after the waypoint the driver is at), or `end`. Not applied while the organization holds route changes for dispatch."
+  - name: notify_customer
+    type: boolean
+    default: true
+    description: Driver's own token only. Whether the customer is texted (else emailed) the tracking link when the organization sends it and dispatch does not review the order first.
+  - name: confirm_duplicate
+    type: boolean
+    description: Driver's own token only. Create the order even though it looks like one the driver already has (`409 possible_duplicate`).

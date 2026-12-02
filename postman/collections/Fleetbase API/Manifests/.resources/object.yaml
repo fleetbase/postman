@@ -9,6 +9,8 @@ description: |-
 
   Each stop has a `kind` (`order_point`, or `fuel`, `break`, `depot`, `custom` for a stop of no order), a `role` for an order point (`pickup`, `waypoint`, `dropoff`, `return`), `locked` with `locked_by` (`driver` for a driver's "do this one next" pin, `dispatch` otherwise, `null` when not locked), `added_by` (`driver`, `dispatch`, `orchestrator`, `system`), a `label` for a stop of no order, and `planned_duration_s`. An order's waypoint carries `customer` (`name`, `phone`) when dispatch named someone to ask for on the waypoint itself, else `null`.
 
+  `returns_to_depot` (on Retrieve a Manifest only) says whether the day ends back at the depot: the vehicle's return-to-depot setting, which Optimize a Manifest counts unless `end_at_depot` says otherwise.
+
   `pending_proposals` (on Retrieve a Manifest only) lists the changes the driver made that wait for dispatch to approve, when the organisation holds drivers' route changes for approval: each with its `id`, `change` (`sequence`, `pin`, `stop_added`, `order_waypoint`), a `summary` to show, `created_at`, and by change `stop_ids` and `moved` (the proposed order), `pinned` (the waypoint to do next), `stop` (`kind`, `label`, `name`) or `order` (`id`, `tracking_number`, `place`). It is empty when nothing is waiting. Dispatch approves or declines them in the console; the driver hears the answer as a push and a `driver.route_proposal` event, and every change to the route as `manifest.changed` on the driver's channel.
 example: |
   {
@@ -26,6 +28,7 @@ example: |
     "pending_stops": 5,
     "driver_name": "Ron",
     "vehicle_name": "EAS-01",
+    "returns_to_depot": false,
     "notes": null,
     "stops": [
       {
