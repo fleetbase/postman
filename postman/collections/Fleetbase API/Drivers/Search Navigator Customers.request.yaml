@@ -1,0 +1,17 @@
+$kind: http-request
+name: "Search Navigator Customers"
+description: |-
+  Customers a driver can name on a new order of their own (see **Orders/Create an Order**, a driver's own token), for the order's `customer` or for one of its `waypoints`: an `id`, a `name`, a `phone` and an `email` for each, and nothing else.
+
+  Only the organization's contacts of type `customer`. With `query` (2 characters or more, up to 120), those whose name, phone or email contains it, ignoring case, by name. With a shorter `query`, or none, the driver's own recent customers instead: the customers of the orders the driver created or was assigned, and of those orders' waypoints, most recent first (an API key has no recent customers of its own and gets none). Answers `{data: [{id, name, phone, email}]}`; `phone` and `email` may be `null`.
+
+  A driver's own token may call it only when the organization lets drivers create orders (`403`, `code: driver_create_not_allowed`, otherwise); an API key searches its organization's customers the same way. Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/{{namespace}}/navigator/customers/search"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  query: carol
+  limit: "8"
+
+order: 13016

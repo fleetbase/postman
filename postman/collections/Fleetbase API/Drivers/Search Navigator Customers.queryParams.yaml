@@ -1,0 +1,10 @@
+$kind: queryParams
+fields:
+  - name: query
+    type: string
+    required: false
+    description: Text to look for in a customer's name, phone or email (up to 120 characters). Fewer than 2 characters answers the driver's own recent customers instead.
+  - name: limit
+    type: integer
+    required: false
+    description: Up to 20 customers (default 8).

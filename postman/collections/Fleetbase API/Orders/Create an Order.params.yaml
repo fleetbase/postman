@@ -30,10 +30,25 @@ fields:
     description: Optional return place data or address used when creating the order payload.
   - name: waypoints
     type: array of objects
-    description: Ordered route stops used when creating the order payload without a pickup/dropoff pair. At least two waypoints are required when no pickup/dropoff pair is provided.
+    description: "Ordered route stops used when creating the order payload without a pickup/dropoff pair. At least two waypoints are required when no pickup/dropoff pair is provided. Each is a place (`latitude`, `longitude`, `name`, `street1`, …) or `{place: {id}}`, with these fields beside it."
+    fields:
+      - name: type
+        type: string
+        default: dropoff
+        description: "`pickup` or `dropoff`."
+      - name: customer_id
+        type: string
+        description: Contact ID of this waypoint's customer (with `customer_type`, default `fleetops:contact`).
+      - name: customer
+        type: string or object
+        description: "Driver's own token only (Fleet-Ops v0.7.4+). This waypoint's customer: a contact ID of one of the organization's customers (dropped when it is not one), or `{name, phone, email}`, matched to the organization's customer with that name and number (or email), or made. Stored as the waypoint's `customer_id`."
   - name: entities
     type: array of objects
     description: Entities, packages, or items attached to the generated payload.
+    fields:
+      - name: destination
+        type: string or integer
+        description: "Where the item is delivered: the index of a waypoint in `waypoints` (`0` is the first), `pickup`, `dropoff`, or a place ID of one of the order's stops. Also accepted as `waypoint`."
   - name: type
     type: string
     description: Order configuration key. Fleetbase resolves this with `order_config` and stores the resolved key as the order type.
