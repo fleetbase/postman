@@ -52,13 +52,13 @@ scripts:
     language: text/javascript
   - type: afterResponse
     code: |-
-      // A dry run's proposal is what Sequence a Manifest applies.
+      // A dry run's proposal is what Sequence a Manifest applies. Its body puts
+      // manifest_stop_ids (a JSON array) and manifest_revision in unquoted, so both are
+      // always set, even when the route is unchanged and there is no proposal_token.
       const json_response = pm.response.json();
-      if (json_response.proposal_token) {
-          pm.environment.set("manifest_proposal_token", json_response.proposal_token);
-          pm.environment.set("manifest_revision", json_response.revision);
-          pm.environment.set("manifest_stop_ids", JSON.stringify((json_response.stops || []).map((stop) => stop.id)));
-      }
+      pm.environment.set("manifest_revision", json_response.revision != null ? json_response.revision : "null");
+      pm.environment.set("manifest_stop_ids", JSON.stringify((json_response.stops || []).map((stop) => stop.id)));
+      pm.environment.set("manifest_proposal_token", json_response.proposal_token || "");
     language: text/javascript
 
 order: 2000

@@ -18,4 +18,16 @@ body:
       "to": "2026-12-28",
       "reason": "Family"
     }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Withdraw Driver Time Away withdraws the request this one made, the last in the list.
+      var json_response = pm.response.json();
+      let cv = pm.environment;
+
+      if (json_response && Array.isArray(json_response.time_away) && json_response.time_away.length) {
+        cv.set("time_away_id", json_response.time_away[json_response.time_away.length - 1].id);
+      }
+    language: text/javascript
+
 order: 14250

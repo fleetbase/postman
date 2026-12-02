@@ -57,11 +57,6 @@ scripts:
       if (json_response && json_response.id) {
         cv.set("customer_order_id", json_response.id);
       }
-
-      // Tracking Page requests look this order up by its tracking number.
-      if (json_response && json_response.tracking_number && json_response.tracking_number.tracking_number) {
-        cv.set("tracking_number", json_response.tracking_number.tracking_number);
-      }
     language: text/javascript
 
 order: 14000

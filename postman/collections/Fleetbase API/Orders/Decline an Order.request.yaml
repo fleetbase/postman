@@ -25,16 +25,16 @@ body:
 scripts:
   - type: beforeRequest
     code: |-
-      // In the contract run the Drivers folder has already deleted {{driver_id}}, and
-      // the order created above is not ad hoc, so the documented answer is 404 "Driver
-      // not found." (a resolvable driver would get 409 "This order is not offered to
-      // you."). An environment that seeds an open ad hoc offer declares
+      // In the contract run {{driver_id}} still exists when this runs (the Drivers
+      // folder deletes it later), but the order created above is not ad hoc and was
+      // never offered to that driver, so the documented answer is 409 "This order is
+      // not offered to you." An environment that seeds an open ad hoc offer declares
       // adhoc_offer_driver_id and expects the decline to succeed.
       const offered = pm.environment.get('adhoc_offer_driver_id');
       if (offered) {
           pm.variables.set('driver_id', offered);
       } else {
-          pm.variables.set('expected_status', 404);
+          pm.variables.set('expected_status', 409);
       }
     language: text/javascript
 order: 4500

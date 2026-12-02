@@ -32,6 +32,12 @@ scripts:
           pm.expect(body.meta.unread).to.be.a("number");
           pm.expect(body.meta.unread_by_kind).to.be.an("object");
       });
+
+      // The read, unread and clear requests act on the first notification.
+      const notifications = pm.response.json().data;
+      if (Array.isArray(notifications) && notifications.length && notifications[0].id) {
+          pm.environment.set("notification_id", notifications[0].id);
+      }
     language: text/javascript
 examples: ./.resources/List Driver Notifications.resources/examples
 order: 13200

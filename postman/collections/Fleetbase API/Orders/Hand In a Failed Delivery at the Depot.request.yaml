@@ -20,6 +20,16 @@ body:
       "longitude": 103.8521
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      // The contract run's failed attempt is "try later", not a return, so nothing is on
+      // its way back to the depot and the documented answer is 422 "This order has no
+      // parcel on its way back to the depot." An environment whose order is being
+      // returned declares order_returning_to_depot and expects the hand-in.
+      if (!pm.environment.get('order_returning_to_depot')) {
+          pm.variables.set('expected_status', 422);
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Hand In a Failed Delivery answers", function () {
