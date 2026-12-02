@@ -1,0 +1,39 @@
+$kind: http-request
+name: "List Vehicle Activity"
+description: |-
+  A vehicle's logbook: every check, fill-up, issue, repair and trailer change, newest first, with who did it.
+
+  Each event has a `kind` (`check`, `fuel`, `issue`, `repair`, `trailer`), an `action` (`passed` or `failed` for a check, `filled` for a fill-up, `reported` for an issue, `booked` or `completed` for a work order, `attached` or `detached` for a trailer), the time it happened (`at`), `by` (the person's `name`, and `you` when it was the caller), and the `record` it is about in the shape its own endpoint answers with — an inspection, a fuel report, an issue, a work order or a trailer connection.
+
+  Trailer changes come from the vehicle's towing connections: one `attached` event when a trailer was coupled and one `detached` when it was uncoupled.
+
+  Narrow with `kind` (one value or a comma separated list). Read further back with `before`, the `next` value of the previous page. `limit` defaults to 50 (at most 100).
+
+  A driver signed in with their own token reads only the vehicle they are assigned to; any other vehicle answers 404.
+url: "{{base_url}}/{{namespace}}/vehicles/:id/activity"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{vehicle_id}}"
+    description: (Required) The public id of the `Vehicle`.
+queryParams:
+  limit: "50"
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      const body = pm.response.json();
+      pm.test("Vehicle activity is newest first", () => {
+          pm.response.to.have.status(200);
+          pm.expect(body.events).to.be.an("array");
+          const times = body.events.map((event) => event.at);
+          pm.expect(times).to.eql([...times].sort().reverse());
+          body.events.forEach((event) => {
+              pm.expect(["check", "fuel", "issue", "repair", "trailer"]).to.include(event.kind);
+              pm.expect(event.record).to.be.an("object");
+          });
+      });
+examples: ./.resources/List Vehicle Activity.resources/examples
+order: 7200

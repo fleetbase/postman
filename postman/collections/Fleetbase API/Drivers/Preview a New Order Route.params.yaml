@@ -1,0 +1,8 @@
+$kind: params
+fields:
+  - name: points
+    type: array of objects
+    description: The new order's waypoints, pickup first, 2 to 25 of them, each `{latitude, longitude}`.
+  - name: optimise
+    type: boolean
+    description: Also answer the quickest order of the points, the first kept first.

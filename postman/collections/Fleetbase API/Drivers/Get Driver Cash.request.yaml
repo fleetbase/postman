@@ -1,0 +1,29 @@
+$kind: http-request
+name: "Get Driver Cash"
+description: |-
+  The cash on delivery a driver holds: every order of theirs paid in cash (they recorded taking it with `POST /orders/{id}/cash-collected`, or it was completed with cash on delivery) that no hand-over covers yet.
+
+  - `held`: per currency, `{ currency, amount, orders }`, amounts in minor units.
+  - `orders`: each order, `{ id, tracking_number, place, amount, currency, collected_at }`.
+  - `waiting`: hand-overs left for the depot to confirm in the console.
+  - `count`: what the person at the depot counted for the driver before the driver confirms (`{ amount, by_name, at }`), or `null`. When it differs from `held`, the app shows the difference before handing in.
+
+  A driver's own token reaches only themselves.
+url: "{{base_url}}/{{namespace}}/drivers/:id/cash"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get Driver Cash answers with what the driver holds", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.held).to.be.an("array");
+          pm.expect(body.orders).to.be.an("array");
+          pm.expect(body.waiting).to.be.an("array");
+      });
+    language: text/javascript
+order: 13400

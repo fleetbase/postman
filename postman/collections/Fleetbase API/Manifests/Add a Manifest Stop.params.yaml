@@ -1,0 +1,62 @@
+$kind: params
+fields:
+  - name: kind
+    type: string
+    required: true
+    description: "`fuel`, `break`, `depot` or `custom`. Not needed with `order`."
+  - name: order
+    type: string
+    required: false
+    description: "Dry run only: price the gaps for a waypoint on this order (one of the driver's) instead of a stop of no order."
+  - name: role
+    type: string
+    required: false
+    description: "With `order`: `pickup` or `dropoff` (the default)."
+  - name: place
+    type: string
+    required: false
+    description: The public id of one of the organization's places. Required unless `latitude` and `longitude` are sent.
+  - name: latitude
+    type: number
+    required: false
+    description: Where the stop is, when no `place` is sent.
+  - name: longitude
+    type: number
+    required: false
+    description: Where the stop is, when no `place` is sent.
+  - name: name
+    type: string
+    required: false
+    description: The new place's name (with `latitude` and `longitude`).
+  - name: address
+    type: string
+    required: false
+    description: The new place's address (with `latitude` and `longitude`).
+  - name: label
+    type: string
+    required: false
+    description: What to call the stop on the route (up to 120 characters).
+  - name: planned_duration_s
+    type: integer
+    required: false
+    description: Seconds the stop takes, up to 12 hours. Defaults to the organization's break for `break`, 10 minutes for `fuel`.
+  - name: position
+    type: string
+    required: false
+    description: "`best` (default): where it adds least time."
+  - name: after_stop_id
+    type: string
+    required: false
+    description: Put the stop right after this stop instead.
+  - name: driver_latitude
+    type: number
+    required: false
+    description: Where the driver is, for the first leg.
+  - name: driver_longitude
+    type: number
+    required: false
+    description: Where the driver is.
+  - name: dry_run
+    type: boolean
+    required: false
+    description: Answer where it would go without adding it (also accepted as a query parameter).

@@ -13,7 +13,13 @@ example: |
     "volume": 42.5,
     "metric_unit": "liters",
     "type": null,
-    "status": "created",
+    "station": "Shell Wareham",
+    "fuel_type": "diesel",
+    "note": null,
+    "filled_at": "2026-05-07T08:12:00+00:00",
+    "flags": [],
+    "files": [],
+    "status": "recorded",
     "location": { "latitude": 1.3521, "longitude": 103.8198 },
     "updated_at": "2026-05-07T08:30:00.000000Z",
     "created_at": "2026-05-07T08:30:00.000000Z"
@@ -49,6 +55,24 @@ fields:
   - name: type
     type: string
     description: Fuel report type.
+  - name: station
+    type: string
+    description: Where the driver filled up, as written or read off the receipt.
+  - name: fuel_type
+    type: string
+    description: What went in the tank, as the driver gave it.
+  - name: note
+    type: string
+    description: The driver's note for dispatch.
+  - name: filled_at
+    type: timestamp
+    description: When the fill-up happened (the receipt's time), when the driver gave one; otherwise null and `created_at` stands.
+  - name: flags
+    type: array of strings
+    description: What the driver's app noticed and the driver saved anyway (`odometer_behind`, `over_tank`, `price_off`).
+  - name: files
+    type: array
+    description: The receipt photos filed on the report.
   - name: status
     type: string
     description: Fuel report status.

@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/drivers/me"
+  method: DELETE
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "confirm": "DELETE"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "deleted": true,
+        "driver": "driver_jlxobgjytw",
+        "user_deleted": true
+      }
+order: 1000

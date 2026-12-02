@@ -1,0 +1,11 @@
+$kind: params
+fields:
+  - name: kind
+    type: string
+    description: Only these kinds of event, one value or a comma separated list of `check`, `fuel`, `issue`, `repair`, `trailer`.
+  - name: before
+    type: string
+    description: Only events before this time (ISO 8601). Pass the previous page's `next` to read further back.
+  - name: limit
+    type: integer
+    description: How many events to answer with. Defaults to 50, at most 100.

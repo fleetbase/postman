@@ -1,0 +1,38 @@
+$kind: params
+fields:
+  - name: activity
+    type: string
+    description: (Required) The code of the order config's activity that raises a work order.
+  - name: outcome
+    type: string
+    description: "`raised` (default), `stopped` (a work order, and the waypoint stops here), `skipped` (with a `reason`) or `fixed_on_site` (with a `note`)."
+  - name: reason
+    type: string
+    description: "Why no work order: `already_reported`, `fixed_on_site`, `nothing_wrong` or `other`."
+  - name: note
+    type: string
+    description: Free text; what was done, for `fixed_on_site`.
+  - name: subject
+    type: string
+    description: What needs fixing. Defaults to the failed items' names.
+  - name: instructions
+    type: string
+    description: What needs doing, in the driver's words.
+  - name: priority
+    type: string
+    description: "`low`, `medium`, `high` or `critical`. Defaults to the step's `work_order_priority`."
+  - name: due_at
+    type: string
+    description: The date it is needed by.
+  - name: target
+    type: string
+    description: The public id of the asset, of `target_type`.
+  - name: target_type
+    type: string
+    description: "`vehicle`, `trailer` or `equipment`. Defaults to the step's `work_order_target`."
+  - name: inspection
+    type: string
+    description: The public id of the inspection (filed for this order) the work order is raised from.
+  - name: photos
+    type: array
+    description: Up to five base64 images.

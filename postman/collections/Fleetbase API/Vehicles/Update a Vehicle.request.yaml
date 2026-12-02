@@ -3,6 +3,8 @@ description: |-
   Updates any safe vehicle field. Updating the VIN re-runs VIN decoding.
 
   A partial update touches only the fields that are sent: omitting `online` leaves the vehicle's online state alone rather than taking it offline. Relationship inputs take public IDs and are resolved inside the authenticated organization; sending `null` clears the assignment, and sending an empty `driver` unassigns the current driver.
+
+  A driver signed in with their own token may update only the vehicle they are assigned to, and only its `odometer`: another vehicle, or any other field, answers 403. An organization's API key is not narrowed.
 url: "{{base_url}}/{{namespace}}/vehicles/:id"
 method: PUT
 headers:

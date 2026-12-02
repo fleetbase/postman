@@ -1,0 +1,34 @@
+$kind: http-request
+name: "Record Cash Collected"
+description: |-
+  The driver says they took the cash an order asks for on delivery. Recorded on the order as `meta.cash_collected` (`amount`, `due`, `currency`, `at`, `by`, `by_name`), so the cash can be handed in at the depot and checked (see **Cash Hand-overs**).
+
+  - `amount`: what was taken, in minor units. Defaults to what the order asks for (`payload.cod_amount`).
+  - `tendered`: what the customer handed over, from the app's change calculator. The change given back is worked out from it and kept as `change`.
+  - `collected: false` withdraws a record made by mistake.
+
+  An order with no cash to collect is `422`. A driver's own token records cash only on their own order (`403`).
+url: "{{base_url}}/{{namespace}}/orders/:id/cash-collected"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+body:
+  type: json
+  content: |-
+    {
+      "amount": 8400,
+      "tendered": 10000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Record Cash Collected answers", function () {
+          pm.expect([200, 422], `got HTTP ${pm.response.code}`).to.include(pm.response.code);
+          if (pm.response.code === 200) {
+              pm.expect(pm.response.json()).to.have.property("cash_collected");
+          }
+      });
+    language: text/javascript
+order: 12200

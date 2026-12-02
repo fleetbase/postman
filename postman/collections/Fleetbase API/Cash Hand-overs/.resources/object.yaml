@@ -1,0 +1,25 @@
+$kind: object
+name: Cash Hand-over
+description: |-
+  Cash handed in at the depot. Amounts are in the currency's minor units.
+example: |
+  {
+    "id": "cash_handover_2mdtndsp3x",
+    "status": "short",
+    "method": "code",
+    "currency": "SGD",
+    "amount_expected": 21250,
+    "amount_counted": 20250,
+    "difference": -1000,
+    "orders": [
+      { "id": "order_hgjdg8zjg5", "tracking_number": "FLB7H2K91QXSG", "place": "Tiong Bahru Plaza", "amount": 4800, "currency": "SGD", "collected_at": "2026-12-02T06:21:00.000000Z" }
+    ],
+    "driver": { "id": "driver_xjt1ifz7d0", "name": "Jamie Lim" },
+    "received_by": { "id": "user_s2bheqkllr", "name": "Wei Ling Tan" },
+    "note": "Customer at Redhill paid $10 short",
+    "depot_note": null,
+    "signature_url": null,
+    "handed_at": "2026-12-02T09:40:00.000000Z",
+    "confirmed_at": "2026-12-02T09:40:00.000000Z",
+    "created_at": "2026-12-02T09:40:00.000000Z"
+  }

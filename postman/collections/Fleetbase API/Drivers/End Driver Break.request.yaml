@@ -1,0 +1,17 @@
+$kind: http-request
+name: "End Driver Break"
+description: |-
+  Ends the running break: the driver is back to work and offers reach them again. `ended_at` is when, by the phone (as for **Start Driver Break**). Ending when no break runs is not an error. Answers as **Start Driver Break**. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/break/end"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+body:
+  type: json
+  content: |-
+    {
+      "ended_at": "2026-12-01T12:07:00Z"
+    }
+order: 14290

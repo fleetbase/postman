@@ -22,6 +22,14 @@ description: |-
 
   Some `4xx` errors that could be handled programmatically (e.g., route automation fails) include an error code that briefly explains the error reported.
 
+  ## Signed-out personal tokens
+
+  A request signed with a person's own token (a driver's Navigator sign-in) that no longer works answers `401`. When the reason is known, the body carries a top-level `code` beside the error: `password_changed` (the password was changed or reset; the device that changed it was handed a new token), `account_deactivated` (the organization turned off the driver's sign-in), `account_deleted` (the driver deleted their own account), `removed_from_organization` (the organization removed the driver, or the account) or `session_expired` (the token passed its expiry). Without a known reason there is no `code`. A driver whose driver profile was deleted while their account lives on gets `403` with `code: removed_from_organization` instead.
+
+  ```json
+  { "errors": ["Oops! The api credentials provided were not valid"], "code": "password_changed" }
+  ```
+
   ## Handling Errors
 
   Our Client libraries raise exceptions for many reasons, such as a route automation failed, invalid parameters, authentication errors, and network unavailability. We recommend writing code that gracefully handles all possible API exceptions.
@@ -72,6 +80,16 @@ variables:
   fleet_driver_id: ""
   # A driver created with neither an email address nor a phone number.
   operational_driver_id: ""
+  # Tracking Page. tracking_number is the customer order's (Create a Customer
+  # Order sets it) and tracking_share_token comes from Share a Customer Order,
+  # which only answers with a link when the environment declares
+  # customer_interactions_share_tracking. tracking_code and tracking_proof_id
+  # stay empty in a contract run, whose requests then assert the documented
+  # refusals.
+  tracking_number: ""
+  tracking_share_token: ""
+  tracking_code: ""
+  tracking_proof_id: ""
 scripts:
   - type: http:afterResponse
     code: |

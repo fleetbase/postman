@@ -1,0 +1,22 @@
+$kind: http-request
+name: "Start Driver Break"
+description: |-
+  Starts a break. The driver stays online and keeps sharing their location, but dispatch sees them on a break (the driver's `break_started_at`) and no new ad-hoc offers are sent to them until it ends. Starting while a break runs keeps that break.
+
+  `started_at` is when it was taken, by the phone: a break started with no signal and sent later counts from then (a time in the future, or more than 16 hours ago, is not believed and now is used). Going offline ends a running break.
+
+  Answers `{ on_break, break_started_at, break: { id, started_at, ended_at, planned_minutes } }`. `403` when the organization does not let drivers take breaks from the app (Navigator settings `driver_breaks`). A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/break/start"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+body:
+  type: json
+  content: |-
+    {
+      "started_at": "2026-12-01T11:22:00Z",
+      "planned_minutes": 45
+    }
+order: 14280

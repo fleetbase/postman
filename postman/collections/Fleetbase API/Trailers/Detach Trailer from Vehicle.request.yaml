@@ -1,5 +1,5 @@
 $kind: http-request
-description: End the active towing connection while retaining history. Repeating detach is idempotent.
+description: End the active towing connection while retaining history. Repeating detach is idempotent. A driver signed in with their own token may detach a trailer only from the vehicle they are assigned to; a trailer behind another vehicle answers 403.
 url: "{{base_url}}/{{namespace}}/trailers/:id/detach"
 method: POST
 headers: { Accept: application/json, Content-Type: application/json }

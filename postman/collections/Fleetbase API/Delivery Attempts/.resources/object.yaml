@@ -1,0 +1,132 @@
+$kind: object
+name: Delivery Attempt
+description: |-
+  One failed delivery attempt on an order.
+example: |
+  {
+    "id": "attempt_pbnmrkaftc",
+    "order": "order_7YqM3KpL2n",
+    "number": 1,
+    "waypoint": "place_dgiinsif2f",
+    "waypoint_name": "Harbour View Pharmacy",
+    "reason": "not_home",
+    "reason_label": "Customer not there",
+    "note": "Rang twice",
+    "calls": [{ "at": "2026-12-01T14:33:00.000000Z", "duration_s": 32 }],
+    "work_order": null,
+    "photos": [{ "id": "proof_6e4m8fuofj", "url": "https://…/proof_6e4m8fuofj.jpg" }],
+    "location": { "latitude": 1.3101, "longitude": 103.8101 },
+    "distance_m": 12,
+    "occurred_at": "2026-12-01T14:36:02.000000Z",
+    "recorded_at": "2026-12-01T14:36:02.000000Z",
+    "driver": "driver_6y3vno4akf",
+    "driver_name": "Ade Okafor",
+    "vehicle": "vehicle_d2kq8x1m0a",
+    "outcome": "depot",
+    "outcome_label": "Back to the depot",
+    "status": "returned",
+    "decided_by": "dispatch",
+    "decide_by": null,
+    "instruction": { "outcome": "depot", "message": "Bring it back, we'll call them", "date": null, "by": "user_s2bheqkllr", "by_name": "Wei Ling Tan", "at": "2026-12-01T14:38:10.000000Z" },
+    "overridden": null,
+    "neighbour": null,
+    "safe_place": null,
+    "depot": { "id": "place_ymalvrqemf", "name": "Tuas Depot" },
+    "reschedule_date": null,
+    "reschedule_asked": false,
+    "moved": { "waypoint": false, "manifest_stops": 1 },
+    "proof": null,
+    "proof_url": null,
+    "applied_at": "2026-12-01T14:38:10.000000Z",
+    "returned_at": "2026-12-01T17:02:44.000000Z",
+    "updated_at": "2026-12-01T17:02:44.000000Z",
+    "created_at": "2026-12-01T14:36:02.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: The attempt's public id (`attempt_…`).
+  - name: order
+    type: string
+    description: The order's public id.
+  - name: number
+    type: integer
+    description: 1 for the first attempt at this stop, then 2, …
+  - name: waypoint
+    type: string
+    description: The place id of the stop that failed.
+  - name: waypoint_name
+    type: string
+    description: That stop's name, else its street.
+  - name: reason
+    type: string
+    description: "`not_home`, `refused`, `damaged`, `wrong_address`, `no_access`, `unsafe` or `other`; `reason_label` says it in words."
+  - name: note
+    type: string
+    description: What the driver said happened.
+  - name: calls
+    type: array
+    description: "Calls placed from the app: `[{ at, duration_s }]`."
+  - name: work_order
+    type: string
+    description: A work order raised on the order's step that this attempt follows from.
+  - name: photos
+    type: array
+    description: "Photos of the attempt, and of the safe place (`safe_place: true`): `[{ id, url }]`, proofs of the attempt."
+  - name: location
+    type: object
+    description: Where the driver was (`latitude`, `longitude`), with `distance_m` from the stop.
+  - name: occurred_at
+    type: timestamp
+    description: When it happened; `recorded_at` is when the server had it.
+  - name: driver
+    type: string
+    description: The driver's public id; `driver_name` their name, `vehicle` their vehicle's id.
+  - name: outcome
+    type: string
+    description: "`try_later`, `neighbour`, `safe_place`, `depot` or `reschedule`, null while dispatch decides; `outcome_label` says it in words."
+  - name: status
+    type: string
+    description: "`awaiting_dispatch`, `applied` or `returned`."
+  - name: decided_by
+    type: string
+    description: "`driver`, `dispatch` or `fallback`."
+  - name: decide_by
+    type: timestamp
+    description: While it waits for dispatch, when the organization's fallback (try again later) applies.
+  - name: instruction
+    type: object
+    description: "Dispatch's answer: `{ outcome, message, date, by, by_name, at }`."
+  - name: overridden
+    type: object
+    description: "The outcome dispatch replaced after the driver chose: `{ from, at, by, by_name }`."
+  - name: neighbour
+    type: object
+    description: "Who took it in: `{ name, house }`."
+  - name: safe_place
+    type: string
+    description: Where it was left.
+  - name: depot
+    type: object
+    description: "Where it went back to: `{ id, name }`."
+  - name: reschedule_date
+    type: string
+    description: The day dispatch moved the delivery to; `reschedule_asked` is true while the driver's request for another day waits for it.
+  - name: moved
+    type: object
+    description: "What moved to the end of the driver's route: `{ waypoint, manifest_stops }`."
+  - name: proof
+    type: string
+    description: The proof that delivered it (the neighbour's signature, or the safe place photo), with `proof_url`.
+  - name: applied_at
+    type: timestamp
+    description: When the outcome took effect.
+  - name: returned_at
+    type: timestamp
+    description: When the parcel was handed in at the depot.
+  - name: updated_at
+    type: timestamp
+    description: When the attempt last changed.
+  - name: created_at
+    type: timestamp
+    description: When the attempt was recorded.

@@ -18,3 +18,7 @@ fields:
   - name: status
     type: string
     description: Filters issues by status.
+  - name: group
+    type: string
+    description: |-
+      Filters issues by where they stand in the driver's words: `open` (pending, open, triage, backlogged, re-opened, requires update and any status not listed here), `in_progress` (in progress, in review, pending review, escalated, awaiting parts, awaiting vendor), `resolved` (resolved, completed, monitoring) or `closed` (closed, won't fix, duplicate, canceled). Fleet-Ops v0.7.4 and later.

@@ -1,0 +1,37 @@
+$kind: http-request
+name: "List Driver Notifications"
+description: |-
+  Lists a driver's own notifications, newest first: what the Navigator app shows behind the bell on Home and under **Me › Activity**.
+
+  Everything the platform sent the driver is kept here for 30 days, except chat (which lives in chat channels) and ad-hoc order offers (which close by themselves): orders assigned, dispatched, changed, taken off the driver, canceled, failed or completed, waypoints completed, issue updates, documents reviewed, shift changes, messages from dispatch, and any later driver notification.
+
+  Each notification has the same shape whichever kind it is:
+
+  - `kind`: `order`, `issue`, `document`, `shift`, `message`, `money`, `vehicle` or `other`, what it files under.
+  - `event`: the notification's own type, such as `order_assigned` or `issue_updated`.
+  - `title` and `body`: the push's own words.
+  - `subject`: what it is about, `{ type, id, label, detail }`, such as an order's public id, tracking number and route.
+  - `link`: where opening it leads, `{ screen, id }`, or `null`. A notification about an order that is no longer the driver's (taken off them or canceled) has `openable: false` and no link.
+  - `meta`: details for wording it, such as the tracking number, number of waypoints, pickup time, the issue's heading and note, the document's name and decision, or the shift's new times.
+  - `read`, `read_at` and `created_at`.
+
+  `meta.unread` is the number of unread notifications and `meta.unread_by_kind` the same per kind. A driver's own token reaches only their own notifications (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/notifications"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose notifications to list.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("List Driver Notifications returns the list and the unread count", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.data).to.be.an("array");
+          pm.expect(body.meta.unread).to.be.a("number");
+          pm.expect(body.meta.unread_by_kind).to.be.an("object");
+      });
+    language: text/javascript
+examples: ./.resources/List Driver Notifications.resources/examples
+order: 13200

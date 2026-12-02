@@ -1,0 +1,53 @@
+$kind: params
+fields:
+  - name: reason
+    type: string
+    description: "(Required for a new attempt) Why: `not_home`, `refused`, `damaged`, `wrong_address`, `no_access`, `unsafe` or `other`."
+  - name: outcome
+    type: string
+    description: "What happens to the parcel: `try_later`, `neighbour`, `safe_place`, `depot` or `reschedule`. Leave it out (or send `ask_dispatch`) when dispatch decides."
+  - name: ask_dispatch
+    type: boolean
+    description: Leave the outcome to dispatch. Only when the organization has dispatch decide failed deliveries.
+  - name: attempt
+    type: string
+    description: Settles this attempt, which waits for dispatch, with `outcome`.
+  - name: note
+    type: string
+    description: What the driver says happened.
+  - name: calls
+    type: array
+    description: "Calls placed from the app: `[{ at, duration_s? }]`."
+  - name: photos
+    type: array
+    description: Photos of the attempt, base64 (or files as `photos[]`).
+  - name: latitude
+    type: number
+    description: Where the driver was.
+  - name: longitude
+    type: number
+    description: Where the driver was.
+  - name: occurred_at
+    type: string
+    description: When, by the phone's clock (ISO 8601).
+  - name: waypoint
+    type: string
+    description: On an order with several stops, the place id of the stop that failed.
+  - name: neighbour_name
+    type: string
+    description: "`neighbour`: who has it."
+  - name: neighbour_house
+    type: string
+    description: "`neighbour`: their house number."
+  - name: signature
+    type: string
+    description: "`neighbour`: their signature, a base64 PNG."
+  - name: safe_place
+    type: string
+    description: "`safe_place`: where it was left."
+  - name: safe_place_photos
+    type: array
+    description: "`safe_place`: a photo of where it was left, base64."
+  - name: work_order
+    type: string
+    description: A work order raised on the order's step that this attempt follows from (its public id); kept on the attempt.

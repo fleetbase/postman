@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Retrieve a Cash Hand-over"
+description: |-
+  One cash hand-over: the receipt the driver keeps under **Me › Cash hand-ins**. A driver's own token reaches only their own (`403`).
+url: "{{base_url}}/{{namespace}}/cash-handovers/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{cash_handover_id}}"
+    description: (Required) The hand-over's public id.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Retrieve a Cash Hand-over answers", function () {
+          pm.expect([200, 404], `got HTTP ${pm.response.code}`).to.include(pm.response.code);
+      });
+    language: text/javascript
+order: 3000

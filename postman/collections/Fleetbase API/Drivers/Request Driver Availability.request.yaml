@@ -1,0 +1,24 @@
+$kind: http-request
+name: "Request Driver Availability"
+description: |-
+  Asks dispatch for the hours the driver can work each weekday. It is a request, not a change: it waits for dispatch to approve or decline it in the console, and replaces a request still waiting. Days left out keep what is on record. Answers as **Get Driver Availability**.
+
+  `422` when no day is given or a day's hours do not end after they start; `403` when the organization does not show its drivers their shifts (Navigator settings `driver_shifts`). A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/availability"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+body:
+  type: json
+  content: |-
+    {
+      "days": [
+        { "day": 1, "available": true, "from": "07:00", "to": "16:00" },
+        { "day": 6, "available": true, "from": "08:00", "to": "14:00" },
+        { "day": 7, "available": false }
+      ],
+      "timezone": "Europe/London"
+    }
+order: 14230

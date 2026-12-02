@@ -1,0 +1,20 @@
+$kind: http-request
+name: "Search Navigator Places"
+description: |-
+  Places a driver can add to their route as a stop of their own (see **Manifests/Add a Manifest Stop**): a name, an address and a point for each, and nothing else.
+
+  From the organization's places, only those that are nobody's home or delivery address: not owned by a customer (owned by nobody, a vendor, a fleet or a store, or by the driver asking), and not used as any order's pickup, drop-off, return or waypoint. Then, when the organization geocodes with Google Maps, Google's Geocoding API for the text, biased to `near`. Geocoded results are not saved and have no `id`: add one as a stop with its `latitude`, `longitude`, `name` and `address`.
+
+  Without `query`, the organization's places nearest to `near`. Each result: `id` (saved places only), `name`, `address`, `latitude`, `longitude`, `distance_m` (from `near`) and `source` (`saved` or `geocoded`). `geocoder` says which geocoder answered text (`google`, or `null` when only saved places are searched).
+
+  Meant for the driver's own token (the organization's **Places/Search Places** is closed to drivers); an API key searches its organization's places the same way.
+url: "{{base_url}}/{{namespace}}/navigator/places/search"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  query: fuel
+  near: "1.3521,103.8198"
+  limit: "10"
+
+order: 13010

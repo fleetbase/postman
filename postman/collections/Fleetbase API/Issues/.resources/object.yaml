@@ -18,6 +18,13 @@ example: |
     "status": "open",
     "location": { "latitude": 1.3521, "longitude": 103.8198 },
     "resolved_at": null,
+    "latest_update": {
+      "type": "note",
+      "text": "Booked into the garage for 09:00.",
+      "actor_name": "Amy Dispatcher",
+      "by_you": false,
+      "created_at": "2026-05-07 09:12:00"
+    },
     "updated_at": "2026-05-07T08:30:00.000000Z",
     "created_at": "2026-05-07T08:30:00.000000Z"
   }
@@ -70,6 +77,19 @@ fields:
   - name: resolved_at
     type: timestamp
     description: Timestamp when the issue was resolved.
+  - name: files
+    type: array of objects
+    description: Photos and documents filed on the issue, on a single issue (create, retrieve, update).
+  - name: order_id
+    type: string
+    description: Public ID of the order the issue is about.
+  - name: order_tracking_number
+    type: string
+    description: Tracking number of the order the issue is about.
+  - name: latest_update
+    type: object
+    description: |-
+      The newest note (internal notes excepted) or status change on the issue, for a driver's list: `type` (`note` or `status`), `text` (a note's), `from` and `to` (a status change's), `actor_name`, `by_you` (whether the caller did it) and `created_at`. Null when nothing has happened since it was filed. Fleet-Ops v0.7.4 and later.
   - name: updated_at
     type: timestamp
     description: Timestamp when the issue was last updated.

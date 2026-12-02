@@ -1,5 +1,5 @@
 $kind: http-request
-description: Attach a detached Trailer to a Vehicle. Repeating the same attachment is idempotent; another active Vehicle returns 409.
+description: Attach a detached Trailer to a Vehicle. Repeating the same attachment is idempotent; another active Vehicle returns 409. A driver signed in with their own token may attach a trailer only to the vehicle they are assigned to; any other vehicle answers 403.
 url: "{{base_url}}/{{namespace}}/trailers/:id/attach"
 method: POST
 headers: { Accept: application/json, Content-Type: application/json }

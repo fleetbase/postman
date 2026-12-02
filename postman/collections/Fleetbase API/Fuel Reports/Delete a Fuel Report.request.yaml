@@ -1,5 +1,5 @@
 $kind: http-request
-description: "Delete a Fuel Report"
+description: "Delete a Fuel Report. With a driver's own token (the Navigator app), only a report that driver filed; another driver's answers 404. The same holds for Update."
 url: "{{base_url}}/{{namespace}}/fuel-reports/:id"
 method: DELETE
 pathVariables:

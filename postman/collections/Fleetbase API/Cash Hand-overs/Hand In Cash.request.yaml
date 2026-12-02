@@ -1,0 +1,40 @@
+$kind: http-request
+name: "Hand In Cash"
+description: |-
+  A driver hands the cash on delivery they hold to someone at the depot.
+
+  - `orders`: the public ids of the orders the cash is from. Leave out to hand in everything the driver holds (`GET /drivers/{id}/cash`). An order that is not the driver's, has no cash, or was handed in already is `422` with `code: orders_not_held` and the ids.
+  - `method`: `code` (the person types nothing; the driver enters the four-digit code shown on that person's cash screen in the console), `signature` (the person signs on the driver's phone; send the PNG as a data URL in `signature`), or `console` (left for the depot to confirm in the console; the hand-over is `waiting`).
+  - `received_by`: the person taking it, from `GET /drivers/{id}/cash-receivers`. Required unless `method` is `console`.
+
+  `amount_expected` is worked out by the server from the orders. If the depot entered what they counted for the driver and it differs, the answer is `409` with `code: count_differs`, `amount_expected`, `amount_counted` and `difference`: count again, or send again with `accept_difference: true` and a `note`, and the hand-over is recorded as `short` or `over`. A wrong code is `422` with `code: wrong_code`. A code is good for one hand-over.
+
+  A driver's own token hands in only their own cash (`403` naming another driver).
+url: "{{base_url}}/{{namespace}}/cash-handovers"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "driver": "{{driver_id}}",
+      "orders": ["{{order_id}}"],
+      "method": "code",
+      "received_by": "{{user_id}}",
+      "code": "4821"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Hand In Cash answers with a hand-over, or says why not", function () {
+          pm.expect([201, 409, 422], `got HTTP ${pm.response.code}`).to.include(pm.response.code);
+          const body = pm.response.json();
+          if (pm.response.code === 201) {
+              pm.expect(body.id).to.match(/^cash_handover_/);
+              pm.expect(body.status).to.be.oneOf(["waiting", "confirmed", "short", "over"]);
+              pm.collectionVariables.set("cash_handover_id", body.id);
+          } else {
+              pm.expect(body.error).to.be.a("string");
+          }
+      });
+    language: text/javascript
+order: 1000

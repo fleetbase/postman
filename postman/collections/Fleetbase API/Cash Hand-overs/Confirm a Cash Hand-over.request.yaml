@@ -1,0 +1,26 @@
+$kind: http-request
+name: "Confirm a Cash Hand-over"
+description: |-
+  Confirms a `waiting` hand-over on the driver's phone after all: with the depot person's code (`method: code`, `code`) or their signature (`method: signature`, `signature` as a PNG data URL). The same count check as handing in applies (`409` with `code: count_differs`; send again with `accept_difference: true`). A hand-over that is no longer waiting is answered as it is.
+url: "{{base_url}}/{{namespace}}/cash-handovers/:id/confirm"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{cash_handover_id}}"
+    description: (Required) The hand-over's public id.
+body:
+  type: json
+  content: |-
+    {
+      "received_by": "{{user_id}}",
+      "method": "code",
+      "code": "4821"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Confirm a Cash Hand-over answers", function () {
+          pm.expect([200, 404, 409, 422], `got HTTP ${pm.response.code}`).to.include(pm.response.code);
+      });
+    language: text/javascript
+order: 4000

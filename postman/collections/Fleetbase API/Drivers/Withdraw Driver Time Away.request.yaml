@@ -1,0 +1,14 @@
+$kind: http-request
+name: "Withdraw Driver Time Away"
+description: |-
+  Takes back days away the driver asked for, while dispatch has not answered. Once dispatch has, it is `409`: the driver messages dispatch to change it. Another driver's request is `404`. Answers as **Get Driver Availability**. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/time-away/:request"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+  - key: request
+    value: "{{time_away_id}}"
+    description: (Required) The time away request's id.
+order: 14260

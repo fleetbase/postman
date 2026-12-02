@@ -1,17 +1,29 @@
 $kind: http-request
 name: "Optimize a Manifest"
 description: |-
-  Re-sequences the stops a driver has not done yet, nearest first.
+  Works out a better order for the stops a driver has still to do on their route.
 
   This is the driver's optimise, not the orchestrator's. The orchestrator allocates orders across a fleet and produces manifests; this reorders the stops of one manifest that is already assigned.
 
-  It is a nearest-neighbour walk over road distances: from the driver's position to the closest remaining stop, then the closest from there. That is usually a large improvement on an arbitrary order and is not guaranteed optimal.
+  The organisation's engine does the work: VROOM when the organisation optimises with VROOM (its orchestrator engine, or the optimisation engine in its routing settings), otherwise a built-in solver (cheapest insertion improved by 2-opt and or-opt moves) on a road duration and distance matrix from the organisation's routing engine (Valhalla, OSRM or Google). Straight-line distance is the last resort, and the answer says so (`matrix: "haversine"` with a `fallback_reason`). Up to 50 stops are optimised; the rest keep their order at the end and are listed in `unassignable`.
 
-  Completed and skipped stops keep their place — a route already driven is not re-planned. A manifest with fewer than three stops still to do is returned unchanged, since there is no ordering to find.
+  What never moves: completed and skipped stops stay first, the stop the driver has arrived at comes next, a `locked` stop keeps its place among the stops still to do, and an order's points keep their own order (a drop-off is never put before its pickup, nor a waypoint before the one ahead of it). Time windows (the waypoint's, else the order's), each stop's service time (`planned_duration_s`), the driver's shift end and a return to the start for a vehicle that returns to depot are counted; what cannot be met is reported in `violations`, never dropped.
 
-  Send `latitude` and `longitude` to start the walk from where the driver actually is. Without them it starts from the first stop still to do.
+  **Preview first (`dry_run=1`).** Nothing is written. The answer is the proposal: the `revision` it was made against, a `proposal_token`, the `engine` (`vroom` or `builtin`), the `matrix` it ran on, a `fallback_reason` when it fell back, road distance, drive time and finish time `before` and `after` (`measured`: `road`, `matrix` or `straight_line`), each stop's move (`from_sequence` → `to_sequence`) with its estimated arrival and whether it meets its window, `violations` (`time_window`, `shift_end`, `precedence`) and `unassignable` stops. `unchanged: true` means the current order is already the best found; it never proposes an order that scores worse than the current one. Apply a proposal with Sequence a Manifest, passing its `stop_ids` (the `stops` ids in order), `revision` and `proposal_token`.
+
+  **What to optimise.** `scope` limits the run to the stops from one stop on (`from_stop_id`) or to the next few (`count`); the others keep their places, as a lock does, and come back with `held_by: "scope"`. `keep_next` keeps the stop the driver is heading to first. `objective` `windows` meets every window even if the day is longer. `end_at_depot` decides the return for this run; `end_at` in the answer says where the day ends (`{ "kind": "depot", "stop_id", "name" }`, `{ "kind": "start" }` or `null`).
+
+  **Progress.** With a `progress_key`, each step is written as the run reaches it (`matrix`: road times between `places`, `pairs` of them; `solve`: with which `engine` and its `time_limit_s`; `measure`: windows and the shift end; then `done` or `failed`), for Read Optimize Progress to read while the answer is out. Every answer carries `phases`, each step with its time in `ms`.
+
+  **For a hand-made order.** A dry run also returns the road-time matrix it solved on, so a client can price an order the driver makes by hand on the same road times: `matrix_ids` (`start`, then the stop ids, the matrix's rows and columns in that order), `durations` (seconds) and `distances` (metres), `start_at` (when the first leg starts), and each stop's `service_s`. Each stop also says who keeps it in place, `held_by`: `arrived`, `dispatch`, `driver` (a pin), `scope`, or `null`. `after_route` is the proposed order's road as Retrieve a Manifest's route answers it (`polyline`, `leg_geometry`, `legs`), when the roads answered, else `null`.
+
+  Without `dry_run` the proposal is applied at once (for apps from before the preview): the stops are renumbered, legs, arrival estimates and totals are worked out again, `revision` goes up, and the manifest is returned.
+
+  A driver's own token may optimise only their own route for today, and only when the organisation lets drivers optimise (`403` with `code: optimise_not_allowed` otherwise; `manifest_not_today` for a later day).
 url: "{{base_url}}/{{namespace}}/manifests/:id/optimize"
 method: POST
+queryParams:
+  dry_run: "1"
 pathVariables:
   - key: id
     value: "{{manifest_id}}"
@@ -22,8 +34,31 @@ body:
   content: |-
     {
       "latitude": 1.3521,
-      "longitude": 103.8198
+      "longitude": 103.8198,
+      "objective": "time",
+      "scope": "all",
+      "keep_next": true,
+      "progress_key": "{{manifest_progress_key}}"
     }
 
+
+scripts:
+  - type: beforeRequest
+    code: |-
+      // The key Read Optimize Progress reads this run's steps under.
+      if (!pm.environment.get('manifest_progress_key')) {
+          pm.environment.set('manifest_progress_key', 'postman-' + Date.now().toString(36));
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      // A dry run's proposal is what Sequence a Manifest applies.
+      const json_response = pm.response.json();
+      if (json_response.proposal_token) {
+          pm.environment.set("manifest_proposal_token", json_response.proposal_token);
+          pm.environment.set("manifest_revision", json_response.revision);
+          pm.environment.set("manifest_stop_ids", JSON.stringify((json_response.stops || []).map((stop) => stop.id)));
+      }
+    language: text/javascript
 
 order: 2000

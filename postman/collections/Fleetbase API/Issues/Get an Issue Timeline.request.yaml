@@ -1,0 +1,14 @@
+$kind: http-request
+name: "Get an Issue Timeline"
+description: |-
+  What has happened to an issue since it was filed, newest first: `{ events: [...] }`. Each event has `id`, `type` (`issue_opened`, `status_changed`, `priority_changed`, `issue_closed`, `issue_reopened`, `correspondence_added`, `document_uploaded`, `document_removed`, …), `label`, `description`, `actor_name`, `created_at` and `meta`.
+
+  `meta.by_you` says whether the caller did it (the driver's own report, notes and photos). A note (`correspondence_added`) carries its full text in `description` and its comment ID in `meta.comment_id`; notes marked internal (`visibility: internal`) are left out. A photo carries `meta.file_url`, `meta.file_name` and `meta.file_content_type`. A change to a linked record (assignee, vehicle, driver, order) says only that it changed. Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/{{namespace}}/issues/:id/timeline"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{issue_id}}"
+    description: (Required) The issue's public ID.
+
+order: 3500

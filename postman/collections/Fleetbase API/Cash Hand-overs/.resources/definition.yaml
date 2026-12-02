@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  Cash a driver collected on delivery and handed in at the depot. A hand-over names the driver, the orders it covers, what the app says they collected (`amount_expected`), what the depot counted (`amount_counted`), who took it and how they confirmed it: the four-digit code from the console's cash screen, their signature drawn on the driver's phone, or later in the console.
+
+  `status` is `waiting` (handed over, not confirmed yet), `confirmed`, `short` or `over` (counted a different amount; the `difference` is recorded, never settled by the API), or `disputed`.
+order: 7650

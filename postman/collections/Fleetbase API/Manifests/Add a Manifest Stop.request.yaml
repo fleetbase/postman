@@ -1,0 +1,58 @@
+$kind: http-request
+name: "Add a Manifest Stop"
+description: |-
+  Adds a stop of no order to a manifest: fuel, a break, the depot, or another place (`kind`: `fuel`, `break`, `depot`, `custom`). Customers' orders are never changed by it.
+
+  Where it is: `place` (the public id of one of the organization's places, which must have a location) or `latitude` and `longitude`, with an optional `name` and `address` (a place is made for it; with no address, the street is looked up when the organization geocodes with Google Maps). Places to offer a driver come from **Drivers/Search Navigator Places**.
+
+  Where it goes: `position: best` (the default) puts it where it adds least time: the drive it adds on the organization's road matrix (Valhalla, OSRM or Google; a straight-line estimate when there is none), with a heavy charge for any later waypoint it would make late for its time window. It never goes ahead of the stop the driver is at, nor ahead of stops locked at the head of the route (a driver's "do this one next" pin, or a dispatch lock there). `after_stop_id` puts it right after that stop instead. A stop of no order has no place among an order's points, so pickup-before-drop-off is never broken.
+
+  `planned_duration_s` is counted in the arrival estimates after it. When left out, a `break` takes the organization's hours rules (45 minutes; 30 minutes under `us_fmcsa`) and `fuel` 10 minutes.
+
+  **Preview first (`dry_run=1`).** Nothing is written. The answer says where it would go: `position` (among the stops still to do, 0 first), `after_stop_id` and `after_name` (the stop it would follow), `before_stop_id`, `added_duration_s`, `added_distance_m`, `added_late_s`, `measured` (`road` or `straight_line`) and the `planned_duration_s` it would get.
+
+  It also prices **every gap** among the stops still to do, for the whole day: `gaps: [{ position, after_stop_id, after_name, before_stop_id, added_duration_s, added_distance_m, added_late_s, finish_at, allowed, best, reason, reason_stop_id, reason_stop_name }]` with the day's `finish_at` as it is, so an app can show a price on each gap and grey the ones that may not be taken (`reason`: `locked` — before a stop locked at the head of the route). `needs_approval` says whether adding it would go to dispatch.
+
+  **A waypoint on an order (dry run only).** With `order` (the public id of one of the driver's orders; `kind` is not needed) and `role` (`pickup` or `dropoff`), the gaps are priced for a waypoint on that order: a gap before the order's pickup still to do (`reason: pickup_first`) or after its drop-off (`order_ends_there`) is not allowed, and the answer adds `order_locked` (dispatch locked the order's waypoints), `service_area` (`{ inside: false, name }` when the place is outside the organization's service areas) and `needs_approval`. The waypoint itself is added with **Orders/Request an Order Waypoint**; `order` without `dry_run` is refused (`422` `use_waypoint_requests`), as is an order that is not the driver's (`404` `unknown_order`) or one the organization does not let drivers add to (`403` `waypoint_requests_off`).
+
+  Otherwise `201`: the stops are renumbered, legs, arrival estimates and totals worked out again, `revision` goes up, a `stop_added` entry is written to the manifest's history (`added_by: driver` for a driver's token), and the manifest is returned under `data` as Retrieve a Manifest returns it, with `added: { stop_id, sequence, after_stop_id, added_duration_s, added_distance_m }`.
+
+  - `202` with `pending: true` and `proposal_id` — the organization holds drivers' route changes for dispatch to approve (Navigator App settings). The stop is stored as a proposal (a `proposed` entry in the manifest's history) and the route is unchanged.
+  - `403` `add_stops_not_allowed` — the organization does not let drivers add stops (Navigator App settings); `403` `manifest_not_today` — a driver's token on a later day's route.
+  - `422` with a `code` — `invalid_kind`, `place_required`, `unknown_place`, `place_has_no_location`, `unknown_stop` (`after_stop_id` is not on this route), `locked_ahead` (`after_stop_id` would put it ahead of the stop the driver is at or one locked next), `invalid_duration`, `manifest_closed`.
+
+  A fuel stop is completed when the driver logs a fill-up (**Fuel Reports/Create a Fuel Report**) at it — the fuel stop they are at, else the nearest one still to do within 1 km of the fill-up — and a break stop when a break the driver took ends (**Drivers/End a Break**). Either can also be marked done with **Update a Manifest Stop**.
+url: "{{base_url}}/{{namespace}}/manifests/:id/stops"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{manifest_id}}"
+    description: (Required) The manifest to add the stop to.
+queryParams:
+  dry_run: "0"
+
+body:
+  type: json
+  content: |-
+    {
+      "kind": "fuel",
+      "latitude": 1.3404,
+      "longitude": 103.8125,
+      "name": "Fuel station",
+      "label": "Fill up",
+      "position": "best",
+      "driver_latitude": 1.3521,
+      "driver_longitude": 103.8198
+    }
+
+scripts:
+  - type: afterResponse
+    code: |-
+      // The stop added is the one Remove a Manifest Stop takes off.
+      const json_response = pm.response.json();
+      if (json_response.added && json_response.added.stop_id) {
+          pm.environment.set("manifest_added_stop_id", json_response.added.stop_id);
+      }
+    language: text/javascript
+
+order: 3500

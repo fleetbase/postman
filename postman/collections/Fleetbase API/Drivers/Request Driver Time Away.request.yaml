@@ -1,0 +1,21 @@
+$kind: http-request
+name: "Request Driver Time Away"
+description: |-
+  Asks dispatch for days away, from one day to another inclusive, in the driver's timezone. It waits for dispatch to approve or reject it in the console (as time off on the driver's schedule); once approved, shifts in those days are cancelled. Answers as **Get Driver Availability**.
+
+  `422` when the days are missing, out of order, more than a year, or all in the past; `403` when the organization does not show its drivers their shifts. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/time-away"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+body:
+  type: json
+  content: |-
+    {
+      "from": "2026-12-24",
+      "to": "2026-12-28",
+      "reason": "Family"
+    }
+order: 14250

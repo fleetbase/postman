@@ -30,10 +30,25 @@ fields:
     description: Optional return place data or address used when creating the order payload.
   - name: waypoints
     type: array of objects
-    description: Ordered route stops used when creating the order payload without a pickup/dropoff pair. At least two waypoints are required when no pickup/dropoff pair is provided.
+    description: "Ordered route stops used when creating the order payload without a pickup/dropoff pair. At least two waypoints are required when no pickup/dropoff pair is provided. Each is a place (`latitude`, `longitude`, `name`, `street1`, …) or `{place: {id}}`, with these fields beside it."
+    fields:
+      - name: type
+        type: string
+        default: dropoff
+        description: "`pickup` or `dropoff`."
+      - name: customer_id
+        type: string
+        description: Contact or vendor ID of this waypoint's customer (with `customer_type`, `fleetops:contact` (default) or `fleetops:vendor`).
+      - name: customer
+        type: string or object
+        description: "Driver's own token only (Fleet-Ops v0.7.4+). This waypoint's customer: the ID of one of the organization's contacts (of any type) or vendors (dropped when it is neither), or `{name, phone, email}`, matched to the organization's customer with that name and number (or email), or made. Stored as the waypoint's `customer_id`, with `customer_type` `fleetops:contact` or `fleetops:vendor`; a `customer_id` sent by a driver's own token is read the same way."
   - name: entities
     type: array of objects
     description: Entities, packages, or items attached to the generated payload.
+    fields:
+      - name: destination
+        type: string or integer
+        description: "Where the item is delivered: the index of a waypoint in `waypoints` (`0` is the first), `pickup`, `dropoff`, or a place ID of one of the order's stops. Also accepted as `waypoint`."
   - name: type
     type: string
     description: Order configuration key. Fleetbase resolves this with `order_config` and stores the resolved key as the order type.
@@ -79,7 +94,7 @@ fields:
         description: Additional customer metadata.
   - name: dispatch
     type: boolean
-    description: When `true`, Fleetbase dispatches the order after it is created. Dispatch is skipped for integrated vendor orders.
+    description: When `true`, Fleetbase dispatches the order after it is created. Dispatch is skipped for integrated vendor orders and, since Fleet-Ops v0.7.0, for an order config whose lifecycle turns dispatch off.
   - name: adhoc
     type: boolean
     description: Marks the order as ad hoc.
@@ -97,10 +112,13 @@ fields:
     description: Date and time when the order should be scheduled.
   - name: status
     type: string
-    description: Initial order status. Defaults to `created` when omitted.
+    description: Initial order status. When omitted, the order starts at its config lifecycle's initial activity, `created` unless the config names another (Fleet-Ops v0.7.0 and later).
   - name: internal_id
     type: string
     description: Optional internal identifier for the order.
+  - name: custom_fields
+    type: object
+    description: Values for the order config's custom fields, as `{ name: value }` (see `custom_fields` on `Order Configs/Retrieve an Order Config`). A field is matched by its name, its label, or its label in snake case; values for fields the config doesn't have are ignored. When any value is sent, each field's own validation rules apply and every required field must be given (`422` otherwise). Fleet-Ops v0.7.0 and later.
   - name: meta
     type: object
     description: Additional order metadata.
@@ -120,3 +138,20 @@ fields:
     type: integer
     default: 50
     description: Orchestrator priority for assignment. Fleetbase defaults invalid or omitted values to `50`.
+  - name: cod_amount
+    type: integer
+    description: Driver's own token only (Fleet-Ops v0.7.4+). Cash to collect on delivery, in minor units; held to the organization's limit.
+  - name: cod_currency
+    type: string
+    description: Driver's own token only. Currency of `cod_amount`; the organization's currency when omitted.
+  - name: join
+    type: string
+    default: best
+    description: "Driver's own token only. Where the new order's waypoints go on today's route: `best` (where its first waypoint adds least), `next` (after the waypoint the driver is at), or `end`. Not applied while the organization holds route changes for dispatch."
+  - name: notify_customer
+    type: boolean
+    default: true
+    description: Driver's own token only. Whether the customer is texted (else emailed) the tracking link when the organization sends it and dispatch does not review the order first.
+  - name: confirm_duplicate
+    type: boolean
+    description: Driver's own token only. Create the order even though it looks like one the driver already has (`409 possible_duplicate`).

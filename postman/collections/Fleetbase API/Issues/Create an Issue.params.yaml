@@ -21,3 +21,13 @@ fields:
   - name: priority
     type: string
     description: Priority level for the issue.
+  - name: order
+    type: string
+    description: Public ID of the order the issue is about, in the driver's organization.
+  - name: photos
+    type: array of strings
+    description: |-
+      Up to 5 photos of what happened, each as base64 (bare or as a `data:image/...;base64,` URI). They are filed on the issue and returned in `files`. Sending them in the report's own body lets an app that kept the report offline send it later with its photos. Anything that is not an image is skipped. Fleet-Ops v0.7.4 and later.
+  - name: status
+    type: string
+    description: Initial status. Ignored when the request is signed with a driver's own token (the Navigator app); a driver's report starts as pending.

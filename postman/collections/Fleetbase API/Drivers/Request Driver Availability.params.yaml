@@ -1,0 +1,8 @@
+$kind: params
+fields:
+  - name: days
+    type: array
+    description: "(Required) Each `{ day, available, from, to }`: `day` 1 (Monday) to 7, `available` true or false, and for an available day `from` and `to` as HH:MM."
+  - name: timezone
+    type: string
+    description: The timezone the hours are in. Defaults to the driver's.

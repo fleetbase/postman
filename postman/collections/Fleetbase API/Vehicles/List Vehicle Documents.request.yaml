@@ -1,0 +1,36 @@
+$kind: http-request
+name: "List Vehicle Documents"
+description: |-
+  Lists a vehicle's papers — insurance certificate, registration, roadworthiness certificate, operator licence, permits — soonest to end first, papers with no end date last.
+
+  The organization keeps the papers in the console (the vehicle's Papers tab); this endpoint only reads them. Each paper has a `type` (`insurance`, `registration`, `roadworthiness`, `operator_licence`, `permit`, `tax` or `other`), the `title`, `number`, `issuer` and `holder` written on it, `expires_at` (a date, or null when it does not end), and the `file` itself.
+
+  `status` is `valid`, `expiring` (it ends within 30 days), `expired` or `no_expiry`, and `days_left` counts the days to `expires_at` (negative once it has passed). `summary` counts the expired and expiring papers and names the one that ends next.
+
+  A driver signed in with their own token reads only the papers of the vehicle they are assigned to; any other vehicle answers 404. An organization's API key reads any of its vehicles'.
+url: "{{base_url}}/{{namespace}}/vehicles/:id/documents"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{vehicle_id}}"
+    description: (Required) The public id of the `Vehicle`.
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      const body = pm.response.json();
+      pm.test("Vehicle documents are listed with a summary", () => {
+          pm.response.to.have.status(200);
+          pm.expect(body.documents).to.be.an("array");
+          pm.expect(body.summary).to.be.an("object");
+          pm.expect(body.summary.total).to.eql(body.documents.length);
+          body.documents.forEach((document) => {
+              pm.expect(document.id).to.match(/^file_/);
+              pm.expect(["valid", "expiring", "expired", "no_expiry"]).to.include(document.status);
+              pm.expect(document).to.not.have.property("uuid");
+          });
+      });
+examples: ./.resources/List Vehicle Documents.resources/examples
+order: 7000

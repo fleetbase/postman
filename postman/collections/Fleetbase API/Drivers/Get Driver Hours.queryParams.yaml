@@ -1,0 +1,6 @@
+$kind: queryParams
+fields:
+  - name: timezone
+    type: string
+    required: false
+    description: Where the day and the week are cut, such as Europe/London. Defaults to the driver's timezone.

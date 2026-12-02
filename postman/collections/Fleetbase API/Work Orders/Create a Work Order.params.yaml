@@ -30,3 +30,6 @@ fields:
   - name: meta
     type: object
     description: Additional metadata.
+  - name: issue
+    type: string
+    description: The issue this work order is for (its public id). The work order's `issue` then names it; send null to unlink it.

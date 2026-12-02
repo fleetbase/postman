@@ -1,0 +1,11 @@
+$kind: params
+fields:
+  - name: amount
+    type: integer
+    description: What was taken, in minor units. Defaults to the order's cash on delivery.
+  - name: tendered
+    type: integer
+    description: What the customer handed over, in minor units; the change is worked out from it.
+  - name: collected
+    type: boolean
+    description: "`false` withdraws the record."

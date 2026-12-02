@@ -3,9 +3,36 @@ name: "Update a Manifest Stop"
 description: |-
   Marks a stop on a manifest as arrived, completed or skipped.
 
-  Status changes run through the manifest's own transitions rather than writing a column, so arrival and completion timestamps are recorded and a manifest completes itself when its last stop does.
+  Status changes run through the manifest's own transitions rather than writing a column, so arrival and completion timestamps are recorded, the first arrival starts the manifest (`in_progress`), and a manifest completes itself when its last stop does.
 
-  Any other status is refused and changes nothing.
+  Nothing is done at an order's stop while the order still waits for dispatch: arriving, completing and skipping are all refused with `409` `order_not_dispatched` (an order type that is never dispatched is not held, and a canceled order's stop can still be skipped). Each stop's `order` says so in `awaiting_dispatch`.
+
+  A stop and the order point it stands for follow one rule both ways. Arriving and skipping change only the stop. Completing a stop whose point the order flow has already finished just marks it. Otherwise the order's next step at that point is run when it is the completing step and needs nothing captured (it is the same as completing the point from the order). When the order needs more, nothing changes and the answer is `409` with a `code`:
+
+  - `order_not_started` — the order has not been started;
+  - `pickup_first` — the order's pickup is not done yet;
+  - `order_flow_required` — the order has a step to do first (`next_activity` names it);
+  - `proof_required` — the order needs proof of delivery here; complete it from the order;
+  - `order_flow_refused` — the order's config refused the step (the reason is in `error`);
+  - `order_canceled` — the order was canceled; the stop can only be skipped.
+
+  A stop of no order (fuel, break, depot, custom) is simply marked. Any other status is refused (`422`) and changes nothing.
+
+  **Pinning a stop (`locked`).** Sending `locked` locks or unlocks the stop, and the answer is the whole manifest (as Retrieve a Manifest returns it) with the new order, arrival estimates and `revision`. Each stop says who locked it in `locked_by` (`driver` or `dispatch`).
+
+  - With an API key (dispatch), any stop is locked or unlocked where it stands. A driver cannot move it or unlock it.
+  - With a driver's own token, it is "do this one next": only a stop still to do on the driver's route for today. Pinning moves it to right after the stop the driver is at (after any stop dispatch locked in that place) and locks it there; a driver has one pin at a time, so a new pin unlocks the old one, which stays where it is. Unpinning leaves the stop where it is. The route's legs, arrival estimates and totals are worked out again, `revision` goes up, and a `stop_pinned` or `stop_unpinned` entry is written to the manifest's history.
+
+  A driver's pin is refused with a `code`:
+
+  - `403` `reorder_not_allowed` — the organisation does not let drivers reorder their route (Navigator App settings);
+  - `403` `locked_by_dispatch` — dispatch locked this stop;
+  - `403` `manifest_not_today` — the stop is on a later day's route;
+  - `409` `revision_changed` — `revision` was sent and the route changed since; the answer carries the current `revision`;
+  - `422` `stop_not_pending` — the stop is done, or the driver is at it;
+  - `422` `precedence` — the stop would come before an earlier point of its order (a drop-off before its pickup). `must_come_first` names that stop: `{id, role, name}`.
+
+  When the organisation holds drivers' route changes for dispatch to approve, a pin is answered `202` with `pending: true` and the route is unchanged.
 url: "{{base_url}}/{{namespace}}/manifest-stops/:id"
 method: PATCH
 pathVariables:

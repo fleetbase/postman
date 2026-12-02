@@ -8,3 +8,11 @@ fields:
     type: object
     required: false
     description: Arbitrary metadata to store against the stop, such as a note left on arrival.
+  - name: locked
+    type: boolean
+    required: false
+    description: Pin (`true`) or unpin (`false`) the stop. A driver's token pins a stop still to do as "do this one next"; an API key locks any stop where it stands. The answer is then the manifest, as Retrieve a Manifest returns it.
+  - name: revision
+    type: integer
+    required: false
+    description: With `locked`, from a driver's token, the manifest's `revision` the pin was made against. A different current revision is answered with `409` (`code: revision_changed`).

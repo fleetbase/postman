@@ -4,7 +4,7 @@ description: |-
 
   ## Ad hoc orders
 
-  A driver assigned to an order, by dispatch or auto-assign, has the order; there is nothing for the driver to accept. Only ad hoc orders (`adhoc: true`) are offered to drivers: dispatching one notifies the drivers within `adhoc_distance`, and Fleet-Ops notifies them again every minute until a driver takes it. The first driver to take it does so with `Start an Order`, sending their driver id as `assign`.
+  A driver assigned to an order, by dispatch or auto-assign, has the order; there is nothing for the driver to accept. Only ad hoc orders (`adhoc: true`) are offered to drivers: dispatching one notifies the drivers within `adhoc_distance`, and Fleet-Ops notifies them again every minute until a driver takes it. The first driver to take it does so with `Start an Order`, sending their driver id as `assign`. Since Fleet-Ops v0.7.0 a driver can turn an offer down with `Decline an Order`; it is not offered to them again, and when the order's dispatch offers it to one driver at a time it moves on to the next. How offers go out (strategy, offer timeout, radius) and what happens when nobody accepts (keep the order open or cancel it, with `dispatch_outcome: no_driver_found`) comes from the order config's `dispatch.adhoc` policy; see `Order Configs`.
 
   ## Realtime events
 
@@ -12,4 +12,15 @@ description: |-
 
   - `order.changed`: the order's route, items, contact, schedule, notes or amounts were edited after it was placed (through `Update an Order`, `Update a Payload`, the entity endpoints, the console or Storefront). Channels: `order.{public_id}` and `order.{uuid}`, `driver.{public_id}` and `driver.{uuid}` of the assigned driver, `customer.{public_id}` and `company.{uuid}`. Data: `{ id, changes, summary, dropoff: { id, address, location }, cod_amount, total, currency, changed_by, changed_at }`; `changes` lists the parts that changed (`pickup`, `dropoff`, `return`, `waypoints`, `items`, `schedule`, `contact`, `notes`, `cod_amount`, ...) and `summary` is one readable line. When the change concerns the driver, the assigned driver also gets an `order_changed` push.
   - `order.driver_unassigned`: a driver was taken off the order (unassigned or replaced). Channels: `driver.{public_id}` and `driver.{uuid}` of the previous driver, and `company.{uuid}`. Data: `{ id, driver }`. The previous driver also gets an `order_unassigned` push.
+
+  ## Failed deliveries
+
+  When a driver cannot deliver (`Report a Failed Delivery`), the order moves through statuses every order flow has, whether or not its order config defines them (an order config's own activity with the same code is used instead when it has one):
+
+  - `attempt_failed`: the attempt is recorded. The order stays here while dispatch decides, or while another day waits for dispatch's date. `Get Order Next Activity` offers the steps that followed the step the order was at before the attempt.
+  - Trying again later puts the order back at the step it was at; leaving it with a neighbour or in a safe place completes it; another day, once dispatch gives the date, puts it back to `dispatched` for that day.
+  - `returning`: the parcel is going back to the depot. The next activity is `returned`.
+  - `returned`: the parcel was handed in at the depot (`Hand In a Failed Delivery at the Depot`, or `Update Order Activity` with `returned`). The order ends here.
+
+  Webhooks: `order.delivery_attempt_failed` (every attempt), `order.returning` and `order.returned`. The attempts are listed on the order as `delivery_attempts`, and across orders under `Delivery Attempts`. Requires Fleet-Ops v0.7.4.
 order: 8000

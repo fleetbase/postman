@@ -1,0 +1,19 @@
+$kind: http-request
+name: "Clear Driver Notifications"
+description: |-
+  Removes notifications from a driver's list. The order, issue or shift a notification was about is not touched.
+
+  Send `ids` to clear those, or `all: true` to clear the whole list. Answers with how many were cleared and the new unread counts in `meta`.
+url: "{{base_url}}/{{namespace}}/drivers/:id/notifications/clear"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose notifications to clear.
+body:
+  type: json
+  content: |-
+    {
+      "ids": ["{{notification_id}}"]
+    }
+order: 13500

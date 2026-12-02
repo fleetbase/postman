@@ -1,0 +1,6 @@
+$kind: params
+fields:
+  - name: ids
+    type: array
+    required: true
+    description: Notification ids to mark unread.

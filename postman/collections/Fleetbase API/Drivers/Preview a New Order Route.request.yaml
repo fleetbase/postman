@@ -1,0 +1,26 @@
+$kind: http-request
+name: "Preview a New Order Route"
+description: |-
+  The Waypoints step of a new order a driver creates in the Navigator app (see **Orders/Create an Order**, a driver's own token): the road distance and time through the points in the order sent, from the organization's routing engine, and with `optimise` the quickest order with the first point (the pickup) kept first. Nothing is stored.
+
+  Answers `{order, distance_m, duration_s, measured}`: `order` lists the indexes of the points sent in the order to visit them (as sent without `optimise`), `measured` is `road`, or `straight_line` when no routing engine could be reached. Up to 25 points; every one needs a `latitude` and `longitude` (`422` otherwise).
+
+  A driver's own token may call it only when the organization lets drivers create orders (`403`, `code: driver_create_not_allowed`, otherwise); an API key may always. Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/{{namespace}}/navigator/order-preview"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |
+    {
+      "optimise": true,
+      "points": [
+        { "latitude": 1.2834, "longitude": 103.8607 },
+        { "latitude": 1.3521, "longitude": 103.8198 },
+        { "latitude": 1.2900, "longitude": 103.8500 }
+      ]
+    }
+
+order: 13020

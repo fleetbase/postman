@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Reverse Geocode Navigator Place"
+description: |-
+  The addresses at a point a driver dropped a pin on (for example when choosing a waypoint of a new order on a map), nearest first.
+
+  The answers come from Google's Geocoding API when the organization geocodes with Google Maps; they are not saved and have no `id`. Use one with its `latitude`, `longitude`, `name` and `address`. Plus codes are left out. Each result: `id` (always `null`), `name`, `address`, `latitude`, `longitude`, `distance_m` (from the point) and `source` (`geocoded`). `geocoder` is `google`, or `null` when the organization has no geocoder, and `data` is then empty: use the point itself.
+
+  Meant for the driver's own token; an API key works the same way. A missing or invalid point answers 422.
+url: "{{base_url}}/{{namespace}}/navigator/places/reverse"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  latitude: "1.2903"
+  longitude: "103.8519"
+  limit: "6"
+
+order: 13015

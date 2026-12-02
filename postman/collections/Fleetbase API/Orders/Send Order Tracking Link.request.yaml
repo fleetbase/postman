@@ -1,0 +1,37 @@
+$kind: http-request
+name: "Send Order Tracking Link"
+description: |-
+  Sends the order's live tracking link to its customer, or records that the driver shared it from their own phone. Answers the same payload as **Get Order Tracking Link**, with the send added to `history` (`by: driver`).
+
+  - `sms`: the server texts `message` to the customer. `422` when the instance cannot send texts or the customer has no phone number.
+  - `email`: the server emails `message` to the customer. `422` when the customer has no email address.
+  - `text`, `whatsapp`, `share`: nothing is sent; the driver shared the link from their own phone and this records it.
+
+  The server sends at most once a minute per order: another `sms` or `email` within the minute is `429`. `422` for any other `channel`, or when the order has no customer to send to.
+
+  A driver's own token sends only for an order assigned to them (`403`). Fleet-Ops v0.7.4 and later.
+url: "{{base_url}}/{{namespace}}/orders/:id/tracking-link"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{order_id}}"
+    description: (Required) The order's public id.
+body:
+  type: json
+  content: |-
+    {
+      "channel": "share"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Send Order Tracking Link records the share", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          const body = pm.response.json();
+          pm.expect(body.history).to.be.an("array");
+          pm.expect(body.history[0]).to.include({ type: "sent", channel: "share", by: "driver" });
+      });
+    language: text/javascript
+order: 14860

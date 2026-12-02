@@ -1,0 +1,24 @@
+$kind: http-request
+name: "Mark Driver Notifications Read"
+description: |-
+  Marks a driver's notifications read. Send one of:
+
+  - `ids`: the notifications to mark read,
+  - `subject`: the public id of an order or issue (or the subject id a notification gives), to mark everything about it read, as opening it in the app does,
+  - `kind`: everything of one kind,
+  - `all: true`: every unread notification.
+
+  Answers with the ids marked and the new unread counts in `meta`. Sending nothing to mark is `422`. Notifications already read, or not the driver's, are left alone.
+url: "{{base_url}}/{{namespace}}/drivers/:id/notifications/read"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver whose notifications to mark read.
+body:
+  type: json
+  content: |-
+    {
+      "ids": ["{{notification_id}}"]
+    }
+order: 13300

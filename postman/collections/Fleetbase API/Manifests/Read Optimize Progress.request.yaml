@@ -1,0 +1,30 @@
+$kind: http-request
+name: "Read Optimize Progress"
+description: |-
+  Where a run of Optimize a Manifest started with a `progress_key` has got to, read while the client waits for its answer (every half second is plenty).
+
+  `phase` is `waiting` until the run reports (also for a key no run has used), then `matrix` (road times between `places`, `pairs` of them), `solve` (with the `engine` it solves with and the solver's `time_limit_s`), `measure` (time windows and the shift end on the roads), and `done` or `failed`. `phases` lists the steps finished, each with its time in `ms`. The record is kept for two minutes.
+
+  - With a driver's own token: their own route, today's, as for Optimize a Manifest.
+  - `422` with `code: invalid_progress_key` for a key that is not 8 to 64 letters, digits, `-` or `_`.
+url: "{{base_url}}/{{namespace}}/manifests/:id/optimize/progress/:key"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{manifest_id}}"
+    description: (Required) The manifest the run is for.
+  - key: key
+    value: "{{manifest_progress_key}}"
+    description: (Required) The `progress_key` the run was started with.
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Without a run of its own the key reads as waiting, which is still a 200.
+      if (!pm.environment.get('manifest_progress_key')) {
+          pm.variables.set('manifest_progress_key', 'postman-progress');
+      }
+    language: text/javascript
+
+order: 2100

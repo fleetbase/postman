@@ -1,0 +1,14 @@
+$kind: queryParams
+fields:
+  - name: driver
+    type: string
+    required: false
+    description: The driver whose hand-overs to list. Defaults to the driver signed in.
+  - name: status
+    type: string
+    required: false
+    description: Only these statuses, comma separated, such as `waiting`.
+  - name: limit
+    type: integer
+    required: false
+    description: How many. Defaults to 30; at most 100.

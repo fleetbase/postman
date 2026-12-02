@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{base_url}}/{{namespace}}/manifests/{{manifest_id}}/optimize/progress/{{manifest_progress_key}}"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "phase": "solve",
+        "phases": [
+          { "key": "matrix", "ms": 554, "places": 7, "pairs": 42, "engine": "valhalla" }
+        ],
+        "engine": "builtin",
+        "time_limit_s": 5,
+        "at": "2026-12-02T03:46:03.512000Z"
+      }

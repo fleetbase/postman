@@ -1,6 +1,12 @@
 $kind: http-request
 description: |-
   Updates the current activity state for an order. The response returns the order with the latest workflow activity applied.
+
+  With a driver's own token, an order still waiting for dispatch is not moved on (nor dispatched) unless the organisation lets drivers dispatch: `403` with `code` `order_not_dispatched`.
+
+  Since Fleet-Ops v0.7.0 the order's config decides whether the update is allowed (`OrderConfig::authorizeTransition()`), answering `422` for an order that has already finished (`This order has already finished.`, at a terminal activity of its config), an activity its config's strict transitions don't permit from the current one (`This activity is not a permitted next step for the order.`), `dispatched` on a config whose lifecycle turns dispatch off (`Orders of this type are not dispatched.`), and an activity that needs proof of delivery sent without `proof` (`Proof of delivery is required for this activity or must be explicitly bypassed.`). With strict transitions the config's own definition of the activity replaces the one sent. An order whose status is `completed` still answers `400` (`Order is already completed.`). Reaching an activity runs that activity's trigger actions.
+
+  An activity that raises a work order (`raise_work_order` on the config's activity) also needs it answered with **Answer an Order Step Work Order** first: `422` with `This step needs a work order raised, or skipped with a reason.`, or, for a step that raises one on a failed check, when the `inspection` sent found problems, `The check found problems: raise a work order or say they were fixed on site before this step.` Under the step's `work_order_rule: fixed` the raised work order must be closed (`This step waits for work order WO-… to be fixed.`).
 url: "{{base_url}}/{{namespace}}/orders/:id/update-activity"
 method: POST
 pathVariables:

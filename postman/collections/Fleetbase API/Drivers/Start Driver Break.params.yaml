@@ -1,0 +1,8 @@
+$kind: params
+fields:
+  - name: started_at
+    type: string
+    description: When the break started, ISO 8601. Defaults to now.
+  - name: planned_minutes
+    type: integer
+    description: How long the break is meant to last, in minutes.

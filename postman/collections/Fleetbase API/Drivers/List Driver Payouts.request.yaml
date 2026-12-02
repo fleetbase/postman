@@ -1,0 +1,19 @@
+$kind: http-request
+name: "List Driver Payouts"
+description: |-
+  A driver's payouts, newest first: the week now being earned (`upcoming`) and the seven before it, each `{ date, from, to, jobs, amount, currency, status, failure_reason }`. Pay weeks run Monday to Sunday and are paid out on the organization's payout day. With the Ledger extension, a week's status comes from the driver's payout transaction (`paid` or `failed`); without it a past payout has `status: null`. `{ "visible": false }` when the organization does not show pay.
+url: "{{base_url}}/{{namespace}}/drivers/:id/payouts"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("List Driver Payouts answers", function () {
+          pm.expect(pm.response.code, `got HTTP ${pm.response.code}`).to.equal(200);
+          pm.expect(pm.response.json().payouts).to.be.an("array");
+      });
+    language: text/javascript
+order: 13700

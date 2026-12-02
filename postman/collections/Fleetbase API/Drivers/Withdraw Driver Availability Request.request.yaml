@@ -1,0 +1,11 @@
+$kind: http-request
+name: "Withdraw Driver Availability Request"
+description: |-
+  Takes back weekly hours the driver asked for that dispatch has not answered. Nothing waiting is not an error. Answers as **Get Driver Availability**. A driver's own token reaches only their own (`403` for another driver's); an organization API key reaches any of its drivers'.
+url: "{{base_url}}/{{namespace}}/drivers/:id/availability/request"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{driver_id}}"
+    description: (Required) The driver.
+order: 14240

@@ -8,6 +8,10 @@ fields:
     type: string
     required: false
     description: Only manifests scheduled on this date, as `YYYY-MM-DD`.
+  - name: ensure
+    type: string
+    required: false
+    description: "`today` builds today's manifest from the driver's orders when there is none yet, and brings it in step with them, before listing."
   - name: limit
     type: integer
     required: false
