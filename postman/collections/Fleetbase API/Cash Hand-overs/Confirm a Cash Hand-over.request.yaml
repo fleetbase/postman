@@ -17,6 +17,15 @@ body:
       "code": "4821"
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      // Hand In Cash sets cash_handover_id only when it creates a hand-over, which a
+      // contract run cannot (it answers 422), so the id is unset and the documented
+      // answer is 404 "Cash hand-over not found."
+      if (!pm.environment.get('cash_handover_id') && !pm.collectionVariables.get('cash_handover_id')) {
+          pm.variables.set('expected_status', 404);
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Confirm a Cash Hand-over answers", function () {

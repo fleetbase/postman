@@ -55,6 +55,10 @@ scripts:
               pm.expect(body).to.have.property("order");
               pm.expect(body.attempt).to.have.property("status");
               pm.expect(body.order).to.have.property("delivery_attempts");
+              // Delivery Attempts/Retrieve a Delivery Attempt reads this attempt.
+              if (body.attempt.id) {
+                  pm.environment.set("delivery_attempt_id", body.attempt.id);
+              }
           }
       });
     language: text/javascript

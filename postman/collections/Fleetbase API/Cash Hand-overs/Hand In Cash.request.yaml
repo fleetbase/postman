@@ -23,6 +23,16 @@ body:
       "code": "4821"
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      // The contract run has no depot user to take the cash, so the documented answer
+      // is 422 "Choose who at the depot is taking the cash." An environment that seeds a
+      // depot user and a driver holding collected cash declares cash_handover_ready and
+      // expects the hand-over.
+      if (!pm.environment.get('cash_handover_ready')) {
+          pm.variables.set('expected_status', 422);
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Hand In Cash answers with a hand-over, or says why not", function () {

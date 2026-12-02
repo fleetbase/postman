@@ -33,5 +33,17 @@ body:
       "after_stop_id": "{{manifest_stop_id}}",
       "note": "The customer asked for a second drop at the back entrance."
     }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Requests to add a waypoint are off unless the organization turns on
+      // allow_driver_add_order_waypoints, which the contract run's organization does not,
+      // so the documented answer is 403 (waypoint_requests_off). An environment whose
+      // organization turns it on declares driver_add_order_waypoints and expects the
+      // request taken.
+      if (!pm.environment.get('driver_add_order_waypoints')) {
+          pm.variables.set('expected_status', 403);
+      }
+    language: text/javascript
 
 order: 14890

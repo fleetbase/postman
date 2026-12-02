@@ -42,6 +42,16 @@ body:
       "inspection": "{{inspection_submission_id}}"
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      // The contract run's order config has no "raise_work_order" step, so the
+      // documented answer is 422 "This order has no step ... that raises a work order."
+      // An environment whose order config has one declares order_work_order_step and
+      // expects the step answered.
+      if (!pm.environment.get('order_work_order_step')) {
+          pm.variables.set('expected_status', 422);
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Answer an Order Step Work Order answers", function () {

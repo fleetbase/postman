@@ -13,4 +13,15 @@ pathVariables:
   - key: shift
     value: "{{shift_id}}"
     description: (Required) The shift (a schedule item's public id).
+scripts:
+  - type: beforeRequest
+    code: |-
+      // List Driver Shifts sets shift_id from the driver's first shift. The contract
+      // run's driver has no shifts, so the id is unset and the documented answer is 404
+      // "Shift resource not found."
+      if (!pm.environment.get('shift_id')) {
+          pm.variables.set('expected_status', 404);
+      }
+    language: text/javascript
+
 order: 14210

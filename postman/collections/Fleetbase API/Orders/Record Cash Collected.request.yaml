@@ -22,6 +22,15 @@ body:
       "tendered": 10000
     }
 scripts:
+  - type: beforeRequest
+    code: |-
+      // The contract run's order is not cash on delivery, so the documented answer is
+      // 422 "This order has no cash to collect." An environment whose order carries cash
+      // to collect declares order_cash_to_collect and expects the collection recorded.
+      if (!pm.environment.get('order_cash_to_collect')) {
+          pm.variables.set('expected_status', 422);
+      }
+    language: text/javascript
   - type: afterResponse
     code: |-
       pm.test("Record Cash Collected answers", function () {

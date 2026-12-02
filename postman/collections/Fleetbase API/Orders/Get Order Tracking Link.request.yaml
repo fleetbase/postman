@@ -3,7 +3,7 @@ name: "Get Order Tracking Link"
 description: |-
   The live tracking link for the order's customer, as Navigator's **Share live tracking** sheet shows it, and what became of it:
 
-  - `url`: the order's tracking page with a `share` token for the order's customer, so it opens their live view without a code (see **Tracking Page/Redeem a Shared Tracking Link**). The plain page link, with no token, when the order has no customer. The same link is handed out on every call; the token lasts at least 12 hours from any call (a fresh one 36 hours), so a link sent when the order starts still opens at its last waypoint.
+  - `url`: the order's tracking page with a `share` token for the order's customer, so it opens their live view without a code. The plain page link, with no token, when the order has no customer. The same link is handed out on every call; the token lasts at least 12 hours from any call (a fresh one 36 hours), so a link sent when the order starts still opens at its last waypoint.
   - `expires_at`: when the token stops opening the page (ISO 8601), or `null` without a token.
   - `message`: the text sent to the customer, e.g. `Jamie from Purbeck Couriers is on the way. Follow your delivery live: {url}`, with the driver's first name and the organization's tracking page name (else its company name).
   - `customer`: `first_name`, `can_sms` (the instance can send texts and the customer has a phone number) and `can_email`. The phone number and email address are never returned.

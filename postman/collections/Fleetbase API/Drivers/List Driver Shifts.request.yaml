@@ -30,5 +30,11 @@ scripts:
           pm.expect(body.week).to.be.an("object");
           pm.expect(body.timezone).to.be.a("string");
       });
+
+      // Mark Driver Shift Seen marks the first shift.
+      const shifts = pm.response.json().shifts;
+      if (Array.isArray(shifts) && shifts.length && shifts[0].id) {
+          pm.environment.set("shift_id", shifts[0].id);
+      }
     language: text/javascript
 order: 14200
