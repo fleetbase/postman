@@ -5,6 +5,8 @@ description: |-
 
   Status changes run through the manifest's own transitions rather than writing a column, so arrival and completion timestamps are recorded, the first arrival starts the manifest (`in_progress`), and a manifest completes itself when its last stop does.
 
+  Nothing is done at an order's stop while the order still waits for dispatch: arriving, completing and skipping are all refused with `409` `order_not_dispatched` (an order type that is never dispatched is not held, and a canceled order's stop can still be skipped). Each stop's `order` says so in `awaiting_dispatch`.
+
   A stop and the order point it stands for follow one rule both ways. Arriving and skipping change only the stop. Completing a stop whose point the order flow has already finished just marks it. Otherwise the order's next step at that point is run when it is the completing step and needs nothing captured (it is the same as completing the point from the order). When the order needs more, nothing changes and the answer is `409` with a `code`:
 
   - `order_not_started` — the order has not been started;

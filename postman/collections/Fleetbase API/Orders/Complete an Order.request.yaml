@@ -1,6 +1,6 @@
 $kind: http-request
 name: "Complete an Order"
-description: "Completes an order after all waypoints are complete."
+description: "Completes an order after all waypoints are complete. An order still waiting for dispatch is refused with `409` and `code` `order_not_dispatched` (an order type that is never dispatched is not held)."
 url: "{{base_url}}/{{namespace}}/orders/:id/complete"
 method: POST
 pathVariables:
