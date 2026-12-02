@@ -3,8 +3,8 @@ fields:
   - name: query
     type: string
     required: false
-    description: Text to look for in a customer's name, phone or email (up to 120 characters). Fewer than 2 characters answers the driver's own recent customers instead.
+    description: Text to look for in a contact's or vendor's name, phone or email (up to 120 characters). Fewer than 2 characters answers the driver's own recent customers instead.
   - name: limit
     type: integer
     required: false
-    description: Up to 20 customers (default 8).
+    description: Up to 20 contacts and vendors together (default 8).

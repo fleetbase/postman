@@ -38,10 +38,10 @@ fields:
         description: "`pickup` or `dropoff`."
       - name: customer_id
         type: string
-        description: Contact ID of this waypoint's customer (with `customer_type`, default `fleetops:contact`).
+        description: Contact or vendor ID of this waypoint's customer (with `customer_type`, `fleetops:contact` (default) or `fleetops:vendor`).
       - name: customer
         type: string or object
-        description: "Driver's own token only (Fleet-Ops v0.7.4+). This waypoint's customer: a contact ID of one of the organization's customers (dropped when it is not one), or `{name, phone, email}`, matched to the organization's customer with that name and number (or email), or made. Stored as the waypoint's `customer_id`."
+        description: "Driver's own token only (Fleet-Ops v0.7.4+). This waypoint's customer: the ID of one of the organization's contacts (of any type) or vendors (dropped when it is neither), or `{name, phone, email}`, matched to the organization's customer with that name and number (or email), or made. Stored as the waypoint's `customer_id`, with `customer_type` `fleetops:contact` or `fleetops:vendor`; a `customer_id` sent by a driver's own token is read the same way."
   - name: entities
     type: array of objects
     description: Entities, packages, or items attached to the generated payload.
