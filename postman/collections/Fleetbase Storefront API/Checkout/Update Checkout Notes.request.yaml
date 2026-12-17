@@ -18,17 +18,22 @@ body:
   type: json
   content: |-
     {
-      "token": "{{checkout_token}}",
+      "token": "{{notes_checkout_token}}",
       "notes": "Leave it at the gate."
     }
 scripts:
   - type: beforeRequest
     code: |-
-      // {{checkout_token}} comes from `Before ❗`. Without it (a run of this folder alone,
-      // or a failed Before) the request addresses an unknown checkout and asserts the
-      // 404 refusal instead.
-      if (!pm.environment.get('checkout_token')) {
-          pm.variables.set('checkout_token', 'checkout_missing');
+      // {{checkout_token}} comes from `Before ❗`. Without it (this request can run before
+      // Before, a run of this folder alone, or a failed Before) the request addresses an
+      // unknown checkout and asserts the 404 refusal instead.
+      //
+      // The token goes in a variable of its own. A run variable named checkout_token
+      // would outrank the environment value Before sets later in the run, and Get
+      // Checkout Status and the Stripe capture would send the placeholder.
+      var checkoutToken = pm.environment.get('checkout_token');
+      pm.variables.set('notes_checkout_token', checkoutToken || 'checkout_missing');
+      if (!checkoutToken) {
           pm.variables.set('expected_status', 404);
       }
     language: text/javascript
