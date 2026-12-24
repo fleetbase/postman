@@ -1,5 +1,6 @@
 $kind: http-request
-description: Update a purchase order
+description: |-
+  Updates the order itself. Send only the fields to change. `PATCH` on the same URL does the same thing. `items` is ignored: lines cannot be changed after the order is created. Setting `status` does not move stock; use Receive Goods for that.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/purchase-orders/{{purchase_order_id}}"
 method: PUT
 headers:

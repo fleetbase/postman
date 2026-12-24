@@ -1,5 +1,6 @@
 $kind: http-request
-description: Create a product
+description: |-
+  Creates a product. Only `name` is required. Stock is not set here: it follows from receipts, transfers and adjustments.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products"
 method: POST
 headers:
@@ -13,16 +14,17 @@ body:
     {
       "name": "Steel Shelving Bracket",
       "sku": "SSB-{{$timestamp}}",
+      "currency": "USD",
       "unit_cost": 4.50,
       "unit_price": 9.00,
-      "reorder_point": 25
+      "reorder_point": 25,
+      "reorder_quantity": 100
     }
 scripts:
   - type: afterResponse
     code: |
-      // Later requests address {{product_id}}; nothing else sets it.
+      // Later requests address these ids; nothing else sets them.
       const body = pm.response.json();
-      const captured = body.id;
-      if (captured) { pm.environment.set("product_id", captured); }
+      if (body.id) { pm.environment.set("product_id", body.id); }
     language: text/javascript
 order: 1000

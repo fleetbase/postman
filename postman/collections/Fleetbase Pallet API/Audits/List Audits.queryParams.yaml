@@ -2,13 +2,22 @@ $kind: params
 fields:
   - name: limit
     type: integer
-    description: "Maximum records to return. Capped at 100, defaults to 30."
+    description: "Maximum records to return, from 1 to 100. Defaults to 30."
   - name: offset
     type: integer
     description: "Records to skip before returning results."
   - name: page
     type: integer
-    description: "Page number, used in place of offset."
+    description: "Page number, used when `offset` is not sent."
   - name: sort
     type: string
-    description: "Column to sort by, prefixed with - for descending."
+    description: "Column to sort by. Prefix it with `-` for descending, for example `-created_at`."
+  - name: event_type
+    type: string
+    description: "Filter by event type."
+  - name: type
+    type: string
+    description: "Filter by type."
+  - name: action
+    type: string
+    description: "Filter by exact action."

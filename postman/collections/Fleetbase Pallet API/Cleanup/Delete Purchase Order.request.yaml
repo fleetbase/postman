@@ -1,5 +1,6 @@
 $kind: http-request
-description: remove the purchase order
+description: |-
+  Deletes a purchase order. Stock already received stays in the warehouse. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/purchase-orders/{{purchase_order_id}}"
 method: DELETE
 headers:

@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a batch
+description: |-
+  Returns one batch.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/batches/{{batch_id}}"
 method: GET
 headers:

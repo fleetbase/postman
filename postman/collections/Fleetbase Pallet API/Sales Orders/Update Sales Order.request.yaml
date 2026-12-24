@@ -1,5 +1,6 @@
 $kind: http-request
-description: Update a sales order
+description: |-
+  Updates the order itself. Send only the fields to change. `PATCH` on the same URL does the same thing. `items` is ignored: lines cannot be changed after the order is created. Setting `status` does not move stock; use Fulfill Order for that.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/sales-orders/{{sales_order_id}}"
 method: PUT
 headers:

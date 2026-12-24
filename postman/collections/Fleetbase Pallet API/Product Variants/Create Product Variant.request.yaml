@@ -1,5 +1,6 @@
 $kind: http-request
-description: Create a variant against a product
+description: |-
+  Creates a variant of a product.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/product-variants"
 method: POST
 headers:
@@ -14,14 +15,14 @@ body:
       "product": "{{product_id}}",
       "name": "Heavy Duty",
       "sku": "SSB-HD-{{$timestamp}}",
-      "option_values": { "grade": "heavy-duty" }
+      "option_values": { "grade": "heavy-duty" },
+      "unit_price": 12.00
     }
 scripts:
   - type: afterResponse
     code: |
-      // Later requests address {{variant_id}}; nothing else sets it.
+      // Later requests address these ids; nothing else sets them.
       const body = pm.response.json();
-      const captured = body.id;
-      if (captured) { pm.environment.set("variant_id", captured); }
+      if (body.id) { pm.environment.set("variant_id", body.id); }
     language: text/javascript
 order: 1000

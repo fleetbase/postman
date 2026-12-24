@@ -1,5 +1,6 @@
 $kind: http-request
-description: Update a warehouse
+description: |-
+  Updates a warehouse. Send only the fields to change. `PATCH` on the same URL does the same thing.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouses/{{warehouse_id}}"
 method: PUT
 headers:

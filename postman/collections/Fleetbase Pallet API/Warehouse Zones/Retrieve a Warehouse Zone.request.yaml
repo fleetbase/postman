@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a zone
+description: |-
+  Returns one zone.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouse-zones/{{zone_id}}"
 method: GET
 headers:

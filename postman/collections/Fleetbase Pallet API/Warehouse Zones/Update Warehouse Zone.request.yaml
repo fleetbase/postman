@@ -1,5 +1,6 @@
 $kind: http-request
-description: Update a zone
+description: |-
+  Updates a zone. Send only the fields to change. `PATCH` on the same URL does the same thing. A zone cannot be moved to another warehouse.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouse-zones/{{zone_id}}"
 method: PUT
 headers:

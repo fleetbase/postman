@@ -4,37 +4,83 @@ description: |-
   A stocked variation of a product, with its own SKU and pricing.
 example: |
   {
-    "id": "variant_g7h8i9",
+    "id": "variant_g7h8i9j0k1",
     "object": "product_variant",
-    "product": "product_a1b2c3",
+    "product": "product_a1b2c3d4e5",
     "product_name": "Steel Shelving Bracket",
     "name": "Heavy Duty",
-    "sku": "SSB-HD-{{$timestamp}}",
-    "option_values": { "grade": "heavy-duty" },
-    "unit_price": 12.00,
+    "sku": "SSB-HD-001",
+    "barcode": null,
+    "option_values": {
+      "grade": "heavy-duty"
+    },
+    "currency": "USD",
+    "unit_cost": null,
+    "unit_price": "12.0000",
+    "sale_price": null,
+    "declared_value": null,
+    "weight": null,
+    "weight_unit": null,
     "status": "active",
-    "created_at": "2026-08-01T09:35:00Z",
-    "updated_at": "2026-08-01T09:35:00Z"
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-01T09:30:00.000000Z"
   }
 fields:
   - name: id
     type: string
     description: "Public identifier of the variant."
+  - name: object
+    type: string
+    description: "Always `product_variant`."
   - name: product
     type: string
     description: "Public id of the parent product."
+  - name: product_name
+    type: string
+    description: "Name of the parent product."
   - name: name
     type: string
     description: "Variant name."
   - name: sku
     type: string
     description: "Stock keeping unit."
+  - name: barcode
+    type: string
+    description: "Barcode value."
   - name: option_values
     type: object
     description: "The option values that define this variant."
+  - name: currency
+    type: string
+    description: "Three-letter currency code for the prices."
+  - name: unit_cost
+    type: string
+    description: "Cost per unit. Returned as a string with four decimals."
   - name: unit_price
-    type: number
-    description: "Sale price per unit."
+    type: string
+    description: "Selling price per unit. Returned as a string with four decimals."
+  - name: sale_price
+    type: string
+    description: "Discounted selling price per unit. Returned as a string with four decimals."
+  - name: declared_value
+    type: string
+    description: "Declared value per unit. Returned as a string with four decimals."
+  - name: weight
+    type: string
+    description: "Weight of one unit. Returned as a string with four decimals."
+  - name: weight_unit
+    type: string
+    description: "Unit of the weight."
   - name: status
     type: string
     description: "Variant status."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the variant. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the variant was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the variant was last updated."

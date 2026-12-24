@@ -4,29 +4,46 @@ description: |-
   A catalog item, with pricing, dimensions, tracking flags and aggregate stock figures.
 example: |
   {
-    "id": "product_a1b2c3",
+    "id": "product_a1b2c3d4e5",
     "object": "product",
+    "internal_id": "LA932549",
     "name": "Steel Shelving Bracket",
-    "sku": "SSB-{{$timestamp}}",
+    "description": null,
+    "sku": "SSB-001",
     "barcode": "0123456789012",
     "status": "active",
+    "slug": null,
     "currency": "USD",
-    "unit_cost": 4.50,
-    "unit_price": 9.00,
+    "unit_cost": "4.5000",
+    "unit_price": "9.0000",
+    "sale_price": null,
+    "declared_value": null,
+    "weight": "0.4000",
+    "weight_unit": "kg",
+    "length": null,
+    "width": null,
+    "height": null,
+    "dimensions_unit": null,
     "has_variants": false,
+    "variant_count": 0,
+    "is_serialized": false,
     "is_lot_tracked": false,
+    "is_kit": false,
     "is_perishable": false,
+    "requires_quality_check": false,
     "reorder_point": 25,
     "reorder_quantity": 100,
+    "shelf_life_days": 0,
     "total_stock": 118,
     "available_stock": 112,
     "reserved_stock": 6,
     "is_out_of_stock": false,
-    "supplier": "supplier_d4e5f6",
+    "photo_url": null,
+    "supplier": "supplier_d4e5f6g7h8",
     "category": null,
-    "meta": {},
-    "created_at": "2026-08-01T09:30:00Z",
-    "updated_at": "2026-08-20T14:12:00Z"
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
   }
 fields:
   - name: id
@@ -35,9 +52,15 @@ fields:
   - name: object
     type: string
     description: "Always `product`."
+  - name: internal_id
+    type: string
+    description: "Your own identifier for the product, generated when none was given."
   - name: name
     type: string
     description: "Product name."
+  - name: description
+    type: string
+    description: "Product description."
   - name: sku
     type: string
     description: "Stock keeping unit."
@@ -46,19 +69,73 @@ fields:
     description: "Barcode value."
   - name: status
     type: string
-    description: "Product status."
+    description: "Product status, such as `active` or `archived`."
+  - name: slug
+    type: string
+    description: "URL-friendly name, when one is set."
+  - name: currency
+    type: string
+    description: "Three-letter currency code for the prices."
   - name: unit_cost
-    type: number
-    description: "Cost per unit."
+    type: string
+    description: "Cost per unit. Returned as a string with four decimals."
   - name: unit_price
-    type: number
-    description: "Sale price per unit."
+    type: string
+    description: "Selling price per unit. Returned as a string with four decimals."
+  - name: sale_price
+    type: string
+    description: "Discounted selling price per unit. Returned as a string with four decimals."
+  - name: declared_value
+    type: string
+    description: "Declared value per unit. Returned as a string with four decimals."
+  - name: weight
+    type: string
+    description: "Weight of one unit. Returned as a string with four decimals."
+  - name: weight_unit
+    type: string
+    description: "Unit of the weight."
+  - name: length
+    type: string
+    description: "Length of one unit. Returned as a string with four decimals."
+  - name: width
+    type: string
+    description: "Width of one unit. Returned as a string with four decimals."
+  - name: height
+    type: string
+    description: "Height of one unit. Returned as a string with four decimals."
+  - name: dimensions_unit
+    type: string
+    description: "Unit of the dimensions."
   - name: has_variants
     type: boolean
-    description: "Whether the product is sold as variants."
+    description: "Whether the product is stocked as variants."
+  - name: variant_count
+    type: integer
+    description: "Number of variants."
+  - name: is_serialized
+    type: boolean
+    description: "Whether each unit carries its own serial number."
+  - name: is_lot_tracked
+    type: boolean
+    description: "Whether stock is tracked by lot."
+  - name: is_kit
+    type: boolean
+    description: "Whether the product is a kit of other products."
+  - name: is_perishable
+    type: boolean
+    description: "Whether the product expires."
+  - name: requires_quality_check
+    type: boolean
+    description: "Whether received units are quarantined until checked."
   - name: reorder_point
     type: integer
-    description: "Level at or below which the product counts as low stock."
+    description: "Level at or below which the product counts as low stock. `0` when none is set."
+  - name: reorder_quantity
+    type: integer
+    description: "Suggested quantity to reorder."
+  - name: shelf_life_days
+    type: integer
+    description: "Shelf life in days."
   - name: total_stock
     type: integer
     description: "Units on hand across every warehouse."
@@ -68,12 +145,21 @@ fields:
   - name: reserved_stock
     type: integer
     description: "Units held against open commitments."
+  - name: is_out_of_stock
+    type: boolean
+    description: "Whether nothing is available."
+  - name: photo_url
+    type: string
+    description: "URL of the product photo, when one is set."
   - name: supplier
     type: string
     description: "Public id of the supplier, when one is set."
+  - name: category
+    type: string
+    description: "Public id of the category, when one is set."
   - name: meta
     type: object
-    description: "Arbitrary metadata stored with the product."
+    description: "Arbitrary metadata stored with the product. `null` when none is set."
   - name: created_at
     type: timestamp
     description: "Time the product was created."

@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a warehouse
+description: |-
+  Returns one warehouse.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouses/{{warehouse_id}}"
 method: GET
 headers:

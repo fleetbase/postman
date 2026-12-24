@@ -1,5 +1,6 @@
 $kind: http-request
-description: remove the product
+description: |-
+  Deletes a product with its variants and empty stock records. Refused while it holds stock, is on an open order or transfer, is reserved, or is part of a kit. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products/{{product_id}}"
 method: DELETE
 headers:

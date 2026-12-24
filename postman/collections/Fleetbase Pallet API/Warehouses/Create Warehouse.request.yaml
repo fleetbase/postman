@@ -1,5 +1,6 @@
 $kind: http-request
-description: Create a warehouse
+description: |-
+  Creates a warehouse.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouses"
 method: POST
 headers:
@@ -12,14 +13,17 @@ body:
   content: |-
     {
       "name": "Singapore Distribution Center",
-      "code": "SG-DC-{{$timestamp}}"
+      "code": "SG-DC-{{$timestamp}}",
+      "type": "distribution",
+      "status": "active",
+      "capacity": 5000,
+      "timezone": "Asia/Singapore"
     }
 scripts:
   - type: afterResponse
     code: |
-      // Later requests address {{warehouse_id}}; nothing else sets it.
+      // Later requests address these ids; nothing else sets them.
       const body = pm.response.json();
-      const captured = body.id;
-      if (captured) { pm.environment.set("warehouse_id", captured); }
+      if (body.id) { pm.environment.set("warehouse_id", body.id); }
     language: text/javascript
 order: 1000

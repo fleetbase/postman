@@ -1,24 +1,34 @@
 $kind: object
 name: Supplier
 description: |-
-  A vendor Pallet purchases from.
+  A vendor goods are purchased from.
 example: |
   {
-    "id": "supplier_d4e5f6",
+    "id": "supplier_d4e5f6g7h8",
     "object": "supplier",
+    "internal_id": "LA241069",
     "name": "Acme Supply Co",
     "email": "ops@acme.example",
     "phone": "+65 1234 5678",
-    "type": "vendor",
+    "type": "distributor",
     "status": "active",
+    "country": "SG",
+    "website_url": null,
     "address": null,
-    "created_at": "2026-08-01T09:00:00Z",
-    "updated_at": "2026-08-01T09:00:00Z"
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-01T09:30:00.000000Z"
   }
 fields:
   - name: id
     type: string
     description: "Public identifier of the supplier."
+  - name: object
+    type: string
+    description: "Always `supplier`."
+  - name: internal_id
+    type: string
+    description: "Your own identifier for the supplier, generated when none was given."
   - name: name
     type: string
     description: "Supplier name."
@@ -28,9 +38,27 @@ fields:
   - name: phone
     type: string
     description: "Contact phone number."
+  - name: type
+    type: string
+    description: "Kind of supplier."
   - name: status
     type: string
-    description: "Supplier status."
+    description: "Supplier status. `null` when none was given."
+  - name: country
+    type: string
+    description: "Country code."
+  - name: website_url
+    type: string
+    description: "Website address."
   - name: address
     type: string
-    description: "Flattened address of the supplier's place, when one is set."
+    description: "Address of the supplier's place, when one is set. Read only here."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the supplier. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the supplier was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the supplier was last updated."

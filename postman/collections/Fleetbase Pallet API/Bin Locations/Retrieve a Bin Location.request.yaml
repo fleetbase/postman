@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a bin location
+description: |-
+  Returns one bin location.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/bin-locations/{{bin_id}}"
 method: GET
 headers:

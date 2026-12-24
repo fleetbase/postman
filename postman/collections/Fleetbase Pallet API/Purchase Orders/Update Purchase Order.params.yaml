@@ -1,5 +1,35 @@
 $kind: params
 fields:
+  - name: supplier
+    type: string
+    description: "Public id of the supplier. One that does not resolve is a 404."
+  - name: warehouse
+    type: string
+    description: "Public id of the receiving warehouse. One that does not resolve is a 404. Receiving needs a warehouse here or on the line."
+  - name: status
+    type: string
+    description: "Order status. Defaults to `pending`."
   - name: reference_code
     type: string
     description: "Your own reference for the order."
+  - name: reference_url
+    type: string
+    description: "Link to the order in your own system."
+  - name: description
+    type: string
+    description: "Description of the order."
+  - name: comments
+    type: string
+    description: "Comments on the order."
+  - name: currency
+    type: string
+    description: "Three-letter currency code."
+  - name: order_created_at
+    type: timestamp
+    description: "Time the order was placed. Defaults to now."
+  - name: expected_delivery_at
+    type: timestamp
+    description: "Expected delivery time."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the order."

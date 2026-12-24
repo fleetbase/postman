@@ -1,5 +1,6 @@
 $kind: http-request
-description: remove the product variant
+description: |-
+  Deletes a product variant. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/product-variants/{{variant_id}}"
 method: DELETE
 headers:

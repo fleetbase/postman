@@ -1,5 +1,6 @@
 $kind: http-request
-description: Update a supplier
+description: |-
+  Updates a supplier. Send only the fields to change. `PATCH` on the same URL does the same thing.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/suppliers/{{supplier_id}}"
 method: PUT
 headers:

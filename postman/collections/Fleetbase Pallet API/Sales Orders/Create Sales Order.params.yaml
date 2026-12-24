@@ -2,19 +2,49 @@ $kind: params
 fields:
   - name: customer
     type: string
-    description: "Public id of the customer contact."
+    description: "Public id of the customer contact. One that does not resolve is a 404."
+  - name: supplier
+    type: string
+    description: "Public id of a supplier. One that does not resolve is a 404."
   - name: warehouse
     type: string
-    description: "Public id of the fulfilling warehouse."
+    description: "Public id of the fulfilling warehouse. One that does not resolve is a 404. Without a warehouse here or on the line, stock is taken from any warehouse."
+  - name: status
+    type: string
+    description: "Order status. Defaults to `pending`. A `draft` cannot be fulfilled."
+  - name: customer_reference_code
+    type: string
+    description: "The customer's own reference for the order."
   - name: reference_code
     type: string
     description: "Your own reference for the order."
+  - name: reference_url
+    type: string
+    description: "Link to the order in your own system."
+  - name: description
+    type: string
+    description: "Description of the order."
+  - name: comments
+    type: string
+    description: "Comments on the order."
+  - name: expected_delivery_at
+    type: timestamp
+    description: "Expected delivery time."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the order."
   - name: items
     type: array of objects
     description: "Order lines. A line whose product does not resolve fails the whole request."
   - name: items[].product
     type: string
-    description: "Public id of the product being sold."
+    description: "Public id of the product being sold. Required on each line."
   - name: items[].quantity
     type: integer
-    description: "Units ordered."
+    description: "Units ordered, at least 1. Required on each line."
+  - name: items[].unit_price
+    type: number
+    description: "Price per unit."
+  - name: items[].warehouse
+    type: string
+    description: "Public id of the warehouse for this line. Defaults to the warehouse of the order."

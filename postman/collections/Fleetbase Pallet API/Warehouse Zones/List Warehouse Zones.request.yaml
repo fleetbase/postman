@@ -1,8 +1,12 @@
 $kind: http-request
-description: List zones
+description: |-
+  Returns the zones of every warehouse in the organization. The `warehouse` filter does not accept a public id, so match on the `warehouse` field of the results.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouse-zones"
 method: GET
 headers:
   - key: Accept
     value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
 order: 1100

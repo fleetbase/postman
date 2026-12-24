@@ -1,5 +1,6 @@
 $kind: http-request
-description: remove the stock product
+description: |-
+  Deletes the second product. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products/{{stock_product_id}}"
 method: DELETE
 headers:

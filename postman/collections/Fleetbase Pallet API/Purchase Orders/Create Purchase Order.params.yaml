@@ -2,22 +2,52 @@ $kind: params
 fields:
   - name: supplier
     type: string
-    description: "Public id of the supplier."
+    description: "Public id of the supplier. One that does not resolve is a 404."
   - name: warehouse
     type: string
-    description: "Public id of the receiving warehouse."
+    description: "Public id of the receiving warehouse. One that does not resolve is a 404. Receiving needs a warehouse here or on the line."
+  - name: status
+    type: string
+    description: "Order status. Defaults to `pending`."
   - name: reference_code
     type: string
     description: "Your own reference for the order."
+  - name: reference_url
+    type: string
+    description: "Link to the order in your own system."
+  - name: description
+    type: string
+    description: "Description of the order."
+  - name: comments
+    type: string
+    description: "Comments on the order."
+  - name: currency
+    type: string
+    description: "Three-letter currency code."
+  - name: order_created_at
+    type: timestamp
+    description: "Time the order was placed. Defaults to now."
+  - name: expected_delivery_at
+    type: timestamp
+    description: "Expected delivery time."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the order."
   - name: items
     type: array of objects
     description: "Order lines. A line whose product does not resolve fails the whole request."
   - name: items[].product
     type: string
-    description: "Public id of the product being ordered."
+    description: "Public id of the product being ordered. Required on each line."
   - name: items[].quantity
     type: integer
-    description: "Units ordered."
+    description: "Units ordered, at least 1. Required on each line."
+  - name: items[].unit_cost
+    type: number
+    description: "Cost per unit. Used for the line and order totals, ahead of `unit_price`."
   - name: items[].unit_price
     type: number
-    description: "Price per unit."
+    description: "Price per unit. Used as the cost when `unit_cost` is not sent."
+  - name: items[].warehouse
+    type: string
+    description: "Public id of the warehouse for this line. Defaults to the warehouse of the order."

@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a stock record
+description: |-
+  Returns one stock record.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/inventory/{{inventory_id}}"
 method: GET
 headers:

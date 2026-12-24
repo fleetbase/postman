@@ -27,18 +27,32 @@ and audits.
 
 ## Running in order
 
-The folders are ordered so a full run builds its own fixtures: a product, supplier and warehouse
-are created first and their public ids captured into environment variables, then zones and bins,
-then the orders and transfers that consume them. Requests that address a record created earlier
-use those captured variables rather than hardcoded ids.
+The folders are ordered so a full run builds its own records: products, a supplier and warehouses
+come first and their public ids are captured into environment variables, then zones and bins, then
+opening stock, then the orders and transfers that move it. Order line ids are captured too, for the
+receive and fulfill requests.
+
+The Cleanup folder deletes everything at the end. Pallet refuses to delete a product or warehouse
+that still holds stock, so it takes the stock off first. The quantities in those requests follow
+from the earlier folders: change one and the other has to change with it.
+
+## Conventions worth knowing
+
+- Records are addressed by public id, and related records are sent and returned as public ids.
+- List filters that name another record (`product`, `supplier`, `warehouse`, `zone`) do not accept
+  public ids. The one exception is `warehouse` on List Products.
+- `PATCH` works on every URL that accepts `PUT`, and does the same thing.
+- Errors are `{"error": "..."}`. A failed validation is a 422.
 
 ## What the API will not do
 
 Four resources deliberately refuse writes, so there are no requests here for them:
 
-- stock levels have no create, update or delete — stock follows from operations
-- adjustments cannot be updated or deleted — correcting one means making another
-- batches are read-only — a batch is produced by receiving stock
-- audit entries are read-only — they are written by the system
+- stock levels have no create, update or delete: stock follows from operations
+- adjustments cannot be updated or deleted: correcting one means making another
+- batches are read-only: a batch is produced by receiving stock
+- audit entries are read-only: they are written by the system
 
-Transfers follow the same principle: no settable status, only the transition endpoints.
+Transfers have no update and no settable status, only the transition endpoints. The lines of a
+purchase or sales order cannot be changed once it is created, and no order or transfer line can name
+a product variant.

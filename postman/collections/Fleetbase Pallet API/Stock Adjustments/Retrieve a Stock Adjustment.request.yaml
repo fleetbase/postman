@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve an adjustment
+description: |-
+  Returns one stock adjustment.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-adjustments/{{stock_adjustment_id}}"
 method: GET
 headers:

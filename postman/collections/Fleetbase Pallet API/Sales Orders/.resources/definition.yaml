@@ -1,4 +1,4 @@
 $kind: collection
 description: |-
-  Selling stock out. Unlike receiving, insufficient stock rejects the whole request and leaves inventory completely untouched — there is no partial deduction on the way to failing.
+  Selling stock out. An order is created with its lines in one call, then fulfilled line by line. Insufficient stock on any line rejects the whole request and leaves inventory untouched.
 order: 1900

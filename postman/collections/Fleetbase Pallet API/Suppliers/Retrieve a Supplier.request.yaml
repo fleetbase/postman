@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a supplier
+description: |-
+  Returns one supplier, addressed by its public id. Its `internal_id` is accepted in place of the public id.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/suppliers/{{supplier_id}}"
 method: GET
 headers:

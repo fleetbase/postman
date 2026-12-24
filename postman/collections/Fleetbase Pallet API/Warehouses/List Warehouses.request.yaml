@@ -1,8 +1,12 @@
 $kind: http-request
-description: List warehouses
+description: |-
+  Returns the warehouses of the organization as an array.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouses"
 method: GET
 headers:
   - key: Accept
     value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
 order: 1100

@@ -3,17 +3,35 @@ fields:
   - name: from_warehouse
     type: string
     required: true
-    description: "Public id of the source warehouse."
+    description: "Public id of the source warehouse. One that does not resolve is a 404."
   - name: to_warehouse
     type: string
     required: true
-    description: "Public id of the destination. Must differ from the source."
+    description: "Public id of the destination. Must differ from the source. One that does not resolve is a 404."
+  - name: type
+    type: string
+    description: "`standard`, `replenishment` or `emergency`. Defaults to `standard`."
+  - name: notes
+    type: string
+    description: "Notes on the transfer."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the transfer."
   - name: items
     type: array of objects
-    description: "Lines to move."
+    description: "Lines to move. A line whose product does not resolve fails the whole request."
   - name: items[].product
     type: string
-    description: "Public id of the product being moved."
+    description: "Public id of the product being moved. Required on each line."
   - name: items[].quantity
     type: integer
-    description: "Units to move."
+    description: "Units to move, at least 1. Required on each line."
+  - name: items[].lot_number
+    type: string
+    description: "Lot to take the units from. Omit to ship what expires first."
+  - name: items[].serial_number
+    type: string
+    description: "Serial number to record on the line."
+  - name: items[].notes
+    type: string
+    description: "Notes on the line."

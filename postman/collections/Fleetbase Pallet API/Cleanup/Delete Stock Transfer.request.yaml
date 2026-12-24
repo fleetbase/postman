@@ -1,5 +1,6 @@
 $kind: http-request
-description: remove the stock transfer
+description: |-
+  Deletes a stock transfer. This does not return stock that was moved; cancel an in-transit transfer instead. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers/{{stock_transfer_id}}"
 method: DELETE
 headers:

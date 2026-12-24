@@ -10,3 +10,21 @@ fields:
   - name: phone
     type: string
     description: "Contact phone number."
+  - name: type
+    type: string
+    description: "Kind of supplier, such as `manufacturer`, `distributor`, `wholesaler` or `service`."
+  - name: status
+    type: string
+    description: "Supplier status, such as `active`, `on_hold`, `prospective` or `archived`."
+  - name: country
+    type: string
+    description: "Country code."
+  - name: website_url
+    type: string
+    description: "Website address."
+  - name: internal_id
+    type: string
+    description: "Your own identifier for the supplier. Generated when omitted."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the supplier."

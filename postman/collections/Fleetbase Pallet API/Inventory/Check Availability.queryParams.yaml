@@ -2,13 +2,13 @@ $kind: params
 fields:
   - name: product
     type: string
-    description: "Public id of the product. Supply this or sku."
+    description: "Public id of the product. Send this or `sku`; `product` wins when both are sent."
   - name: sku
     type: string
     description: "SKU of the product, for callers integrating against their own catalogue."
   - name: warehouse
     type: string
-    description: "Narrow to one warehouse. Omit to aggregate across all of them."
+    description: "Public id of a warehouse to narrow to. Omit to total every warehouse."
   - name: quantity
     type: integer
-    description: "Quantity being asked about. Defaults to 1 and drives the available boolean."
+    description: "Quantity being asked about. Defaults to 1 and decides `available`."

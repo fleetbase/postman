@@ -2,13 +2,61 @@ $kind: params
 fields:
   - name: limit
     type: integer
-    description: "Maximum records to return. Capped at 100, defaults to 30."
+    description: "Maximum records to return, from 1 to 100. Defaults to 30."
   - name: offset
     type: integer
     description: "Records to skip before returning results."
   - name: page
     type: integer
-    description: "Page number, used in place of offset."
+    description: "Page number, used when `offset` is not sent."
   - name: sort
     type: string
-    description: "Column to sort by, prefixed with - for descending."
+    description: "Column to sort by. Prefix it with `-` for descending, for example `-created_at`."
+  - name: query
+    type: string
+    description: "Search term matched against name, SKU, barcode, internal id and description."
+  - name: sku
+    type: string
+    description: "Filter by SKU."
+  - name: barcode
+    type: string
+    description: "Filter by barcode."
+  - name: name
+    type: string
+    description: "Filter by name."
+  - name: status
+    type: string
+    description: "Filter by status. Separate several with commas. Archived products are included unless this is sent."
+  - name: warehouse
+    type: string
+    description: "Public id of a warehouse; returns products with stock on hand there."
+  - name: group
+    type: string
+    description: "Stock or catalog group: `in_stock`, `low_stock`, `out_of_stock`, `unbinned`, `no_price`, `no_barcode`, `no_image`, `no_reorder_point`, `with_variants`, `tracked`, `lot_tracked`, `serialised` or `kits`."
+  - name: tracking
+    type: string
+    description: "How stock is tracked: `lot`, `serial`, `perishable`, `qc` or `standard`."
+  - name: price_min
+    type: number
+    description: "Lowest unit price."
+  - name: price_max
+    type: number
+    description: "Highest unit price."
+  - name: cost_min
+    type: number
+    description: "Lowest unit cost."
+  - name: cost_max
+    type: number
+    description: "Highest unit cost."
+  - name: created_from
+    type: date
+    description: "Created on or after this date."
+  - name: created_to
+    type: date
+    description: "Created on or before this date."
+  - name: updated_from
+    type: date
+    description: "Updated on or after this date."
+  - name: updated_to
+    type: date
+    description: "Updated on or before this date."

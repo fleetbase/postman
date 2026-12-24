@@ -1,8 +1,12 @@
 $kind: http-request
-description: List sales orders
+description: |-
+  Returns the sales orders of the organization with their lines. The `warehouse` filter does not accept a public id.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/sales-orders"
 method: GET
 headers:
   - key: Accept
     value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
 order: 1100

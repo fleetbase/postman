@@ -1,5 +1,6 @@
 $kind: http-request
-description: Retrieve a product
+description: |-
+  Returns one product, addressed by its public id. Its `internal_id` is accepted in place of the public id.
 url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products/{{product_id}}"
 method: GET
 headers:

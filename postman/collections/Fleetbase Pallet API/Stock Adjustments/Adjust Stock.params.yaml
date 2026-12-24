@@ -13,12 +13,11 @@ fields:
     description: "Public id of the variant. Required when the product has variants."
   - name: type
     type: string
-    required: true
-    description: "add, remove or correction. An add against an unstocked product creates the stock record."
+    description: "`add`, `remove` or `correction`. Defaults to `correction`."
   - name: quantity
     type: integer
     required: true
-    description: "Units to adjust by. Must be greater than zero."
+    description: "At least 1. Units to add or remove. For a `correction` it is the new on-hand quantity, not the difference."
   - name: reason
     type: string
     description: "Why the adjustment was made."

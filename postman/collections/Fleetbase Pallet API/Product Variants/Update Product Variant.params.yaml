@@ -1,5 +1,41 @@
 $kind: params
 fields:
+  - name: name
+    type: string
+    description: "Variant name."
+  - name: sku
+    type: string
+    description: "Stock keeping unit. Must be unique among the variants of the organization; a duplicate is a 422."
+  - name: barcode
+    type: string
+    description: "Barcode value."
+  - name: option_values
+    type: object
+    description: "The option values that define this variant."
+  - name: currency
+    type: string
+    description: "Three-letter currency code for the prices."
+  - name: unit_cost
+    type: number
+    description: "Cost per unit."
   - name: unit_price
     type: number
-    description: "Sale price per unit."
+    description: "Selling price per unit."
+  - name: sale_price
+    type: number
+    description: "Discounted selling price per unit."
+  - name: declared_value
+    type: number
+    description: "Declared value per unit."
+  - name: weight
+    type: number
+    description: "Weight of one unit."
+  - name: weight_unit
+    type: string
+    description: "Unit the weight is given in."
+  - name: status
+    type: string
+    description: "Variant status. Defaults to `active`."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the variant."

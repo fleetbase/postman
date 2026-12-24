@@ -1,4 +1,4 @@
 $kind: collection
 description: |-
-  Zones divide a warehouse into areas — receiving, bulk, cold storage. Bin locations sit inside them.
+  Zones divide a warehouse into areas such as receiving, bulk and cold storage. Bin locations sit inside them.
 order: 1400

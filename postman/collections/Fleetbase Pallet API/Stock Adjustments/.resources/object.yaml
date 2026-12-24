@@ -4,27 +4,58 @@ description: |-
   A recorded change to a stock level, with the quantity before and after.
 example: |
   {
-    "id": "stock_adjustment_s1t2u3",
+    "id": "stock_adjustment_s1t2u3v4w5",
     "object": "stock_adjustment",
-    "type": "add",
-    "reason": "Cycle count correction",
-    "product": "product_a1b2c3",
-    "warehouse": "warehouse_x1y2z3",
-    "inventory": "inventory_p7q8r9",
-    "quantity": 5,
-    "before_quantity": 113,
+    "type": "remove",
+    "reason": "Damaged in handling",
+    "product": "product_a1b2c3d4e5",
+    "product_name": "Steel Shelving Bracket",
+    "variant": null,
+    "warehouse": "warehouse_x1y2z3a4b5",
+    "warehouse_name": "Singapore Distribution Center",
+    "inventory": "inventory_p7q8r9s0t1",
+    "quantity": -5,
+    "before_quantity": 123,
     "after_quantity": 118,
-    "delta": 5,
-    "created_at": "2026-08-20T14:12:00Z",
-    "updated_at": "2026-08-20T14:12:00Z"
+    "delta": -5,
+    "approval_required": false,
+    "created_at": "2026-12-02T14:12:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
   }
 fields:
   - name: id
     type: string
     description: "Public identifier of the adjustment."
+  - name: object
+    type: string
+    description: "Always `stock_adjustment`."
   - name: type
     type: string
-    description: "One of add, remove or correction."
+    description: "`add`, `remove` or `correction` for adjustments made here. Those made in the console can have other types, such as `count`, `damage` or `loss`."
+  - name: reason
+    type: string
+    description: "Why the adjustment was made."
+  - name: product
+    type: string
+    description: "Public id of the product."
+  - name: product_name
+    type: string
+    description: "Name of the product."
+  - name: variant
+    type: string
+    description: "Public id of the variant, when one was adjusted."
+  - name: warehouse
+    type: string
+    description: "Public id of the warehouse."
+  - name: warehouse_name
+    type: string
+    description: "Name of the warehouse."
+  - name: inventory
+    type: string
+    description: "Public id of the stock record that changed."
+  - name: quantity
+    type: integer
+    description: "Signed change to the stock level: negative when stock was taken off."
   - name: before_quantity
     type: integer
     description: "Stock level before the adjustment."
@@ -33,4 +64,13 @@ fields:
     description: "Stock level after the adjustment."
   - name: delta
     type: integer
-    description: "Signed change, so the direction does not have to be inferred from type."
+    description: "`after_quantity` minus `before_quantity`."
+  - name: approval_required
+    type: boolean
+    description: "Whether the adjustment was above the approval limit of the organization or warehouse. Stock does not change until someone approves it in the console."
+  - name: created_at
+    type: timestamp
+    description: "Time the adjustment was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the adjustment was last updated."
