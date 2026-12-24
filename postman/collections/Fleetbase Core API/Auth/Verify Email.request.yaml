@@ -1,0 +1,13 @@
+$kind: http-request
+description: |-
+  Verifies an email address with a code. Internal route: `POST /int/v1/auth/verify-email`.
+url: "{{base_url}}/int/{{namespace}}/auth/verify-email"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{console_email}}",
+      "code": "{{verification_code}}"
+    }
+order: 2000

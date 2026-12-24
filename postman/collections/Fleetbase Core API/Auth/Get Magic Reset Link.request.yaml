@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Requests a password-reset link for a console user. Internal route: `POST /int/v1/auth/get-magic-reset-link`.
+url: "{{base_url}}/int/{{namespace}}/auth/get-magic-reset-link"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{console_email}}"
+    }
+order: 1300

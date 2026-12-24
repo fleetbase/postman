@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Authenticates a console user with email and password. Returns a session token
+  on success. Internal route: `POST /int/v1/auth/login`.
+url: "{{base_url}}/int/{{namespace}}/auth/login"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{console_email}}",
+      "password": "{{console_password}}"
+    }
+order: 1000
