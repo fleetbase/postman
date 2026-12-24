@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Captures a cash delivery checkout created by `Before Cash Delivery Checkout` and creates its order. The order's `payload` has the pickup and drop-off places of the service quote. Capture is idempotent: capturing the same checkout again returns the same order.
+
+  See `Capture checkout as order` for how payments are verified and which errors a capture can answer with.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/checkouts/capture"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "{{cash_delivery_checkout_token}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // The pickup capture never reads a service quote, so only a delivery capture proves
+      // that a customer who chose delivery gets an order. The contract run sends this
+      // request twice: the second answer must be the first order, not another one.
+      var order = pm.response.json();
+      var firstOrderId = pm.environment.get("cash_delivery_order_id");
+
+      pm.test("Capturing a cash delivery checkout creates an order", function () {
+          pm.expect(order, "no order returned").to.be.an("object");
+          pm.expect(order.id, "order has no id").to.be.a("string").and.to.match(/^order_/);
+      });
+
+      pm.test("The delivery order has a drop-off", function () {
+          pm.expect(order.payload, "order has no payload").to.be.an("object");
+          pm.expect(order.payload.dropoff, "order has no drop-off").to.be.an("object");
+      });
+
+      if (firstOrderId) {
+          pm.test("Capturing the checkout again returns the same order", function () {
+              pm.expect(order.id).to.eql(firstOrderId);
+          });
+      } else if (order && order.id) {
+          pm.environment.set("cash_delivery_order_id", order.id);
+      }
+    language: text/javascript
+order: 3050

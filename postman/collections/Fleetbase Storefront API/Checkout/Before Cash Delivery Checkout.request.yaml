@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Initializes a cash (cash-on-delivery) delivery checkout. A delivery checkout needs a service quote for the cart: get one from `Retrieve a Delivery Service Quote` and send its `id` as `service_quote`. The quote's amount is added to the checkout as the delivery fee. The response returns the checkout id and token; no gateway client data is prepared for cash.
+
+  Like every checkout, it holds stock for products that track inventory and can be refused with `422` `cart_items_unavailable` or `booking_slot_unavailable` (see `Before`).
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/checkouts/before"
+method: GET
+queryParams:
+  gateway: "cash"
+  customer: "{{customer_id}}"
+  cart: "{{cart_id}}"
+  service_quote: "{{service_quote_id}}"
+  pickup: "false"
+scripts:
+  - type: afterResponse
+    code: |-
+      // Captured by Capture Cash Delivery Checkout. Saved under its own name so the pickup
+      // checkout's {{cash_checkout_token}} stays intact for Capture checkout as order.
+      var json_response = pm.response.json();
+
+      if (json_response && json_response.token) {
+          pm.environment.set("cash_delivery_checkout_token", json_response.token);
+      }
+    language: text/javascript
+order: 1200
