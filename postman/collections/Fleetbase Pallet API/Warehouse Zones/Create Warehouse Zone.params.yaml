@@ -1,0 +1,31 @@
+$kind: params
+fields:
+  - name: warehouse
+    type: string
+    required: true
+    description: "Public id of the warehouse. One that does not resolve is a 404."
+  - name: name
+    type: string
+    required: true
+    description: "Zone name."
+  - name: code
+    type: string
+    description: "Short code for the zone."
+  - name: type
+    type: string
+    description: "Kind of zone, such as `general`, `receiving`, `shipping`, `staging`, `returns` or `cold_storage`. Defaults to `general`."
+  - name: status
+    type: string
+    description: "Zone status. Defaults to `active`."
+  - name: temperature_controlled
+    type: boolean
+    description: "Whether the zone is temperature controlled. Defaults to `false`."
+  - name: temperature_range
+    type: object
+    description: "Temperature range of the zone, stored as given."
+  - name: capacity
+    type: number
+    description: "Storage capacity."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the zone."

@@ -1,0 +1,26 @@
+$kind: params
+fields:
+  - name: limit
+    type: integer
+    description: "Maximum records to return, from 1 to 100. Defaults to 30."
+  - name: offset
+    type: integer
+    description: "Records to skip before returning results."
+  - name: page
+    type: integer
+    description: "Page number, used when `offset` is not sent."
+  - name: sort
+    type: string
+    description: "Column to sort by. Prefix it with `-` for descending, for example `-created_at`."
+  - name: query
+    type: string
+    description: "Search term matched against name, code and type."
+  - name: type
+    type: string
+    description: "Filter by type."
+  - name: status
+    type: string
+    description: "Filter by status."
+  - name: code
+    type: string
+    description: "Filter by code."

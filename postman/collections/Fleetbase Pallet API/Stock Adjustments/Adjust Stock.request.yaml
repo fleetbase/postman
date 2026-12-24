@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Adjusts the stock of a product in a warehouse.
+
+  `add` and `remove` change the stock level by `quantity`. `correction`, the default, sets the stock level to `quantity`.
+
+  An `add` for a product not yet stocked in the warehouse creates the stock record; `remove` and `correction` need one to exist. A change that would take stock below zero, or below what is reserved, is a 422. A product or warehouse that does not resolve is also a 422.
+
+  A change above the approval limit, 50 units unless the organization or warehouse sets another, is recorded with `approval_required` true and does not change stock until someone approves it in the console.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-adjustments"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "product": "{{stock_product_id}}",
+      "warehouse": "{{warehouse_id}}",
+      "type": "add",
+      "quantity": 50,
+      "reason": "Opening stock"
+    }
+scripts:
+  - type: afterResponse
+    code: |
+      // Later requests address these ids; nothing else sets them.
+      const body = pm.response.json();
+      if (body.id) { pm.environment.set("stock_adjustment_id", body.id); }
+    language: text/javascript
+order: 1000

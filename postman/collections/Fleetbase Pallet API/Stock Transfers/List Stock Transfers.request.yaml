@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Returns the stock transfers of the organization with their lines. The `warehouse` filter does not accept a public id.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+order: 1100

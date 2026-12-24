@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Answers whether a quantity of a product can be committed now.
+
+  `available` is true when `available_quantity` covers `requested_quantity`, and `shortage_quantity` is what is missing when it does not. `by_warehouse` breaks the totals down per warehouse. A product that does not resolve, or a request that names none, is a 404.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/inventory/availability"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  product: "{{stock_product_id}}"
+  quantity: "10"
+order: 1100

@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Cancels a transfer. If it was `in_transit`, the shipped units go back to the source warehouse. A completed or already cancelled transfer is a 422. Takes no body.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers/{{cancellable_transfer_id}}/cancel"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+order: 1600

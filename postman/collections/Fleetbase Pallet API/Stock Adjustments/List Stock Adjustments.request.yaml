@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Returns the stock adjustments of the organization as an array.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-adjustments"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+order: 1100

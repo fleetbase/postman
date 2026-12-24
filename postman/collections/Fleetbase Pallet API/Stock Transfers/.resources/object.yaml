@@ -1,0 +1,96 @@
+$kind: object
+name: Stock Transfer
+description: |-
+  A movement of stock from one warehouse to another.
+example: |
+  {
+    "id": "transfer_k1l2m3n4o5",
+    "object": "stock_transfer",
+    "transfer_number": "TR-2612-0001",
+    "status": "in_transit",
+    "type": "standard",
+    "from_warehouse": "warehouse_x1y2z3a4b5",
+    "from_warehouse_name": "Singapore Distribution Center",
+    "to_warehouse": "warehouse_n4o5p6q7r8",
+    "to_warehouse_name": "Johor Satellite",
+    "notes": null,
+    "shipped_at": "2026-12-02T14:12:00.000000Z",
+    "received_at": null,
+    "items": [
+      {
+        "id": "transfer_item_q7r8s9t0u1",
+        "object": "stock_transfer_item",
+        "product": "product_a1b2c3d4e5",
+        "product_name": "Steel Shelving Bracket",
+        "variant": null,
+        "quantity": 10,
+        "quantity_received": 0,
+        "lot_number": null,
+        "serial_number": null,
+        "notes": null,
+        "created_at": "2026-12-01T09:30:00.000000Z",
+        "updated_at": "2026-12-02T14:12:00.000000Z"
+      }
+    ],
+    "meta": [],
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the transfer."
+  - name: object
+    type: string
+    description: "Always `stock_transfer`."
+  - name: transfer_number
+    type: string
+    description: "Number Pallet gave the transfer."
+  - name: status
+    type: string
+    description: "`pending`, `approved`, `in_transit`, `completed` or `cancelled`. Transfers handled in the console can also be `draft` or `discrepancy`. Changed through the transition endpoints, never set directly."
+  - name: type
+    type: string
+    description: "`standard`, `replenishment` or `emergency`."
+  - name: from_warehouse
+    type: string
+    description: "Public id of the source warehouse."
+  - name: from_warehouse_name
+    type: string
+    description: "Name of the source warehouse."
+  - name: to_warehouse
+    type: string
+    description: "Public id of the destination warehouse."
+  - name: to_warehouse_name
+    type: string
+    description: "Name of the destination warehouse."
+  - name: notes
+    type: string
+    description: "Notes on the transfer."
+  - name: shipped_at
+    type: timestamp
+    description: "Time the transfer was shipped."
+  - name: received_at
+    type: timestamp
+    description: "Time the transfer was received."
+  - name: items
+    type: array of objects
+    description: "Lines being moved."
+  - name: items[].quantity
+    type: integer
+    description: "Units to move."
+  - name: items[].quantity_received
+    type: integer
+    description: "Units received at the destination."
+  - name: items[].lot_number
+    type: string
+    description: "Lot the units come from. Filled in on shipping when the units all came from one lot."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the transfer. An empty array when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the transfer was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the transfer was last updated."

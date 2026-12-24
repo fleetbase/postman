@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  Teardown for a full collection run, and the delete endpoint of each resource. Deleting as you go would destroy records the later folders still need.
+
+  Pallet refuses to delete a product that still holds stock or is on an open order or transfer, a bin location that holds stock, and a warehouse that holds stock or has open orders or transfers. So the run deletes its orders and transfers first, then takes its stock off, then deletes the rest.
+order: 9000

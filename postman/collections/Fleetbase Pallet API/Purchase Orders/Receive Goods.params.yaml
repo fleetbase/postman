@@ -1,0 +1,38 @@
+$kind: params
+fields:
+  - name: items
+    type: array of objects
+    required: true
+    description: "Lines to receive against. At least one with a quantity above zero."
+  - name: items[].id
+    type: string
+    required: true
+    description: "Public id of the order line. A line that is not on the order is a 422."
+  - name: items[].quantity_received
+    type: integer
+    required: true
+    description: "Units received in this delivery. More than the outstanding quantity is a 422 unless `accept_over` is sent."
+  - name: items[].lot_number
+    type: string
+    description: "Lot number of the received units. Required when the product is lot-tracked. Creates the batch when the lot is new."
+  - name: items[].expiry_date
+    type: date
+    description: "Expiry date of the received units. Required when the product is perishable."
+  - name: items[].serials
+    type: array of strings
+    description: "Serial numbers of the received units. A serialized product needs one per unit."
+  - name: items[].serial_number
+    type: string
+    description: "Serial number, for a single unit."
+  - name: items[].bin_location_uuid
+    type: string
+    description: "Public id of the bin location the units go to. Must be in the receiving warehouse. Despite the name, a public id is accepted."
+  - name: items[].zone_uuid
+    type: string
+    description: "Public id of the zone the units go to, when no bin location is given. Despite the name, a public id is accepted."
+  - name: items[].notes
+    type: string
+    description: "Note to keep with the received line."
+  - name: accept_over
+    type: boolean
+    description: "Accept units beyond what was ordered. Defaults to `false`. Going above the over-receipt tolerance of the supplier or organization also needs permission."

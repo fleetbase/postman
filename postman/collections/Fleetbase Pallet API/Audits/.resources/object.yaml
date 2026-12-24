@@ -1,0 +1,77 @@
+$kind: object
+name: Audit
+description: |-
+  An immutable record of an operation that took place.
+example: |
+  {
+    "id": "audit_w4x5y6z7a8",
+    "object": "audit",
+    "event_type": "po_received",
+    "action": "Purchase Order Partially Received",
+    "type": "partially_received",
+    "reason": null,
+    "comments": null,
+    "subject": "purchase_order_v4w5x6y7z8",
+    "subject_type": "PurchaseOrder",
+    "old_values": {
+      "status": "pending"
+    },
+    "new_values": {
+      "status": "partial"
+    },
+    "meta": {
+      "order_number": "PO-6B2D0893957D4",
+      "received_items": [
+        {
+          "quantity_received": 12,
+          "status": "partial"
+        }
+      ],
+      "receipt_number": "RC-0001",
+      "receipt": "receipt_k1l2m3n4o5",
+      "delivery_note": null,
+      "units": 12,
+      "discrepancies": 0
+    },
+    "created_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the audit entry."
+  - name: object
+    type: string
+    description: "Always `audit`."
+  - name: event_type
+    type: string
+    description: "Machine-readable kind of event, such as `stock_adjustment`, `cycle_count`, `po_received`, `purchase_order`, `so_fulfilled`, `sales_order`, `stock_transfer`, `stock_moved`, `reservation`, `lot`, `inventory_created`, `inventory_updated` or `batch_created`."
+  - name: action
+    type: string
+    description: "Human-readable name of what happened, such as `Purchase Order Received`."
+  - name: type
+    type: string
+    description: "What happened within the event type, such as `received` or `partially_received`."
+  - name: reason
+    type: string
+    description: "Reason given, when there was one."
+  - name: comments
+    type: string
+    description: "Comments given, when there were any."
+  - name: subject
+    type: string
+    description: "Public id of the record the event happened to."
+  - name: subject_type
+    type: string
+    description: "Type name of the subject, such as `PurchaseOrder`."
+  - name: old_values
+    type: object
+    description: "Values before the event, without internal ids."
+  - name: new_values
+    type: object
+    description: "Values after the event, without internal ids."
+  - name: meta
+    type: object
+    description: "Details of the event, without internal ids. The keys depend on the event type."
+  - name: created_at
+    type: timestamp
+    description: "Time the event was recorded."

@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Deletes a warehouse with its zones and bin locations. Refused while it holds stock or has open orders or transfers. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouses/{{warehouse_id}}"
+method: DELETE
+headers:
+  - key: Accept
+    value: application/json
+order: 9080

@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Selling stock out. An order is created with its lines in one call, then fulfilled line by line. Insufficient stock on any line rejects the whole request and leaves inventory untouched.
+order: 1900

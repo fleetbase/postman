@@ -18,6 +18,7 @@ Official Git-first Postman workspace for Fleetbase API collections and workflow 
 | Fleetbase Core API | `postman/collections/Fleetbase Core API` | Core API requests shared across Fleetbase modules. |
 | Storefront API | `postman/collections/Fleetbase Storefront API` | Storefront and customer-facing commerce API requests. |
 | Ledger API | `postman/collections/Fleetbase Ledger API` | Public Ledger wallet, invoice payment, and gateway webhook requests. |
+| Pallet API | `postman/collections/Fleetbase Pallet API` | Inventory and warehouse management requests. |
 | Integrated Vendor | `postman/collections/Fleetbase Integrated Vendor Flow` | End-to-end vendor integration workflow examples. |
 
 ## Getting Started
@@ -58,6 +59,7 @@ Collection-level `api_prefix` values handle package routing while keeping shared
 
 - Storefront API uses `api_prefix=storefront`, producing `/storefront/{{namespace}}/...`.
 - Ledger API uses `api_prefix=ledger`, producing `/ledger/{{namespace}}/...` for wallet routes and `/ledger/public/...` or `/ledger/webhooks/...` for non-versioned public routes.
+- Pallet API uses `api_prefix=pallet`, producing `/pallet/{{namespace}}/...`.
 
 Storefront API also has a `locale` variable. When it is set (for example `mn`), every request sends it as `Accept-Language`, and the API answers in that language. Leave it empty to get English.
 

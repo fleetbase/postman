@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Fulfills lines of an order, deducting stock, and returns the updated order. The order becomes `partial`, then `fulfilled` once every line is complete.
+
+  If any line is short of stock the whole request is refused with a 422 and nothing is deducted. A draft, or an order on hold, is a 422. An order already fulfilled, cancelled or closed is a 400.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/sales-orders/{{sales_order_id}}/fulfill"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        { "id": "{{sales_order_item_id}}", "quantity_fulfilled": 4 }
+      ]
+    }
+order: 1400

@@ -1,0 +1,41 @@
+$kind: params
+fields:
+  - name: name
+    type: string
+    description: "Warehouse name."
+  - name: code
+    type: string
+    description: "Short code for the facility. Must be unique; a duplicate is a 422."
+  - name: type
+    type: string
+    description: "Kind of facility, such as `standard`, `distribution`, `fulfillment`, `cold-storage`, `hazmat`, `cross-dock` or `returns`."
+  - name: status
+    type: string
+    description: "`active`, `maintenance`, `inactive` or `closed`. This also decides `is_active`, which cannot be set directly."
+  - name: capacity
+    type: integer
+    description: "Storage capacity."
+  - name: floor_area_sqm
+    type: number
+    description: "Floor area in square metres."
+  - name: operating_hours
+    type: object
+    description: "Opening hours, stored as given."
+  - name: timezone
+    type: string
+    description: "Time zone name, such as `Asia/Singapore`."
+  - name: phone
+    type: string
+    description: "Contact phone number."
+  - name: email
+    type: string
+    description: "Contact email."
+  - name: total_docks
+    type: integer
+    description: "Number of docks."
+  - name: is_default
+    type: boolean
+    description: "Whether this is the default warehouse."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the warehouse."

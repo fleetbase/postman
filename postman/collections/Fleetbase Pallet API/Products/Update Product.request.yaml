@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Updates a product. Send only the fields to change. `PATCH` on the same URL does the same thing.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products/{{product_id}}"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "unit_price": 9.50
+    }
+order: 1300

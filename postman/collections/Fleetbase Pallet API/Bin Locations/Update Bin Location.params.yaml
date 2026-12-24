@@ -1,0 +1,32 @@
+$kind: params
+fields:
+  - name: bin_number
+    type: string
+    description: "Human-readable bin address, such as `A-01-01`."
+  - name: barcode
+    type: string
+    description: "Barcode on the location."
+  - name: type
+    type: string
+    description: "Kind of location, such as `pick`, `bulk`, `receiving`, `staging`, `dock`, `quarantine`, `returns` or `storage`. Defaults to `standard`."
+  - name: status
+    type: string
+    description: "Location status. Defaults to `active`."
+  - name: capacity
+    type: number
+    description: "Units the location holds."
+  - name: dimensions
+    type: object
+    description: "Dimensions of the location, stored as given."
+  - name: is_pickable
+    type: boolean
+    description: "Whether stock can be picked from this location. Defaults to `true`."
+  - name: is_replenishable
+    type: boolean
+    description: "Whether the location is topped up from bulk stock. Defaults to `true`."
+  - name: priority
+    type: integer
+    description: "Priority of the location. Defaults to `5`."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the location."

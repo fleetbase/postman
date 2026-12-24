@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  Returns the audit entries of the organization as an array.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/audits"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+scripts:
+  - type: afterResponse
+    code: |
+      // Later requests address these ids; nothing else sets them.
+      const body = pm.response.json();
+      if (body[0]?.id) { pm.environment.set("audit_id", body[0].id); }
+    language: text/javascript
+order: 1000

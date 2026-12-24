@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Ships an `approved` transfer, deducting its units from the source warehouse and moving it to `in_transit`. Any other status, or insufficient stock at the source, is a 422. Takes no body.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers/{{stock_transfer_id}}/ship"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+order: 1400
