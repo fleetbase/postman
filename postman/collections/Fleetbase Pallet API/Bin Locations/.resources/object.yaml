@@ -1,0 +1,96 @@
+$kind: object
+name: Bin Location
+description: |-
+  An addressable position within a warehouse.
+example: |
+  {
+    "id": "bin_m4n5o6p7q8",
+    "object": "bin_location",
+    "warehouse": "warehouse_x1y2z3a4b5",
+    "warehouse_name": "Singapore Distribution Center",
+    "zone": "zone_j1k2l3m4n5",
+    "zone_name": "Receiving",
+    "aisle": null,
+    "rack": null,
+    "section": null,
+    "bin_number": "A-01-01",
+    "barcode": null,
+    "type": "standard",
+    "status": "active",
+    "capacity": null,
+    "current_volume": "0.00",
+    "dimensions": null,
+    "is_pickable": true,
+    "is_replenishable": true,
+    "priority": 5,
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-01T09:30:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the bin location."
+  - name: object
+    type: string
+    description: "Always `bin_location`."
+  - name: warehouse
+    type: string
+    description: "Public id of the warehouse."
+  - name: warehouse_name
+    type: string
+    description: "Name of the warehouse."
+  - name: zone
+    type: string
+    description: "Public id of the zone, when the bin sits in one."
+  - name: zone_name
+    type: string
+    description: "Name of the zone."
+  - name: aisle
+    type: string
+    description: "Public id of the aisle, when the bin sits in the older hierarchy. Not settable here."
+  - name: rack
+    type: string
+    description: "Public id of the rack, when the bin sits in the older hierarchy. Not settable here."
+  - name: section
+    type: string
+    description: "Public id of the section, when the bin sits in the older hierarchy. Not settable here."
+  - name: bin_number
+    type: string
+    description: "Human-readable bin address."
+  - name: barcode
+    type: string
+    description: "Barcode on the location."
+  - name: type
+    type: string
+    description: "Kind of location."
+  - name: status
+    type: string
+    description: "Location status."
+  - name: capacity
+    type: string
+    description: "Units the location holds. Returned as a string with two decimals."
+  - name: current_volume
+    type: string
+    description: "Recorded use of the location. Returned as a string with two decimals."
+  - name: dimensions
+    type: object
+    description: "Dimensions of the location, as stored."
+  - name: is_pickable
+    type: boolean
+    description: "Whether stock can be picked from this location."
+  - name: is_replenishable
+    type: boolean
+    description: "Whether the location is topped up from bulk stock."
+  - name: priority
+    type: integer
+    description: "Priority of the location."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the location. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the location was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the location was last updated."

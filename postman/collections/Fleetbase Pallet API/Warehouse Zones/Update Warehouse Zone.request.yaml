@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Updates a zone. Send only the fields to change. `PATCH` on the same URL does the same thing. A zone cannot be moved to another warehouse.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/warehouse-zones/{{zone_id}}"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Inbound Receiving"
+    }
+order: 1300

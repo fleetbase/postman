@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Takes off the units the transfer brought in, so the product and warehouse can be deleted.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-adjustments"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "product": "{{stock_product_id}}",
+      "warehouse": "{{destination_warehouse_id}}",
+      "type": "remove",
+      "quantity": 10,
+      "reason": "Collection run teardown"
+    }
+order: 9033

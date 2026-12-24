@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Buying stock in. An order is created with its lines in one call, then received line by line. Receiving more than a line still expects is refused unless the extra units are accepted.
+order: 1800

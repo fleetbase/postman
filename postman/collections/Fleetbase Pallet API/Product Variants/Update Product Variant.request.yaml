@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Updates a variant. Send only the fields to change. `PATCH` on the same URL does the same thing. A variant cannot be moved to another product.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/product-variants/{{variant_id}}"
+method: PUT
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "unit_price": 12.50
+    }
+order: 1300

@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Returns one supplier, addressed by its public id. Its `internal_id` is accepted in place of the public id.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/suppliers/{{supplier_id}}"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+order: 1200

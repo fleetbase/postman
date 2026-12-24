@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Returns the bin locations of every warehouse in the organization. The `warehouse` and `zone` filters do not accept public ids, so match on those fields of the results.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/bin-locations"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+order: 1100

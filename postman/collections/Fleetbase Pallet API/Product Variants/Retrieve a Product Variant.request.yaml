@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Returns one variant.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/product-variants/{{variant_id}}"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+order: 1200

@@ -1,0 +1,29 @@
+$kind: params
+fields:
+  - name: limit
+    type: integer
+    description: "Maximum records to return, from 1 to 100. Defaults to 30."
+  - name: offset
+    type: integer
+    description: "Records to skip before returning results."
+  - name: page
+    type: integer
+    description: "Page number, used when `offset` is not sent."
+  - name: sort
+    type: string
+    description: "Column to sort by. Prefix it with `-` for descending, for example `-created_at`."
+  - name: bin_number
+    type: string
+    description: "Filter by bin number."
+  - name: barcode
+    type: string
+    description: "Filter by barcode."
+  - name: type
+    type: string
+    description: "Filter by type."
+  - name: status
+    type: string
+    description: "Filter by status."
+  - name: location_view
+    type: string
+    description: "Computed view: `incomplete` for locations in no zone, `empty` for locations without stock, `over` for locations above capacity."

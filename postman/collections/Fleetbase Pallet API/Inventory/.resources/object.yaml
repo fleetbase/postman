@@ -1,0 +1,132 @@
+$kind: object
+name: Inventory
+description: |-
+  A stock record: one product in one warehouse, optionally in one bin location and batch.
+example: |
+  {
+    "id": "inventory_p7q8r9s0t1",
+    "object": "inventory",
+    "product": "product_a1b2c3d4e5",
+    "product_name": "Steel Shelving Bracket",
+    "sku": "SSB-001",
+    "variant": null,
+    "warehouse": "warehouse_x1y2z3a4b5",
+    "warehouse_name": "Singapore Distribution Center",
+    "batch": null,
+    "bin_location": "bin_m4n5o6p7q8",
+    "zone": "zone_j1k2l3m4n5",
+    "quantity": 118,
+    "reserved_quantity": 6,
+    "available_quantity": 112,
+    "min_quantity": 25,
+    "max_quantity": 0,
+    "reorder_point": 0,
+    "is_low_stock": false,
+    "is_out_of_stock": false,
+    "uom": null,
+    "unit_cost": "4.50",
+    "lot_number": null,
+    "serial_number": null,
+    "status": "active",
+    "manufactured_date_at": null,
+    "expiry_date_at": null,
+    "received_at": "2026-12-01T09:30:00.000000Z",
+    "last_counted_at": null,
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the stock record."
+  - name: object
+    type: string
+    description: "Always `inventory`."
+  - name: product
+    type: string
+    description: "Public id of the product."
+  - name: product_name
+    type: string
+    description: "Name of the product."
+  - name: sku
+    type: string
+    description: "SKU of the product."
+  - name: variant
+    type: string
+    description: "Public id of the variant, when the stock is of one."
+  - name: warehouse
+    type: string
+    description: "Public id of the warehouse."
+  - name: warehouse_name
+    type: string
+    description: "Name of the warehouse."
+  - name: batch
+    type: string
+    description: "Public id of the batch, when the stock belongs to one."
+  - name: bin_location
+    type: string
+    description: "Public id of the bin location. `null` until the stock is put away."
+  - name: zone
+    type: string
+    description: "Public id of the zone."
+  - name: quantity
+    type: integer
+    description: "Units physically on hand."
+  - name: reserved_quantity
+    type: integer
+    description: "Units held against open commitments."
+  - name: available_quantity
+    type: integer
+    description: "On hand minus reserved. The figure to act on."
+  - name: min_quantity
+    type: integer
+    description: "Minimum to keep in stock."
+  - name: max_quantity
+    type: integer
+    description: "Maximum to keep in stock."
+  - name: reorder_point
+    type: integer
+    description: "Reorder point of this stock record."
+  - name: is_low_stock
+    type: boolean
+    description: "Whether `available_quantity` is at or below `min_quantity`."
+  - name: is_out_of_stock
+    type: boolean
+    description: "Whether nothing is available."
+  - name: uom
+    type: string
+    description: "Unit of measure."
+  - name: unit_cost
+    type: string
+    description: "Cost per unit. Returned as a string with two decimals."
+  - name: lot_number
+    type: string
+    description: "Lot number."
+  - name: serial_number
+    type: string
+    description: "Serial number."
+  - name: status
+    type: string
+    description: "Stock status, such as `active` or `quarantined`."
+  - name: manufactured_date_at
+    type: timestamp
+    description: "Manufacture date."
+  - name: expiry_date_at
+    type: timestamp
+    description: "Expiry date."
+  - name: received_at
+    type: timestamp
+    description: "Time the stock was received."
+  - name: last_counted_at
+    type: timestamp
+    description: "Time the stock was last counted."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the stock record. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the stock record was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the stock record was last updated."

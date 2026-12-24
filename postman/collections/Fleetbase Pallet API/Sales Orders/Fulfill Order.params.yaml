@@ -1,0 +1,20 @@
+$kind: params
+fields:
+  - name: items
+    type: array of objects
+    required: true
+    description: "Lines to fulfill."
+  - name: items[].id
+    type: string
+    required: true
+    description: "Public id of the order line. A line that is not on the order is skipped without an error."
+  - name: items[].quantity_fulfilled
+    type: integer
+    required: true
+    description: "Units to fulfill. Capped at the outstanding quantity of the line."
+  - name: items[].inventory_uuid
+    type: string
+    description: "Public id of the stock record to take the units from. Despite the name, a public id is accepted. Omit to let Pallet choose."
+  - name: items[].notes
+    type: string
+    description: "Note to keep with the line."

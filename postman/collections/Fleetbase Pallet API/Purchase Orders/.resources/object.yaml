@@ -1,0 +1,133 @@
+$kind: object
+name: Purchase Order
+description: |-
+  An order placed with a supplier, and the lines it consists of.
+example: |
+  {
+    "id": "purchase_order_v4w5x6y7z8",
+    "object": "purchase_order",
+    "status": "partial",
+    "supplier": "supplier_d4e5f6g7h8",
+    "supplier_name": "Acme Supply Co",
+    "warehouse": "warehouse_x1y2z3a4b5",
+    "warehouse_name": "Singapore Distribution Center",
+    "reference_code": "PO-1001",
+    "reference_url": null,
+    "description": null,
+    "comments": null,
+    "currency": "USD",
+    "total_value": 100,
+    "order_created_at": "2026-12-01T09:30:00.000000Z",
+    "expected_delivery_at": "2027-01-15T00:00:00.000000Z",
+    "items": [
+      {
+        "id": "poi_y7z8a9b0c1",
+        "object": "purchase_order_item",
+        "product": "product_a1b2c3d4e5",
+        "product_name": "Machine Lubricant",
+        "variant": null,
+        "warehouse": "warehouse_x1y2z3a4b5",
+        "sku": "LUB-001",
+        "quantity": 20,
+        "quantity_received": 12,
+        "outstanding_quantity": 8,
+        "currency": null,
+        "unit_price": null,
+        "unit_cost": "5.0000",
+        "total_price": "100.0000",
+        "unit_of_measure": null,
+        "lot_number": null,
+        "serial_number": null,
+        "expiry_date": null,
+        "status": "partial",
+        "received_at": "2026-12-02T14:12:00.000000Z",
+        "created_at": "2026-12-01T09:30:00.000000Z",
+        "updated_at": "2026-12-02T14:12:00.000000Z"
+      }
+    ],
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the order."
+  - name: object
+    type: string
+    description: "Always `purchase_order`."
+  - name: status
+    type: string
+    description: "`pending`, `partial`, `received` or `cancelled` for orders made here. Orders handled in the console also pass through others, such as `draft`, `awaiting_approval`, `approved`, `sent`, `confirmed`, `closed` or `closed_short`."
+  - name: supplier
+    type: string
+    description: "Public id of the supplier."
+  - name: supplier_name
+    type: string
+    description: "Name of the supplier."
+  - name: warehouse
+    type: string
+    description: "Public id of the receiving warehouse."
+  - name: warehouse_name
+    type: string
+    description: "Name of the warehouse."
+  - name: reference_code
+    type: string
+    description: "Your own reference for the order."
+  - name: reference_url
+    type: string
+    description: "Link to the order in your own system."
+  - name: description
+    type: string
+    description: "Description of the order."
+  - name: comments
+    type: string
+    description: "Comments on the order."
+  - name: currency
+    type: string
+    description: "Three-letter currency code."
+  - name: total_value
+    type: number
+    description: "Sum of each line quantity times its unit cost, or its unit price when it has no unit cost."
+  - name: order_created_at
+    type: timestamp
+    description: "Time the order was placed."
+  - name: expected_delivery_at
+    type: timestamp
+    description: "Expected delivery time."
+  - name: items
+    type: array of objects
+    description: "Order lines."
+  - name: items[].id
+    type: string
+    description: "Public id of the line, used to receive against it."
+  - name: items[].quantity
+    type: integer
+    description: "Units ordered."
+  - name: items[].quantity_received
+    type: integer
+    description: "Units received so far."
+  - name: items[].outstanding_quantity
+    type: integer
+    description: "Units still expected."
+  - name: items[].unit_cost
+    type: string
+    description: "Cost per unit. Returned as a string with four decimals."
+  - name: items[].unit_price
+    type: string
+    description: "Price per unit. Returned as a string with four decimals."
+  - name: items[].total_price
+    type: string
+    description: "Line total. Returned as a string with four decimals."
+  - name: items[].status
+    type: string
+    description: "`pending`, `partial`, `received` or `closed_short`."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the order. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the order was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the order was last updated."

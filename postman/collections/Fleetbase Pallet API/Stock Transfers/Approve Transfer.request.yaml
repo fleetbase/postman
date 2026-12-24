@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Approves a `pending` transfer. Any other status is a 422. Takes no body.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers/{{stock_transfer_id}}/approve"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+order: 1300

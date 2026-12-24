@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Receives stock against the lines of an order, and returns the updated order. The order becomes `partial`, then `received` once nothing is outstanding.
+
+  Everything is received or nothing is: any line that cannot be received refuses the whole request with a 422. To receive several lots of one line, send the line once per lot. An order that is already received, cancelled or closed is a 400.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/purchase-orders/{{purchase_order_id}}/receive"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "items": [
+        {
+          "id": "{{purchase_order_item_id}}",
+          "quantity_received": 12,
+          "lot_number": "LOT-{{$timestamp}}",
+          "expiry_date": "2030-12-31"
+        }
+      ]
+    }
+order: 1400

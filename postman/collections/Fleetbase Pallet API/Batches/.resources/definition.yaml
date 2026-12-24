@@ -1,0 +1,4 @@
+$kind: collection
+description: |-
+  Lots of stock, read only. A batch is produced by receiving stock under a lot number, so one authored here would describe a lot that never arrived.
+order: 2100

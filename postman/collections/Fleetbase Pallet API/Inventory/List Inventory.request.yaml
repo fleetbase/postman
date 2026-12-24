@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  Returns the stock records of the organization. The `product`, `variant` and `warehouse` filters do not accept public ids; use Check Availability for the stock of one product.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/inventory"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+scripts:
+  - type: afterResponse
+    code: |
+      // Later requests address these ids; nothing else sets them.
+      const body = pm.response.json();
+      if (body[0]?.id) { pm.environment.set("inventory_id", body[0].id); }
+    language: text/javascript
+order: 1000

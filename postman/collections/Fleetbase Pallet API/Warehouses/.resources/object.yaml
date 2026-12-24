@@ -1,0 +1,92 @@
+$kind: object
+name: Warehouse
+description: |-
+  A facility holding stock.
+example: |
+  {
+    "id": "warehouse_x1y2z3a4b5",
+    "object": "warehouse",
+    "name": "Singapore Distribution Center",
+    "code": "SG-DC-001",
+    "type": "distribution",
+    "status": "active",
+    "capacity": 5000,
+    "current_utilization": null,
+    "floor_area_sqm": null,
+    "operating_hours": null,
+    "timezone": "Asia/Singapore",
+    "phone": null,
+    "email": null,
+    "total_docks": 8,
+    "is_active": true,
+    "is_default": false,
+    "stock_item_count": 1,
+    "address": null,
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the warehouse."
+  - name: object
+    type: string
+    description: "Always `warehouse`."
+  - name: name
+    type: string
+    description: "Warehouse name."
+  - name: code
+    type: string
+    description: "Short code for the facility."
+  - name: type
+    type: string
+    description: "Kind of facility."
+  - name: status
+    type: string
+    description: "`active`, `maintenance`, `inactive` or `closed`."
+  - name: capacity
+    type: integer
+    description: "Storage capacity."
+  - name: current_utilization
+    type: integer
+    description: "Recorded use of the capacity."
+  - name: floor_area_sqm
+    type: number
+    description: "Floor area in square metres."
+  - name: operating_hours
+    type: object
+    description: "Opening hours, as stored."
+  - name: timezone
+    type: string
+    description: "Time zone name."
+  - name: phone
+    type: string
+    description: "Contact phone number."
+  - name: email
+    type: string
+    description: "Contact email."
+  - name: total_docks
+    type: integer
+    description: "Number of docks."
+  - name: is_active
+    type: boolean
+    description: "Whether `status` is `active`. Read only."
+  - name: is_default
+    type: boolean
+    description: "Whether this is the default warehouse."
+  - name: stock_item_count
+    type: integer
+    description: "Number of stock records held. Present on list and retrieve, absent after create and update."
+  - name: address
+    type: string
+    description: "Address of the warehouse's place, when one is set. Read only here."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the warehouse. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the warehouse was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the warehouse was last updated."

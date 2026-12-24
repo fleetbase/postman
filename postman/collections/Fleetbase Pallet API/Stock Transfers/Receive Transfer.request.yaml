@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Receives an `in_transit` transfer in full, crediting the destination warehouse and moving it to `completed`. Any other status is a 422. Takes no body: a partial receipt can only be recorded in the console.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers/{{stock_transfer_id}}/receive"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+order: 1500

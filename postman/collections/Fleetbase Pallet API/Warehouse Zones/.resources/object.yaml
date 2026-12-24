@@ -1,0 +1,68 @@
+$kind: object
+name: Warehouse Zone
+description: |-
+  An area within a warehouse.
+example: |
+  {
+    "id": "zone_j1k2l3m4n5",
+    "object": "warehouse_zone",
+    "warehouse": "warehouse_x1y2z3a4b5",
+    "warehouse_name": "Singapore Distribution Center",
+    "name": "Receiving",
+    "code": "RCV",
+    "type": "receiving",
+    "status": "active",
+    "temperature_controlled": false,
+    "temperature_range": null,
+    "capacity": null,
+    "current_utilization": "0.00",
+    "meta": null,
+    "created_at": "2026-12-01T09:30:00.000000Z",
+    "updated_at": "2026-12-01T09:30:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the zone."
+  - name: object
+    type: string
+    description: "Always `warehouse_zone`."
+  - name: warehouse
+    type: string
+    description: "Public id of the warehouse the zone belongs to."
+  - name: warehouse_name
+    type: string
+    description: "Name of the warehouse."
+  - name: name
+    type: string
+    description: "Zone name."
+  - name: code
+    type: string
+    description: "Short code for the zone."
+  - name: type
+    type: string
+    description: "Kind of zone."
+  - name: status
+    type: string
+    description: "Zone status."
+  - name: temperature_controlled
+    type: boolean
+    description: "Whether the zone is temperature controlled."
+  - name: temperature_range
+    type: object
+    description: "Temperature range of the zone, as stored."
+  - name: capacity
+    type: string
+    description: "Storage capacity. Returned as a string with two decimals."
+  - name: current_utilization
+    type: string
+    description: "Recorded use of the capacity. Returned as a string with two decimals."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the zone. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the zone was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the zone was last updated."

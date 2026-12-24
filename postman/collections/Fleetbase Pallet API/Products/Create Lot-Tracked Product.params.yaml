@@ -1,0 +1,90 @@
+$kind: params
+fields:
+  - name: name
+    type: string
+    required: true
+    description: "Product name."
+  - name: sku
+    type: string
+    description: "Stock keeping unit. Must be unique within the organization; a duplicate is a 422."
+  - name: barcode
+    type: string
+    description: "Barcode value."
+  - name: internal_id
+    type: string
+    description: "Your own identifier for the product. Generated when omitted."
+  - name: description
+    type: string
+    description: "Product description."
+  - name: status
+    type: string
+    description: "Product status, such as `active` or `archived`. Defaults to `active`."
+  - name: currency
+    type: string
+    description: "Three-letter currency code for the prices."
+  - name: unit_cost
+    type: number
+    description: "Cost per unit."
+  - name: unit_price
+    type: number
+    description: "Selling price per unit."
+  - name: sale_price
+    type: number
+    description: "Discounted selling price per unit."
+  - name: declared_value
+    type: number
+    description: "Declared value per unit, for customs or insurance."
+  - name: weight
+    type: number
+    description: "Weight of one unit."
+  - name: weight_unit
+    type: string
+    description: "Unit the weight is given in, such as `kg`."
+  - name: length
+    type: number
+    description: "Length of one unit."
+  - name: width
+    type: number
+    description: "Width of one unit."
+  - name: height
+    type: number
+    description: "Height of one unit."
+  - name: dimensions_unit
+    type: string
+    description: "Unit the dimensions are given in, such as `cm`."
+  - name: has_variants
+    type: boolean
+    description: "Whether the product is stocked as variants. Set automatically when a variant is created."
+  - name: is_serialized
+    type: boolean
+    description: "Whether each unit carries its own serial number."
+  - name: is_lot_tracked
+    type: boolean
+    description: "Whether stock is tracked by lot. Receiving then requires a lot number."
+  - name: is_kit
+    type: boolean
+    description: "Whether the product is a kit of other products."
+  - name: is_perishable
+    type: boolean
+    description: "Whether the product expires. Receiving then requires an expiry date."
+  - name: requires_quality_check
+    type: boolean
+    description: "Whether received units are quarantined until checked."
+  - name: reorder_point
+    type: integer
+    description: "Level at or below which the product counts as low stock."
+  - name: reorder_quantity
+    type: integer
+    description: "Suggested quantity to reorder."
+  - name: shelf_life_days
+    type: integer
+    description: "Shelf life in days."
+  - name: supplier
+    type: string
+    description: "Public id of the supplier. A supplier that does not resolve is a 404."
+  - name: category
+    type: string
+    description: "Public id of the category. A category that does not resolve is a 404."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata to store with the product."

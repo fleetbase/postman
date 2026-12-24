@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Deletes the lot-tracked product. A delete answers with `id`, `object`, `deleted` and `time`. Here `object` is the type without underscores, such as `warehousezone`.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/products/{{lot_product_id}}"
+method: DELETE
+headers:
+  - key: Accept
+    value: application/json
+order: 9120

@@ -1,0 +1,56 @@
+$kind: object
+name: Batch
+description: |-
+  A lot of stock of one product.
+example: |
+  {
+    "id": "batch_t1u2v3w4x5",
+    "object": "batch",
+    "batch_number": "LOT-1001",
+    "product": "product_a1b2c3d4e5",
+    "product_name": "Machine Lubricant",
+    "variant": null,
+    "received_quantity": 12,
+    "manufacture_date_at": null,
+    "expiry_date_at": "2030-12-31 00:00:00",
+    "meta": null,
+    "created_at": "2026-12-02T14:12:00.000000Z",
+    "updated_at": "2026-12-02T14:12:00.000000Z"
+  }
+fields:
+  - name: id
+    type: string
+    description: "Public identifier of the batch."
+  - name: object
+    type: string
+    description: "Always `batch`."
+  - name: batch_number
+    type: string
+    description: "Lot number."
+  - name: product
+    type: string
+    description: "Public id of the product."
+  - name: product_name
+    type: string
+    description: "Name of the product."
+  - name: variant
+    type: string
+    description: "Public id of the variant, when the lot is of one."
+  - name: received_quantity
+    type: integer
+    description: "Units received under the lot, changed by later stock adjustments to it. Not the quantity still on hand; that is on the stock record."
+  - name: manufacture_date_at
+    type: timestamp
+    description: "Manufacture date of the lot, as `YYYY-MM-DD HH:MM:SS`."
+  - name: expiry_date_at
+    type: timestamp
+    description: "Expiry date of the lot, as `YYYY-MM-DD HH:MM:SS`."
+  - name: meta
+    type: object
+    description: "Arbitrary metadata stored with the batch. `null` when none is set."
+  - name: created_at
+    type: timestamp
+    description: "Time the batch was created."
+  - name: updated_at
+    type: timestamp
+    description: "Time the batch was last updated."

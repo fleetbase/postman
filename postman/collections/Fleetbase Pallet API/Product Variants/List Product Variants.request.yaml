@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Returns the variants of every product in the organization. The list cannot be narrowed to one product.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/product-variants"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+queryParams:
+  sort: "-created_at"
+  limit: "25"
+order: 1100

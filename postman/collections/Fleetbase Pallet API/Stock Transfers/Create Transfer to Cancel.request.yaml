@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Creates a second transfer for Cancel Transfer, since a completed transfer cannot be cancelled.
+url: "{{base_url}}/{{api_prefix}}/{{namespace}}/stock-transfers"
+method: POST
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "from_warehouse": "{{warehouse_id}}",
+      "to_warehouse": "{{destination_warehouse_id}}",
+      "notes": "Raised to demonstrate cancellation",
+      "items": [
+        { "product": "{{stock_product_id}}", "quantity": 5 }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |
+      // Later requests address these ids; nothing else sets them.
+      const body = pm.response.json();
+      if (body.id) { pm.environment.set("cancellable_transfer_id", body.id); }
+    language: text/javascript
+order: 1550
