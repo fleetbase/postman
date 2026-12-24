@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Confirms contact verification for a console user. Internal route: `POST /int/v1/auth/confirm-contact-verification`.
+url: "{{base_url}}/int/{{namespace}}/auth/confirm-contact-verification"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "code": "{{verification_code}}"
+    }
+order: 1600

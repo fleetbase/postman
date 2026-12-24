@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Confirms a pending email change for a console user. Internal route: `POST /int/v1/auth/confirm-email-change`.
+url: "{{base_url}}/int/{{namespace}}/auth/confirm-email-change"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "token": "{{email_change_token}}"
+    }
+order: 1500

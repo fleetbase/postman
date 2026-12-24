@@ -1,0 +1,6 @@
+$kind: collection
+description: |-
+  Console / dashboard authentication endpoints. These are internal session-based routes
+  (prefix `int/v1/auth`) used by the Ember console for login, sign-up, logout, password
+  reset, and email verification. They are not part of the public API-key surface.
+order: 500

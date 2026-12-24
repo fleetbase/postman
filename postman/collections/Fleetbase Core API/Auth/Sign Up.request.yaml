@@ -1,0 +1,15 @@
+$kind: http-request
+description: |-
+  Registers a new console user account. Internal route: `POST /int/v1/auth/sign-up`.
+url: "{{base_url}}/int/{{namespace}}/auth/sign-up"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{console_name}}",
+      "email": "{{console_email}}",
+      "password": "{{console_password}}",
+      "password_confirmation": "{{console_password}}"
+    }
+order: 1100

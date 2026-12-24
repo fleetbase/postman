@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Validates a verification code. Internal route: `GET /int/v1/auth/validate-verification`.
+url: "{{base_url}}/int/{{namespace}}/auth/validate-verification"
+method: GET
+queryParams:
+  - key: code
+    value: "{{verification_code}}"
+order: 2100

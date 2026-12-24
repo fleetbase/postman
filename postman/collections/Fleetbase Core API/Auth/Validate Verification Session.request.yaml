@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Validates a verification session. Internal route: `POST /int/v1/auth/validate-verification-session`.
+url: "{{base_url}}/int/{{namespace}}/auth/validate-verification-session"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "token": "{{verification_session_token}}"
+    }
+order: 1800

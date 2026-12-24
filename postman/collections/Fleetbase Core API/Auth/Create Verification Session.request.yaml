@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Creates a verification session. Internal route: `POST /int/v1/auth/create-verification-session`.
+url: "{{base_url}}/int/{{namespace}}/auth/create-verification-session"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{console_email}}"
+    }
+order: 1700

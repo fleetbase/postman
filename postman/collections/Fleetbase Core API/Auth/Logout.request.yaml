@@ -1,0 +1,6 @@
+$kind: http-request
+description: |-
+  Ends the current console session. Internal route: `POST /int/v1/auth/logout`.
+url: "{{base_url}}/int/{{namespace}}/auth/logout"
+method: POST
+order: 1200
